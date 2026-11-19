@@ -106,6 +106,7 @@ INTENDED_ANNOTATION_CHANGES = {
     DICI.basedOn: "0.7.0: states that a scenario inherits the overrides of its parent",
     DICI.AggregateAttribute: "0.7.0: the aggregate class is declared with aggregatesAttribute "
                              "and usesStatistic",
+    DICI.carriesResource: "0.9.0: a component link, under linksComponent",
 }
 
 

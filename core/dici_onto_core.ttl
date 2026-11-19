@@ -1248,8 +1248,8 @@ skos:definition a owl:AnnotationProperty .
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:source <https://digicities.info/ontology> ;
     rdfs:comment "Digicities is a requirements-driven semantic layer that connects models to the data they need: each model states its inputs as requirements against a shared ontology, and the platform finds, checks and delivers that data from a knowledge graph. This is that shared ontology."@en ;
-    owl:versionIRI <https://digicities.info/ontology/0.8.0> ;
-    owl:versionInfo "0.8.0" .
+    owl:versionIRI <https://digicities.info/ontology/0.9.0> ;
+    owl:versionInfo "0.9.0" .
 
 dici_onto:ActorAttribute a owl:Class ;
     rdfs:label "Actor Attribute" ;
@@ -1838,9 +1838,10 @@ dici_onto:aggregatedIn a owl:ObjectProperty ;
 
 dici_onto:carriesResource a owl:ObjectProperty ;
     rdfs:label "carries resource" ;
-    rdfs:comment "The resource (energy carrier or material) being transported by the flow"@en ;
+    rdfs:comment "The resource (energy carrier or material) being transported by the flow. A component link: the flow physically carries it"@en ;
     rdfs:domain dici_onto:Flow ;
-    rdfs:range dici_onto:Resource .
+    rdfs:range dici_onto:Resource ;
+    rdfs:subPropertyOf dici_onto:linksComponent .
 
 dici_onto:controls a owl:ObjectProperty ;
     rdfs:label "controls" ;

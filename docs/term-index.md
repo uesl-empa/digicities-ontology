@@ -1310,7 +1310,7 @@ mapping procedure.
 ### carriesEnergyCarrier
 
 - **Label:** carries energy carrier
-- **Hierarchy:** carriesResource > **carriesEnergyCarrier**
+- **Hierarchy:** linksComponent > carriesResource > **carriesEnergyCarrier**
 - **Description:** The energy carrier being transported by the flow
 - **Domain:** EnergyCarrierFlow
 - **Range:** EnergyCarrier
@@ -1318,8 +1318,8 @@ mapping procedure.
 ### carriesResource
 
 - **Label:** carries resource
-- **Hierarchy:** (root)
-- **Description:** The resource (energy carrier or material) being transported by the flow
+- **Hierarchy:** linksComponent > **carriesResource**
+- **Description:** The resource (energy carrier or material) being transported by the flow. A component link: the flow physically carries it
 - **Domain:** Flow
 - **Range:** Resource
 

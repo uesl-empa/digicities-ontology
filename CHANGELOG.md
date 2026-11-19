@@ -2,6 +2,13 @@
 
 All notable changes to the Digicities ontology are recorded here. The project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-11-19
+
+What a flow carries is a component link.
+
+### Changed
+- **`carriesResource` is a sub-property of `linksComponent`**, so `carriesEnergyCarrier` is too. A flow physically carries its energy carrier or material, which is what a `linksComponent` sub-property states: a link between two things connected in the real world. Before, the link from a flow to its carrier was not a component link, so the platform's link machinery (scenario links, registration fields such as `CL.EnergyCarrierFlow.EnergyCarrier`) could not follow it, and the onboarding agent wrote the generic `linksComponent` instead of the data's own `carriesEnergyCarrier`.
+
 ## [0.8.0] - 2026-11-05
 
 Additive: a service can now state what it returns, not only what it requires.

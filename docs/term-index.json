@@ -5033,7 +5033,8 @@
         "carriesResource"
       ],
       "parentChainToRoot": [
-        "carriesResource"
+        "carriesResource",
+        "linksComponent"
       ],
       "comment": "The energy carrier being transported by the flow",
       "definition": null,
@@ -5052,9 +5053,13 @@
       "name": "carriesResource",
       "kind": "objectProperty",
       "label": "carries resource",
-      "parents": [],
-      "parentChainToRoot": [],
-      "comment": "The resource (energy carrier or material) being transported by the flow",
+      "parents": [
+        "linksComponent"
+      ],
+      "parentChainToRoot": [
+        "linksComponent"
+      ],
+      "comment": "The resource (energy carrier or material) being transported by the flow. A component link: the flow physically carries it",
       "definition": null,
       "altLabels": [],
       "examples": [],
