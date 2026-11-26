@@ -17,7 +17,7 @@ The core names no domain; energy is a module beside it.
 - Four general attributes carry energy default units: `FlowRate` and `FlowCapacity` (on `Flow`) and `ProcessCapacity` (on `Process`) in kW, and `StorageCapacity` (on `Storage`) in kWh. Changing a default unit changes what the core says, so they are kept as they were.
 
 ### Migration
-- Load `modules/energy/dici_onto_energy.ttl` beside the core wherever energy terms are used. A consumer that reads one core file (the Digicities platform, until it reads modules) can vendor the bundle, `python tools/build_core.py --bundle <file>`, which holds what 0.9.0 held.
+- Load `modules/energy/dici_onto_energy.ttl` beside the core wherever energy terms are used. The Digicities platform reads the modules from its next release: a workspace uses the core and the modules its card names (`ontology_modules`), every vendored module when it names none. A consumer that reads one core file can vendor the bundle, `python tools/build_core.py --bundle <file>`, which holds what 0.9.0 held.
 
 ## [0.9.0] - 2026-11-19
 
