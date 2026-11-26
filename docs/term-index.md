@@ -505,14 +505,14 @@ mapping procedure.
 - **Label:** Flow Capacity
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > **FlowCapacity**
 - **Description:** Maximum flow rate capacity
-- **Default unit:** KiloW
+- **Default unit:** KiloW (from the energy module)
 
 ### FlowRate
 
 - **Label:** Flow Rate
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > **FlowRate**
 - **Description:** Rate of flow over time
-- **Default unit:** KiloW
+- **Default unit:** KiloW (from the energy module)
 
 ### FlowSensor
 
@@ -947,7 +947,7 @@ mapping procedure.
 - **Label:** Process Capacity
 - **Hierarchy:** Thing > Attribute > PhysicalAttribute > **ProcessCapacity**
 - **Description:** Maximum processing capacity
-- **Default unit:** KiloW
+- **Default unit:** KiloW (from the energy module)
 
 ### Reference
 
@@ -1147,7 +1147,7 @@ mapping procedure.
 - **Label:** Storage Capacity
 - **Hierarchy:** Thing > Attribute > PhysicalAttribute > **StorageCapacity**
 - **Description:** Maximum storage capacity
-- **Default unit:** KiloW-HR
+- **Default unit:** KiloW-HR (from the energy module)
 
 ### StorageProcess
 

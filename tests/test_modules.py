@@ -7,6 +7,10 @@ Since 0.10.0 the core names no domain, and each domain is a module beside it
   workspace in another domain can load the core without any module;
 - a module adds terms only: it declares nothing the core declares and changes
   no triple of the core (the build refuses a module that does);
+- of a core term, a module states only what the core leaves open: an
+  annotation the core does not give that term, such as the default unit of a
+  general attribute (a flow rate is kW in energy, m3/s in water). Never a
+  parent, a type or a second label, which would change what the term means;
 - a module uses only its own terms and the core's, never another module's;
 - a module says what it is: an ``owl:Ontology`` that imports the core.
 
@@ -33,7 +37,8 @@ PLATFORM = os.environ.get("DIGICITIES_PLATFORM_DIR")
 
 
 def _terms(g: rdflib.Graph) -> set:
-    return {s for s in g.subjects() if isinstance(s, URIRef) and str(s).startswith(DICI)}
+    """The terms ``g`` declares: the ones it gives a type."""
+    return {s for s in g.subjects(RDF.type, None) if isinstance(s, URIRef) and str(s).startswith(DICI)}
 
 
 def _used(g: rdflib.Graph) -> set:
@@ -58,6 +63,14 @@ def test_the_core_uses_no_term_of_a_module(name):
 def test_a_module_declares_nothing_the_core_declares(name):
     again = _terms(MODULES[name]) & _terms(CORE)
     assert not again, f"module {name} says something about core terms: {sorted(map(str, again))[:10]}"
+
+
+@pytest.mark.parametrize("name", sorted(MODULES))
+def test_a_module_states_of_a_core_term_only_what_the_core_leaves_open(name):
+    annotations = set(CORE.subjects(RDF.type, OWL.AnnotationProperty))
+    wrong = [(s, p) for s, p, _ in MODULES[name] if s in _terms(CORE)
+             and (p not in annotations or (s, p, None) in CORE)]
+    assert not wrong, f"module {name} changes what core terms mean: {wrong[:5]}"
 
 
 @pytest.mark.parametrize("name", sorted(MODULES))

@@ -1329,7 +1329,6 @@
    "op": "add_attribute",
    "name": "FlowCapacity",
    "type": "Physical",
-   "qudt_unit": "KiloW",
    "annotations": {
     "label": "Flow Capacity",
     "label_lang": null,
@@ -1354,7 +1353,6 @@
    "op": "add_attribute",
    "name": "FlowRate",
    "type": "Physical",
-   "qudt_unit": "KiloW",
    "annotations": {
     "label": "Flow Rate",
     "label_lang": null,
@@ -1404,7 +1402,6 @@
    "op": "add_attribute",
    "name": "ProcessCapacity",
    "type": "Physical",
-   "qudt_unit": "KiloW",
    "annotations": {
     "label": "Process Capacity",
     "label_lang": null,
@@ -1429,7 +1426,6 @@
    "op": "add_attribute",
    "name": "StorageCapacity",
    "type": "Physical",
-   "qudt_unit": "KiloW-HR",
    "annotations": {
     "label": "Storage Capacity",
     "label_lang": null,

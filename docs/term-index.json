@@ -1559,7 +1559,8 @@
       "examples": [],
       "scopeNote": null,
       "module": "core",
-      "defaultUnit": "KiloW"
+      "defaultUnit": "KiloW",
+      "defaultUnitModule": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#FlowRate",
@@ -1582,7 +1583,8 @@
       "examples": [],
       "scopeNote": null,
       "module": "core",
-      "defaultUnit": "KiloW"
+      "defaultUnit": "KiloW",
+      "defaultUnitModule": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#FlowSensor",
@@ -2863,7 +2865,8 @@
       "examples": [],
       "scopeNote": null,
       "module": "core",
-      "defaultUnit": "KiloW"
+      "defaultUnit": "KiloW",
+      "defaultUnitModule": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#Reference",
@@ -3420,7 +3423,8 @@
       "examples": [],
       "scopeNote": null,
       "module": "core",
-      "defaultUnit": "KiloW-HR"
+      "defaultUnit": "KiloW-HR",
+      "defaultUnitModule": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#StorageProcess",

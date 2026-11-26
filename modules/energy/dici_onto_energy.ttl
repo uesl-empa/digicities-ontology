@@ -14,17 +14,25 @@ dici_onto:ElectricityDemandProfile a owl:Class ;
     dici_onto:hasDefaultUnit unit:KiloW ;
     dici_onto:hasQuantityKind qudt:Power .
 
+dici_onto:FlowCapacity dici_onto:hasDefaultUnit unit:KiloW .
+
+dici_onto:FlowRate dici_onto:hasDefaultUnit unit:KiloW .
+
 dici_onto:LiquidFuelCarrierAttribute a owl:Class ;
     rdfs:label "Liquid Fuel Carrier Attribute"@en ;
     rdfs:comment "Deprecated in v0.6.0: use LiquidFuelAttribute. Kept for one release."@en ;
     owl:deprecated true ;
     owl:equivalentClass dici_onto:LiquidFuelAttribute .
 
+dici_onto:ProcessCapacity dici_onto:hasDefaultUnit unit:KiloW .
+
 dici_onto:SolidFuelCarrierAttribute a owl:Class ;
     rdfs:label "Solid Fuel Carrier Attribute"@en ;
     rdfs:comment "Deprecated in v0.6.0: use SolidFuelAttribute. Kept for one release."@en ;
     owl:deprecated true ;
     owl:equivalentClass dici_onto:SolidFuelAttribute .
+
+dici_onto:StorageCapacity dici_onto:hasDefaultUnit unit:KiloW-HR .
 
 dici_onto:WindResourceAttribute a owl:Class ;
     rdfs:label "Wind Resource Attribute"@en ;
@@ -196,7 +204,7 @@ dici_onto:hasWindAttribute a owl:ObjectProperty ;
 <https://digicities.info/ontology/energy> a owl:Ontology ;
     rdfs:label "Digicities energy module"@en ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    rdfs:comment "The energy branch of the Digicities ontology: energy carriers, consumers, generators, converters, storage and flows, the meters and sensors for electricity, gas and heat, and the solar and wind resources. It builds on the domain-neutral core and adds terms only; it changes nothing the core says. Its terms are in the same dici_onto: namespace as the core, so their IRIs are those of core 0.9.0 and earlier."@en ;
+    rdfs:comment "The energy branch of the Digicities ontology: energy carriers, consumers, generators, converters, storage and flows, the meters and sensors for electricity, gas and heat, and the solar and wind resources. It builds on the domain-neutral core and adds terms only; it changes nothing the core says, and gives four general attributes of the core (FlowRate, FlowCapacity, ProcessCapacity, StorageCapacity) their energy default units, which the core leaves open. Its terms are in the same dici_onto: namespace as the core, so their IRIs are those of core 0.9.0 and earlier."@en ;
     owl:imports <https://digicities.info/ontology> ;
     owl:versionIRI <https://digicities.info/ontology/energy/0.10.0> ;
     owl:versionInfo "0.10.0" .

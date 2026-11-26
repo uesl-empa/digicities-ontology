@@ -8,7 +8,7 @@ The energy branch of the Digicities ontology, beside the domain-neutral core.
 
 What is in it: energy carriers (`EnergyCarrier` and its subclasses), `EnergyConsumer`, `EnergyGenerator`, `EnergyConverter` and `Turbine`, `EnergyStorage` and `StateOfCharge`, `EnergyCarrierFlow` and the electricity, gas, heat and liquid fuel flows, the electricity, gas and heat meters, `PowerSensor`, `SolarResource` and `Wind`: 55 classes and 34 object properties.
 
-Its terms are in the `dici_onto:` namespace with the same IRIs they had in core 0.9.0, so data written before the split reads the same with the core and this module loaded. It adds terms only: it changes nothing the core says, and the core uses none of its terms.
+Its terms are in the `dici_onto:` namespace with the same IRIs they had in core 0.9.0, so data written before the split reads the same with the core and this module loaded. It adds terms only: it changes nothing the core says, and the core uses none of its terms. Of the core's terms it states one thing the core leaves open: the default units of four general attributes, `FlowRate`, `FlowCapacity` and `ProcessCapacity` in kW and `StorageCapacity` in kWh, so an energy workspace reads them as before 0.10.0.
 
 Load it beside the core:
 

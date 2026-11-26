@@ -94,9 +94,12 @@ def _parent_chain(g: rdflib.Graph, s: rdflib.URIRef, pred: rdflib.URIRef) -> lis
             return chain
 
 
-def build_records(g: rdflib.Graph, parts: dict | None = None) -> list[dict]:
-    """One record per term; ``parts`` maps a term's IRI to the part it comes from."""
+def build_records(g: rdflib.Graph, parts: dict | None = None,
+                  unit_parts: dict | None = None) -> list[dict]:
+    """One record per term; ``parts`` maps a term's IRI to the part it comes from,
+    ``unit_parts`` a term's IRI to the part that states its default unit."""
     parts = parts or {}
+    unit_parts = unit_parts or {}
     records = []
     for rdf_type, kind in KINDS.items():
         for s in g.subjects(RDF.type, rdf_type):
@@ -133,6 +136,10 @@ def build_records(g: rdflib.Graph, parts: dict | None = None) -> list[dict]:
                 qk = _uri_objects(g, s, DICI.hasQuantityKind)
                 if unit:
                     rec["defaultUnit"] = _local(rdflib.URIRef(unit[0]))
+                    # A module may give a core term its unit: say which, since a
+                    # workspace without that module reads the term with no default.
+                    if unit_parts.get(s, rec["module"]) != rec["module"]:
+                        rec["defaultUnitModule"] = unit_parts[s]
                 if qk:
                     rec["quantityKind"] = _local(rdflib.URIRef(qk[0]))
             records.append(rec)
@@ -188,7 +195,8 @@ def render_markdown(records: list[dict]) -> str:
             if r.get("range"):
                 lines.append(f"- **Range:** {', '.join(r['range'])}")
             if r.get("defaultUnit"):
-                lines.append(f"- **Default unit:** {r['defaultUnit']}")
+                lines.append(f"- **Default unit:** {r['defaultUnit']}"
+                             + (f" (from the {r['defaultUnitModule']} module)" if r.get("defaultUnitModule") else ""))
             if r.get("quantityKind"):
                 lines.append(f"- **Quantity kind:** {r['quantityKind']}")
             if r.get("module") not in (None, "core"):
@@ -205,6 +213,7 @@ def main(argv: list[str]) -> int:
 
     g = rdflib.Graph()
     parts: dict = {}
+    unit_parts: dict = {}
     sources = [("core", CORE_TTL)] + [
         (d.name, d / f"dici_onto_{d.name}.ttl") for d in sorted(MODULES_DIR.glob("*"))
         if (d / f"dici_onto_{d.name}.ttl").is_file()]
@@ -212,11 +221,13 @@ def main(argv: list[str]) -> int:
         piece = rdflib.Graph().parse(path, format="turtle")
         for s in piece.subjects():
             parts.setdefault(s, part)
+        for s in piece.subjects(DICI.hasDefaultUnit, None):
+            unit_parts.setdefault(s, part)
         g += piece
     for ext in args.extensions:
         g.parse(ext, format="turtle")
 
-    records = build_records(g, parts)
+    records = build_records(g, parts, unit_parts)
 
     args.out.mkdir(parents=True, exist_ok=True)
     json_path = args.out / "term-index.json"

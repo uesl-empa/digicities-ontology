@@ -11,11 +11,19 @@
 
 <https://digicities.info/ontology/energy> a owl:Ontology ;
     rdfs:label "Digicities energy module"@en ;
-    rdfs:comment "The energy branch of the Digicities ontology: energy carriers, consumers, generators, converters, storage and flows, the meters and sensors for electricity, gas and heat, and the solar and wind resources. It builds on the domain-neutral core and adds terms only; it changes nothing the core says. Its terms are in the same dici_onto: namespace as the core, so their IRIs are those of core 0.9.0 and earlier."@en ;
+    rdfs:comment "The energy branch of the Digicities ontology: energy carriers, consumers, generators, converters, storage and flows, the meters and sensors for electricity, gas and heat, and the solar and wind resources. It builds on the domain-neutral core and adds terms only; it changes nothing the core says, and gives four general attributes of the core (FlowRate, FlowCapacity, ProcessCapacity, StorageCapacity) their energy default units, which the core leaves open. Its terms are in the same dici_onto: namespace as the core, so their IRIs are those of core 0.9.0 and earlier."@en ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     owl:imports <https://digicities.info/ontology> ;
     owl:versionIRI <https://digicities.info/ontology/energy/0.10.0> ;
     owl:versionInfo "0.10.0" .
+
+# Default units the core leaves open. FlowRate, FlowCapacity, ProcessCapacity and
+# StorageCapacity are general (water, goods and people flow and are stored too), so
+# the core states no unit for them; an energy workspace reads them in kW and kWh.
+dici_onto:FlowCapacity dici_onto:hasDefaultUnit unit:KiloW .
+dici_onto:FlowRate dici_onto:hasDefaultUnit unit:KiloW .
+dici_onto:ProcessCapacity dici_onto:hasDefaultUnit unit:KiloW .
+dici_onto:StorageCapacity dici_onto:hasDefaultUnit unit:KiloW-HR .
 
 dici_onto:ElectricityDemandProfile a owl:Class ;
     rdfs:label "Electricity Demand Profile" ;
