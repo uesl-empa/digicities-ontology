@@ -117,13 +117,6 @@ dici_onto:DateTime a owl:NamedIndividual,
     rdfs:label "Date-Time" ;
     rdfs:comment "Temporal precision of a date with time of day"@en .
 
-dici_onto:ElectricityDemandProfile a owl:Class ;
-    rdfs:label "Electricity Demand Profile" ;
-    rdfs:comment "A dynamic attribute representing the electricity demand over time"@en ;
-    rdfs:subClassOf dici_onto:DynamicAttribute ;
-    dici_onto:hasDefaultUnit unit:KiloW ;
-    dici_onto:hasQuantityKind qudt:Power .
-
 dici_onto:GeospatialAttribute a owl:Class ;
     rdfs:label "Geospatial Attribute" ;
     rdfs:comment "Attribute holding geographic data such as coordinates or geometries"@en ;
@@ -282,13 +275,6 @@ dici_onto:builtForService a owl:DatatypeProperty ;
     rdfs:comment "Name of the service a scenario was assembled for. Scenario-provenance metadata"@en ;
     rdfs:domain dici_onto:Scenario ;
     rdfs:range xsd:string .
-
-dici_onto:carriesEnergyCarrier a owl:ObjectProperty ;
-    rdfs:label "carries energy carrier" ;
-    rdfs:comment "The energy carrier being transported by the flow"@en ;
-    rdfs:domain dici_onto:EnergyCarrierFlow ;
-    rdfs:range dici_onto:EnergyCarrier ;
-    rdfs:subPropertyOf dici_onto:carriesResource .
 
 dici_onto:computedAt a owl:DatatypeProperty ;
     rdfs:label "computed at" ;
@@ -893,8 +879,8 @@ skos:definition a owl:AnnotationProperty .
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:source <https://digicities.info/ontology> ;
     rdfs:comment "Digicities is a requirements-driven semantic layer that connects models to the data they need: each model states its inputs as requirements against a shared ontology, and the platform finds, checks and delivers that data from a knowledge graph. This is that shared ontology."@en ;
-    owl:versionIRI <https://digicities.info/ontology/0.9.0> ;
-    owl:versionInfo "0.9.0" .
+    owl:versionIRI <https://digicities.info/ontology/0.10.0> ;
+    owl:versionInfo "0.10.0" .
 
 dici_onto:AnnotationAttribute a owl:Class ;
     rdfs:label "Annotation Attribute" ;

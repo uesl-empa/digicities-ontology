@@ -1,0 +1,33 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dici_onto: <https://digicities.info/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://digicities.info/ontology/energy> a owl:Ontology ;
+    rdfs:label "Digicities energy module"@en ;
+    rdfs:comment "The energy branch of the Digicities ontology: energy carriers, consumers, generators, converters, storage and flows, the meters and sensors for electricity, gas and heat, and the solar and wind resources. It builds on the domain-neutral core and adds terms only; it changes nothing the core says. Its terms are in the same dici_onto: namespace as the core, so their IRIs are those of core 0.9.0 and earlier."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:imports <https://digicities.info/ontology> ;
+    owl:versionIRI <https://digicities.info/ontology/energy/0.10.0> ;
+    owl:versionInfo "0.10.0" .
+
+dici_onto:ElectricityDemandProfile a owl:Class ;
+    rdfs:label "Electricity Demand Profile" ;
+    rdfs:comment "A dynamic attribute representing the electricity demand over time"@en ;
+    rdfs:subClassOf dici_onto:DynamicAttribute ;
+    dici_onto:hasDefaultUnit unit:KiloW ;
+    dici_onto:hasQuantityKind qudt:Power .
+
+dici_onto:carriesEnergyCarrier a owl:ObjectProperty ;
+    rdfs:label "carries energy carrier" ;
+    rdfs:comment "The energy carrier being transported by the flow"@en ;
+    rdfs:domain dici_onto:EnergyCarrierFlow ;
+    rdfs:range dici_onto:EnergyCarrier ;
+    rdfs:subPropertyOf dici_onto:carriesResource .
+

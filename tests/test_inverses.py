@@ -6,13 +6,15 @@ When two properties share an inverse, inference makes them imply each other:
 one of the two predicates then meant nothing once a reasoner had run.
 """
 
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 import rdflib
 from rdflib.namespace import OWL
 
-CORE_TTL = Path(__file__).parent.parent / "core" / "dici_onto_core.ttl"
+sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
+from build_core import load_all  # noqa: E402  the core and its modules
 DICI = rdflib.Namespace("https://digicities.info/ontology#")
 
 
@@ -25,13 +27,13 @@ def _partners(g: rdflib.Graph) -> dict:
 
 
 def test_no_property_shares_an_inverse():
-    g = rdflib.Graph().parse(CORE_TTL, format="turtle")
+    g = load_all()
     shared = {p: sorted(q) for p, q in _partners(g).items() if len(q) > 1}
     assert not shared, f"properties sharing an inverse partner: {shared}"
 
 
 def test_located_in_and_has_location_have_distinct_inverses():
-    g = rdflib.Graph().parse(CORE_TTL, format="turtle")
+    g = load_all()
     partners = _partners(g)
     assert partners[DICI.locatedIn] == {DICI.locationContains}
     assert partners[DICI.hasLocation] == {DICI.locationOf}

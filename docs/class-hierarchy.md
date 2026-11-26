@@ -1,11 +1,12 @@
 # Class hierarchy
 
-Full list of classes defined in `core/dici_onto_core.ttl`, grouped by upper concept. For per-term descriptions, synonyms and examples (the annotations agents map new concepts with), see the generated [term index](term-index.md) and the [mapping guide](AGENT_MAPPING_GUIDE.md). To regenerate this list, run:
+Full list of classes defined in the core (`core/dici_onto_core.ttl`) and its modules, grouped by upper concept. A class marked *(energy)* is in the energy module (`modules/energy/dici_onto_energy.ttl`); every other class is in the core, which names no domain. For per-term descriptions, synonyms and examples (the annotations agents map new concepts with), see the generated [term index](term-index.md) and the [mapping guide](AGENT_MAPPING_GUIDE.md). To regenerate this list, run:
 
 ```python
 import rdflib
 g = rdflib.Graph()
 g.parse("core/dici_onto_core.ttl", format="turtle")
+g.parse("modules/energy/dici_onto_energy.ttl", format="turtle")
 for s, _, _ in g.triples((None, rdflib.RDF.type, rdflib.OWL.Class)):
     if str(s).startswith("https://digicities.info/ontology#"):
         print(str(s).split("#")[1])
@@ -16,7 +17,7 @@ for s, _, _ in g.triples((None, rdflib.RDF.type, rdflib.OWL.Class)):
 - `Component` — physical infrastructure entities
 - `Process` — transformations and operations
 - `Flow` — what moves through the system
-- `Resource` — sources of energy or material
+- `Resource` — sources of energy or material, or anything else a system draws on
 - `Network` — connectivity layer
 - `Location` — spatial context
 - `Attribute` — measurable properties (see [attribute-types.md](attribute-types.md))
@@ -33,12 +34,12 @@ for s, _, _ in g.triples((None, rdflib.RDF.type, rdflib.OWL.Class)):
 Physical things in the world.
 
 - `Component`
-  - `Converter`, `EnergyConverter`, `MaterialConverter`, `Turbine`
-  - `Storage`, `EnergyStorage`, `MaterialStorage`
-  - `Sensor`, `FlowSensor`, `PowerSensor`, `PressureSensor`, `TemperatureSensor`
-  - `Meter`, `ElectricityMeter`, `GasMeter`, `HeatMeter`
+  - `Converter`, `EnergyConverter` *(energy)*, `MaterialConverter`, `Turbine` *(energy)*
+  - `Storage`, `EnergyStorage` *(energy)*, `MaterialStorage`
+  - `Sensor`, `FlowSensor`, `PowerSensor` *(energy)*, `PressureSensor`, `TemperatureSensor`
+  - `Meter`, `ElectricityMeter` *(energy)*, `GasMeter` *(energy)*, `HeatMeter` *(energy)*
   - `Controller`, `Actuator`, `Switch`, `Valve`, `Damper`, `CircuitBreaker`
-  - `EnergyConsumer`, `EnergyGenerator`
+  - `EnergyConsumer` *(energy)*, `EnergyGenerator` *(energy)*
   - `Device` — generic catch-all
   - `Junction` — connection nodes
   - `ComponentLink` — connectivity edges
@@ -66,15 +67,12 @@ What happens inside or between components.
 Stuff that moves.
 
 - `Flow`
-  - `ElectricityFlow`
-  - `HeatFlow`
-  - `GasFlow`
-  - `LiquidFuelFlow`
   - `MaterialFlow`
   - `InformationFlow`
-  - `EnergyCarrierFlow`
+  - `EnergyCarrierFlow` *(energy)*
+    - `ElectricityFlow`, `HeatFlow`, `GasFlow`, `LiquidFuelFlow` *(energy)*
 
-## Energy carriers
+## Energy carriers (energy module)
 
 - `EnergyCarrier`
   - `ElectricityCarrier`
@@ -88,7 +86,7 @@ Where energy/material comes from.
 
 - `Resource`
   - `RenewableResource`
-    - `SolarResource`, `Wind`
+    - `SolarResource` *(energy)*, `Wind` *(energy)*
   - `NonRenewableResource`
 
 ## Networks
@@ -128,7 +126,7 @@ The core file is built by the Ontology Manager (`tools/build_core.py`), so the c
 
 - `FlowCapacity`, `FlowRate`
 - `ProcessCapacity`
-- `StorageCapacity`, `StateOfCharge`
+- `StorageCapacity`, `StateOfCharge` *(energy)*
 - `SwitchState`, `ActuatorPosition`, `SetPoint`
 - `Efficiency`, `SamplingRate`, `MeasurementAccuracy`, `MeasurementValue`, `MeterReading`
 

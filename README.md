@@ -4,16 +4,21 @@ Digicities is a requirements-driven semantic layer that connects models to the d
 
 This repository holds that shared ontology (OWL/RDF, CC BY 4.0). It is the vocabulary both sides use. People who hold data describe their system with it, as components with attributes: a building, a turbine, a district, a sensor, a process. People who build models state what their model needs in the same terms, for example `WindTurbine.HubHeight`. Because both sides use the same terms, the [Digicities platform](https://github.com/uesl-empa/digicities-platform) can match a model's requirements to the data without a hand-written translation for each pair.
 
-Concretely, the ontology defines a small set of upper-level classes (`Component`, `Process`, `Flow`, `Resource`, `Network`, `Location`, ...), a domain vocabulary (energy carriers, converters, storage, sensors, meters, controllers), and the attribute types used to attach values to instances (physical, cost, categorical, event, curve, data path, identifier, ...; see [`docs/attribute-types.md`](docs/attribute-types.md)). Energy systems are where it started, not its limit. The TTL works on its own with any RDF tool.
+Concretely, the ontology has two parts. The **core** names no domain: a small set of upper-level classes (`Component`, `Process`, `Flow`, `Resource`, `Network`, `Location`, `Device`, `Material`, `Observation`, ...), the attribute types used to attach values to instances (physical, cost, categorical, event, curve, data path, identifier, ...; see [`docs/attribute-types.md`](docs/attribute-types.md)), and the patterns for time series, configuration, catalogues, collections and provenance. Each domain is a **module** beside it; the first is **energy** (energy carriers, consumers, generators, converters, storage and flows, meters and sensors for electricity, gas and heat, solar and wind resources). Energy systems are where it started, not its limit. The TTL files work on their own with any RDF tool.
 
 ## Structure
 
 ```
 core/
-├── dici_onto_core.ttl          # the ontology itself: BUILT, never edited by hand
+├── dici_onto_core.ttl          # the domain-neutral core: BUILT, never edited by hand
 ├── bare_core.ttl               # the hand-authored part (top classes, value kinds, link and value properties)
 ├── scaffold_instructions.json  # Ontology Manager ops that add every component class and its scaffold
 └── qudt_units.txt              # QUDT unit list referenced by Physical/Cost attributes
+modules/
+└── energy/
+    ├── dici_onto_energy.ttl    # the energy module: BUILT on the core, never edited by hand
+    ├── bare_energy.ttl         # its ontology header and hand-authored terms
+    └── energy_instructions.json  # Ontology Manager ops that add its component classes and their scaffold
 docs/
 ├── overview.md          # scope, design principles, namespaces
 ├── attribute-types.md   # the attribute-type classes and what they model
@@ -23,19 +28,20 @@ docs/
 ├── term-index.json      # generated agent-facing term lookup (labels, comments, SKOS)
 └── term-index.md        # human-readable rendering of the term index
 tools/
-├── build_core.py            # builds core/dici_onto_core.ttl through the platform's Ontology Manager
+├── build_core.py            # builds the core and each module through the platform's Ontology Manager
 ├── validate_extension.py    # library for partners to validate their workspace's extensions
 └── generate_term_index.py   # regenerates docs/term-index.{json,md} from the TTL
 tests/
 ├── test_parses.py       # rdflib smoke parse + sanity-check triple count
 ├── test_annotations.py  # annotation coverage + stale-term-index guard
-├── test_build_core.py   # rebuild == committed core; the pattern holds; versions agree
+├── test_build_core.py   # rebuild == committed core and modules; the pattern holds; versions agree
+├── test_modules.py      # the core stands alone; a module only adds terms
 └── test_inverses.py     # no two properties share an inverse
 ```
 
 ## Managing Ontology Extensions
 
-This repo holds **only the core ontology**, versioned and released. Extensions (new classes and properties your project needs) are authored in the Digicities workspace that uses them, in the workspace's own `ontology/extensions/*.ttl` files and also the workspace graph. Extensions use the same `dici_onto:` namespace as core. Two reasons:
+This repo holds **the core ontology and its domain modules**, versioned and released together. Extensions (new classes and properties your project needs) are authored in the Digicities workspace that uses them, in the workspace's own `ontology/extensions/*.ttl` files and also the workspace graph. Extensions use the same `dici_onto:` namespace as core. Two reasons:
 
 - SPARQL queries find core and extension terms uniformly. No UNION over multiple namespaces.
 - Concepts that later get promoted into core don't change IRI. Workspace data and queries keep working unchanged.
@@ -59,13 +65,14 @@ pip install rdflib
 ```python
 import rdflib
 g = rdflib.Graph()
-g.parse("core/dici_onto_core.ttl", format="turtle")
+g.parse("core/dici_onto_core.ttl", format="turtle")              # the core, no domain
+g.parse("modules/energy/dici_onto_energy.ttl", format="turtle")  # add the energy module if you need it
 print(len(g), "triples")
 ```
 
 ## Quick start
 
-Drop `core/dici_onto_core.ttl` into your triplestore as a named graph. The platform loads it (with the workspace's extensions) into `<http://ontology_dici_onto>`; instance data goes to `<http://classes_and_attributes>`. The ontology declares itself as `<https://digicities.info/ontology>` and uses the `dici_onto:` prefix (`https://digicities.info/ontology#`).
+Drop `core/dici_onto_core.ttl` into your triplestore as a named graph, and each module your data uses beside it. A tool that loads one file can have the core and every module in one: `python tools/build_core.py --bundle dici_onto_all.ttl`. The platform loads it (with the workspace's extensions) into `<http://ontology_dici_onto>`; instance data goes to `<http://classes_and_attributes>`. The ontology declares itself as `<https://digicities.info/ontology>` and uses the `dici_onto:` prefix (`https://digicities.info/ontology#`).
 
 ## Namespace
 
@@ -75,7 +82,7 @@ The ontology re-uses QUDT for units and quantity kinds (`http://qudt.org/schema/
 
 ## Versioning
 
-Semver. The current release is **v0.9.0**: what a flow carries (`carriesResource`, `carriesEnergyCarrier`) is a component link, under `linksComponent`. The release before added what a service returns (`ComponentAttributeOutput`). The release before that was the provenance release: `hasReference` is the core's property for where data came from, `hasSource` is only the flow property, the core no longer gives `qudt:unit` and `qudt:value` Digicities meaning, and a scenario inherits the overrides of the scenarios it is `basedOn`. Since the scaffold release (0.6.0) the core is built by replaying `core/scaffold_instructions.json` through the Digicities platform's Ontology Manager onto `core/bare_core.ttl`, so every component class has its category and general predicate by construction (range = the category), exactly like a workspace extension. Renamed terms stay one release as `owl:deprecated` aliases. See [`CHANGELOG.md`](CHANGELOG.md).
+Semver. The current release is **v0.10.0**: the core is split into a domain-neutral core and an energy module. No term changed: together they hold exactly what the core held before, under the same IRIs. The release before made what a flow carries (`carriesResource`, `carriesEnergyCarrier`) a component link, under `linksComponent`. The one before that added what a service returns (`ComponentAttributeOutput`). The release before that was the provenance release: `hasReference` is the core's property for where data came from, `hasSource` is only the flow property, the core no longer gives `qudt:unit` and `qudt:value` Digicities meaning, and a scenario inherits the overrides of the scenarios it is `basedOn`. Since the scaffold release (0.6.0) the core is built by replaying `core/scaffold_instructions.json` through the Digicities platform's Ontology Manager onto `core/bare_core.ttl`, so every component class has its category and general predicate by construction (range = the category), exactly like a workspace extension. A module is built the same way, on top of the built core. Renamed terms stay one release as `owl:deprecated` aliases. See [`CHANGELOG.md`](CHANGELOG.md).
 
 To change the core, edit `bare_core.ttl` or `scaffold_instructions.json`, then rebuild:
 
@@ -112,7 +119,7 @@ If you use the Digicities ontology in published work, please cite it:
   title   = {Digicities Ontology},
   author  = {Allan, James},
   year    = {2026},
-  version = {0.9.0},
+  version = {0.10.0},
   url     = {https://github.com/uesl-empa/digicities-ontology},
 }
 ```

@@ -2,6 +2,23 @@
 
 All notable changes to the Digicities ontology are recorded here. The project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.0] - 2026-11-26
+
+The core names no domain; energy is a module beside it.
+
+### Changed
+- **Split into a domain-neutral core and an energy module.** `core/dici_onto_core.ttl` now holds only what names no domain: the top classes (`Component`, `Location`, `Device`, `Flow`, `Material`, `Observation`, `Process`, `Network`, `Junction`, `Storage`, `Converter`, `Resource`, `Actor` and their general subclasses), the attribute kinds, and the patterns for time series, configuration, catalogues, collections, scenarios, services and provenance: 123 classes, 133 object, 65 datatype and 11 annotation properties. The energy terms are the new module `modules/energy/dici_onto_energy.ttl` (`<https://digicities.info/ontology/energy>`, which imports the core): `EnergyCarrier`, `EnergyConsumer`, `EnergyGenerator` and their subclasses, `EnergyConverter`, `Turbine`, `EnergyStorage`, `EnergyCarrierFlow` and the electricity, gas, heat and liquid fuel flows, the electricity, gas and heat meters, `PowerSensor`, `SolarResource`, `Wind`, `StateOfCharge`, `ElectricityDemandProfile` and `carriesEnergyCarrier`, with their scaffold and deprecated aliases: 55 classes and 34 object properties.
+- **No term changed.** Every term keeps its IRI (still `dici_onto:`) and every statement: the core and the energy module together are the 0.9.0 core, apart from the two ontology headers. Data written against 0.9.0 or earlier reads the same with both loaded.
+- **The core stands alone.** No triple of the core uses an energy term, so a workspace in another domain can load the core without the module. Tests hold this for every module: the core uses no module's term, a module declares nothing the core declares and uses no other module's terms, and the build refuses a module that changes a triple of the core.
+- **Modules are built like extensions.** `tools/build_core.py` builds the core as before, then replays each module's `<name>_instructions.json` through the Ontology Manager onto the core plus the module's `bare_<name>.ttl`; what that adds is the module. `--bundle <file>` writes the core and every module as one file.
+- **Tools read the modules.** The term index covers the core and every module and says which part each term is from (`module`); the extension validator refuses an extension that redefines a module's term, as it does a core term.
+
+### Not changed, to decide
+- Four general attributes carry energy default units: `FlowRate` and `FlowCapacity` (on `Flow`) and `ProcessCapacity` (on `Process`) in kW, and `StorageCapacity` (on `Storage`) in kWh. Changing a default unit changes what the core says, so they are kept as they were.
+
+### Migration
+- Load `modules/energy/dici_onto_energy.ttl` beside the core wherever energy terms are used. A consumer that reads one core file (the Digicities platform, until it reads modules) can vendor the bundle, `python tools/build_core.py --bundle <file>`, which holds what 0.9.0 held.
+
 ## [0.9.0] - 2026-11-19
 
 What a flow carries is a component link.

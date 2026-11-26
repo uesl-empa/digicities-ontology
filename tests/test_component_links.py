@@ -6,12 +6,14 @@ otherwise link-following code cannot reach a flow's carrier, and data that
 states carriesEnergyCarrier is written with the generic linksComponent.
 """
 
+import sys
 from pathlib import Path
 
 import rdflib
 from rdflib.namespace import RDFS
 
-CORE_TTL = Path(__file__).parent.parent / "core" / "dici_onto_core.ttl"
+sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
+from build_core import load_all  # noqa: E402  the core and its modules
 DICI = rdflib.Namespace("https://digicities.info/ontology#")
 
 
@@ -20,6 +22,6 @@ def _reaches(g: rdflib.Graph, prop, root) -> bool:
 
 
 def test_what_a_flow_carries_is_a_component_link():
-    g = rdflib.Graph().parse(CORE_TTL, format="turtle")
+    g = load_all()
     for prop in (DICI.carriesResource, DICI.carriesEnergyCarrier):
         assert _reaches(g, prop, DICI.linksComponent), f"{prop} is not under linksComponent"

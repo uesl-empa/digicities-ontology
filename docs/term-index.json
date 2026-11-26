@@ -12,7 +12,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Collaborator",
@@ -25,7 +26,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Institution",
@@ -38,7 +40,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Synonymous",
@@ -55,7 +58,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#abbreviation",
@@ -72,7 +76,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#aggregatesAttribute",
@@ -85,7 +90,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#definition",
@@ -102,7 +108,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#hasDefaultTemporalPrecision",
@@ -115,7 +122,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#hasDefaultUnit",
@@ -128,7 +136,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#hasQuantityKind",
@@ -141,7 +150,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#usesStatistic",
@@ -154,7 +164,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Actor",
@@ -178,7 +189,8 @@
       "examples": [
         "A utility company, a grid operator, a municipality, a household, a regulator"
       ],
-      "scopeNote": "Use for humans and organisations that own, operate or regulate components. Automatic acting equipment is a Device (Actuator, Controller), not an Actor."
+      "scopeNote": "Use for humans and organisations that own, operate or regulate components. Automatic acting equipment is a Device (Actuator, Controller), not an Actor.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ActorAttribute",
@@ -197,7 +209,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Actuator",
@@ -217,7 +230,8 @@
       "examples": [
         "Valve actuator, damper motor, relay"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ActuatorAttribute",
@@ -237,7 +251,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ActuatorPosition",
@@ -260,6 +275,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "defaultUnit": "PERCENT"
     },
     {
@@ -278,7 +294,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#AnnotationAttribute",
@@ -301,7 +318,8 @@
       "examples": [
         "Data-quality remark, operator note"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Assumption",
@@ -317,7 +335,8 @@
         "What-if Change"
       ],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#AssumptionSeries",
@@ -334,7 +353,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#AssumptionSingle",
@@ -351,7 +371,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Attribute",
@@ -376,7 +397,8 @@
       "examples": [
         "Rated power, floor area, insulation class, electricity demand profile"
       ],
-      "scopeNote": "Concrete attribute classes subclass BOTH a kind (PhysicalAttribute, CategoricalAttribute, DynamicAttribute, ...) AND the owning component's attribute-group class (e.g. TurbineAttribute)."
+      "scopeNote": "Concrete attribute classes subclass BOTH a kind (PhysicalAttribute, CategoricalAttribute, DynamicAttribute, ...) AND the owning component's attribute-group class (e.g. TurbineAttribute).",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#CategoricalAttribute",
@@ -396,7 +418,8 @@
       "examples": [
         "Insulation class (Poor / Average / Good), tariff type (Flat / Variable / Dual)"
       ],
-      "scopeNote": "Declare the allowed values as named individuals of the concrete attribute class (the Ontology Manager does this); state the value of an attribute with hasCategoricalValue, never as an extra rdf:type."
+      "scopeNote": "Declare the allowed values as named individuals of the concrete attribute class (the Ontology Manager does this); state the value of an attribute with hasCategoricalValue, never as an extra rdf:type.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#CircuitBreaker",
@@ -415,7 +438,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#CircuitBreakerAttribute",
@@ -436,7 +460,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ColdCarrier",
@@ -457,7 +482,8 @@
       "examples": [
         "Chilled water, brine"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#ColdCarrierAttribute",
@@ -478,7 +504,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#Collection",
@@ -491,7 +518,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Component",
@@ -510,7 +538,8 @@
       "examples": [
         "Buildings, turbines, districts, pipes, energy carriers, grid operators"
       ],
-      "scopeNote": "Every new component type in an extension must be rdfs:subClassOf* Component or it will not appear in the platform UI. Measurable properties are NOT Components - subclass Attribute instead."
+      "scopeNote": "Every new component type in an extension must be rdfs:subClassOf* Component or it will not appear in the platform UI. Measurable properties are NOT Components - subclass Attribute instead.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ComponentAttribute",
@@ -528,7 +557,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ComponentAttributeOutput",
@@ -545,7 +575,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ComponentAttributeRequirement",
@@ -562,7 +593,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ComponentComponentRequirement",
@@ -579,7 +611,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ComponentLink",
@@ -592,7 +625,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#CompositeWeatherObservation",
@@ -618,7 +652,8 @@
       "examples": [
         "An EPW weather file for Zurich backing a building simulation; a TMY3 dataset for a site"
       ],
-      "scopeNote": "Reference the file from an attribute via hasDataPath. A single observed weather variable (one temperature series) belongs on a WeatherObservation as an ordinary attribute instead."
+      "scopeNote": "Reference the file from an attribute via hasDataPath. A single observed weather variable (one temperature series) belongs on a WeatherObservation as an ordinary attribute instead.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#CompositeWeatherObservationAttribute",
@@ -639,7 +674,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ConfigurationAttribute",
@@ -665,7 +701,8 @@
       "examples": [
         "Wake model type (Bastankhah_PorteAgel_2014), wake decay constant k, turbulence intensity used by the model, simulation name, input/output stream address, run frequency"
       ],
-      "scopeNote": "The test is whether the value is a boundary condition of the model run. A property you could observe or measure on the component itself (a turbine's hub height, a room's floor area) is NOT configuration, even when only one model uses it."
+      "scopeNote": "The test is whether the value is a boundary condition of the model run. A property you could observe or measure on the component itself (a turbine's hub height, a room's floor area) is NOT configuration, even when only one model uses it.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Controller",
@@ -689,7 +726,8 @@
       "examples": [
         "Thermostat, building management system, SCADA controller"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ControllerAttribute",
@@ -709,7 +747,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ConversionProcess",
@@ -729,7 +768,8 @@
       "examples": [
         "Gas to heat in a boiler; electricity to heat in a heat pump"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ConversionProcessAttribute",
@@ -749,7 +789,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Converter",
@@ -771,7 +812,8 @@
       "examples": [
         "Heat pump, boiler, electrolyser, turbine, inverter"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ConverterAttribute",
@@ -790,7 +832,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#CurveAttribute",
@@ -810,7 +853,8 @@
       "examples": [
         "Heat pump COP as a function of outdoor temperature"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#CustomPhysicalRatioAttribute",
@@ -828,7 +872,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Damper",
@@ -847,7 +892,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#DamperAttribute",
@@ -868,7 +914,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#DataPathAttribute",
@@ -886,7 +933,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#DescriptiveStatistics",
@@ -899,7 +947,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Device",
@@ -921,7 +970,8 @@
       "examples": [
         "Sensors, meters, controllers, switches, actuators"
       ],
-      "scopeNote": "Use for monitoring, control and measurement equipment. Machinery that converts or stores energy belongs under Converter or Storage, not Device."
+      "scopeNote": "Use for monitoring, control and measurement equipment. Machinery that converts or stores energy belongs under Converter or Storage, not Device.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#DeviceAttribute",
@@ -940,7 +990,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Distribution",
@@ -953,7 +1004,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#DistributionBin",
@@ -966,7 +1018,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#DynamicAttribute",
@@ -986,7 +1039,8 @@
       "examples": [
         "Electricity demand profile, wind speed series, outdoor temperature"
       ],
-      "scopeNote": "Link the data via hasTimeSeries or the time-series reference properties; forecasts use FutureTimeSeries, measurements HistoricTimeSeries."
+      "scopeNote": "Link the data via hasTimeSeries or the time-series reference properties; forecasts use FutureTimeSeries, measurements HistoricTimeSeries.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Efficiency",
@@ -1009,6 +1063,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "defaultUnit": "PERCENT"
     },
     {
@@ -1029,7 +1084,8 @@
       "examples": [
         "Grid electricity, self-generated PV electricity"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#ElectricityCarrierAttribute",
@@ -1049,7 +1105,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#ElectricityDemandProfile",
@@ -1069,6 +1126,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "defaultUnit": "KiloW",
       "quantityKind": "Power"
     },
@@ -1090,6 +1148,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "defaultUnit": "KiloW"
     },
     {
@@ -1111,7 +1170,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#ElectricityMeter",
@@ -1131,6 +1191,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "defaultUnit": "KiloW-HR"
     },
     {
@@ -1152,7 +1213,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#EnergyCarrier",
@@ -1174,7 +1236,8 @@
       "examples": [
         "Electricity, district heat, natural gas, hydrogen, biomass"
       ],
-      "scopeNote": "EnergyCarrier is the commodity (what), Flow is its movement (the transfer), Network is the infrastructure it moves through."
+      "scopeNote": "EnergyCarrier is the commodity (what), Flow is its movement (the transfer), Network is the infrastructure it moves through.",
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#EnergyCarrierAttribute",
@@ -1193,7 +1256,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#EnergyCarrierFlow",
@@ -1213,7 +1277,8 @@
       "examples": [
         "Electricity flow, heat flow, gas flow"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#EnergyCarrierFlowAttribute",
@@ -1233,7 +1298,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#EnergyConsumer",
@@ -1256,7 +1322,8 @@
       "examples": [
         "A building heating load, an EV charging station, an industrial process line"
       ],
-      "scopeNote": "Use for demand-side entities. A component that transforms energy onward rather than consuming it is a Converter."
+      "scopeNote": "Use for demand-side entities. A component that transforms energy onward rather than consuming it is a Converter.",
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#EnergyConsumerAttribute",
@@ -1275,7 +1342,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#EnergyConverter",
@@ -1295,7 +1363,8 @@
       "examples": [
         "Heat pump, boiler, fuel cell, inverter, wind turbine generator"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#EnergyConverterAttribute",
@@ -1315,7 +1384,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#EnergyGenerator",
@@ -1339,7 +1409,8 @@
       "examples": [
         "PV plant, diesel genset, CHP unit"
       ],
-      "scopeNote": "The generating equipment is an EnergyGenerator (or a Converter subclass such as Turbine); the site it stands on (e.g. a wind park as a place) is a Location."
+      "scopeNote": "The generating equipment is an EnergyGenerator (or a Converter subclass such as Turbine); the site it stands on (e.g. a wind park as a place) is a Location.",
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#EnergyGeneratorAttribute",
@@ -1358,7 +1429,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#EnergyStorage",
@@ -1378,7 +1450,8 @@
       "examples": [
         "Battery, thermal storage tank, hydrogen storage"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#EnergyStorageAttribute",
@@ -1398,7 +1471,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#EventAttribute",
@@ -1418,7 +1492,8 @@
       "examples": [
         "Outage event, maintenance window"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Flow",
@@ -1440,7 +1515,8 @@
       "examples": [
         "Electricity flow from the grid to a building; heat flow from a plant into a district network"
       ],
-      "scopeNote": "A Flow connects a source Component to a destination Component (hasSource / hasDestination) and carries a Resource or EnergyCarrier (carriesResource). Use the typed subclasses (ElectricityFlow, HeatFlow, ...) where one fits."
+      "scopeNote": "A Flow connects a source Component to a destination Component (hasSource / hasDestination) and carries a Resource or EnergyCarrier (carriesResource). Use the typed subclasses (ElectricityFlow, HeatFlow, ...) where one fits.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#FlowAttribute",
@@ -1459,7 +1535,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#FlowCapacity",
@@ -1481,6 +1558,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "defaultUnit": "KiloW"
     },
     {
@@ -1503,6 +1581,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "defaultUnit": "KiloW"
     },
     {
@@ -1523,6 +1602,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "defaultUnit": "M3-PER-SEC"
     },
     {
@@ -1544,7 +1624,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#FuelCarrier",
@@ -1566,7 +1647,8 @@
       "examples": [
         "Natural gas, heating oil, wood pellets, hydrogen"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#FuelCarrierAttribute",
@@ -1586,7 +1668,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#FutureTimeSeries",
@@ -1607,7 +1690,8 @@
         "Projection"
       ],
       "examples": [],
-      "scopeNote": "A wind, weather or demand forecast attaches to a DynamicAttribute via hasFutureTimeSeries."
+      "scopeNote": "A wind, weather or demand forecast attaches to a DynamicAttribute via hasFutureTimeSeries.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#GasFlow",
@@ -1627,6 +1711,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "defaultUnit": "M3-PER-SEC"
     },
     {
@@ -1648,7 +1733,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#GasMeter",
@@ -1668,6 +1754,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "defaultUnit": "M3"
     },
     {
@@ -1689,7 +1776,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#GaseousFuelCarrier",
@@ -1710,7 +1798,8 @@
       "examples": [
         "Natural gas, biogas, hydrogen"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#GaseousFuelCarrierAttribute",
@@ -1731,7 +1820,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#GeospatialAttribute",
@@ -1751,7 +1841,8 @@
       "examples": [
         "Latitude and longitude of a site; a boundary polygon"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#GroupedSet",
@@ -1768,7 +1859,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#HeatCarrier",
@@ -1789,7 +1881,8 @@
       "examples": [
         "District heating water, steam"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#HeatCarrierAttribute",
@@ -1810,7 +1903,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#HeatFlow",
@@ -1830,6 +1924,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "defaultUnit": "KiloW"
     },
     {
@@ -1851,7 +1946,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#HeatMeter",
@@ -1871,6 +1967,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "defaultUnit": "KiloW-HR"
     },
     {
@@ -1892,7 +1989,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#HistoricTimeSeries",
@@ -1912,7 +2010,8 @@
         "Measured Data"
       ],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#IdentifierAttribute",
@@ -1930,7 +2029,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#InformationFlow",
@@ -1950,7 +2050,8 @@
       "examples": [
         "Sensor readings sent to a controller; a control signal sent to an actuator"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#InformationFlowAttribute",
@@ -1970,7 +2071,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Junction",
@@ -1993,7 +2095,8 @@
       "examples": [
         "Electrical busbar, pipe tee, district-heating manifold"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#JunctionAttribute",
@@ -2012,7 +2115,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#LiquidFuel",
@@ -2033,7 +2137,8 @@
       "examples": [
         "Heating oil, diesel, biofuel"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#LiquidFuelAttribute",
@@ -2054,7 +2159,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#LiquidFuelCarrierAttribute",
@@ -2067,7 +2173,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#LiquidFuelFlow",
@@ -2087,6 +2194,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "defaultUnit": "L-PER-SEC"
     },
     {
@@ -2108,7 +2216,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#LiveTimeSeries",
@@ -2128,7 +2237,8 @@
         "Real-time Data"
       ],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Location",
@@ -2154,7 +2264,8 @@
       "examples": [
         "A wind park, a city district, a campus, a building plot, a municipality"
       ],
-      "scopeNote": "Use as the parent for spatial grouping concepts: a WindPark or a Campus is a Location. Do not use Network (connectivity infrastructure) or Junction (flow nodes) for spatial grouping. Components attach to a Location via dici_onto:locatedAt."
+      "scopeNote": "Use as the parent for spatial grouping concepts: a WindPark or a Campus is a Location. Do not use Network (connectivity infrastructure) or Junction (flow nodes) for spatial grouping. Components attach to a Location via dici_onto:locatedAt.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#LocationAttribute",
@@ -2173,7 +2284,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Material",
@@ -2192,7 +2304,8 @@
       "examples": [
         "Water, waste, construction material, industrial feedstock"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#MaterialAttribute",
@@ -2211,7 +2324,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#MaterialConverter",
@@ -2231,7 +2345,8 @@
       "examples": [
         "Waste incinerator, biogas digester, recycling plant"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#MaterialConverterAttribute",
@@ -2251,7 +2366,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#MaterialFlow",
@@ -2271,7 +2387,8 @@
       "examples": [
         "Waste stream, water supply, feedstock delivery"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#MaterialFlowAttribute",
@@ -2291,7 +2408,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#MaterialStorage",
@@ -2311,7 +2429,8 @@
       "examples": [
         "Water reservoir, silo, warehouse, fuel depot"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#MaterialStorageAttribute",
@@ -2331,7 +2450,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#MeasurementAccuracy",
@@ -2353,6 +2473,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "defaultUnit": "PERCENT"
     },
     {
@@ -2373,7 +2494,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Meter",
@@ -2395,7 +2517,8 @@
       "examples": [
         "Electricity meter, gas meter, heat meter"
       ],
-      "scopeNote": "Meters record cumulative consumption or production over time; instantaneous physical quantities are measured by Sensors."
+      "scopeNote": "Meters record cumulative consumption or production over time; instantaneous physical quantities are measured by Sensors.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#MeterAttribute",
@@ -2415,7 +2538,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#MeterReading",
@@ -2435,7 +2559,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Network",
@@ -2458,7 +2583,8 @@
       "examples": [
         "Electricity distribution grid, gas pipeline network, district heating network"
       ],
-      "scopeNote": "Network is the connective infrastructure through which flows move; the moving quantity itself is a Flow, and spatial grouping is a Location."
+      "scopeNote": "Network is the connective infrastructure through which flows move; the moving quantity itself is a Flow, and spatial grouping is a Location.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#NetworkAttribute",
@@ -2477,7 +2603,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#NonRenewableResource",
@@ -2497,7 +2624,8 @@
       "examples": [
         "Coal, crude oil, natural gas reserves"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#NonRenewableResourceAttribute",
@@ -2517,7 +2645,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Observation",
@@ -2541,7 +2670,8 @@
       "examples": [
         "A weather record for a site; an observed traffic count on a road; an air-quality reading for a district"
       ],
-      "scopeNote": "Use when only the observed data matters. If the observing device IS part of the model, attach the data to that device (Sensor, Meter) instead; a single measured property of an existing component stays an Attribute on that component, not an Observation."
+      "scopeNote": "Use when only the observed data matters. If the observing device IS part of the model, attach the data to that device (Sensor, Meter) instead; a single measured property of an existing component stays an Attribute on that component, not an Observation.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ObservationAttribute",
@@ -2560,7 +2690,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#PhysicalAttribute",
@@ -2580,7 +2711,8 @@
       "examples": [
         "Rated power (kW), rotor diameter (m), floor area (m2)"
       ],
-      "scopeNote": "Use when the value is a number with a QUDT unit. Enumerated values are CategoricalAttribute; time-varying values are DynamicAttribute."
+      "scopeNote": "Use when the value is a number with a QUDT unit. Enumerated values are CategoricalAttribute; time-varying values are DynamicAttribute.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#PowerSensor",
@@ -2600,6 +2732,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "defaultUnit": "KiloW"
     },
     {
@@ -2621,7 +2754,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#PressureSensor",
@@ -2641,6 +2775,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "defaultUnit": "PA"
     },
     {
@@ -2662,7 +2797,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Process",
@@ -2684,7 +2820,8 @@
       "examples": [
         "Space heating, combustion in a boiler, charging a battery"
       ],
-      "scopeNote": "A Process is the activity; the equipment performing it is a Component subclass (Converter, Storage, ...)."
+      "scopeNote": "A Process is the activity; the equipment performing it is a Component subclass (Converter, Storage, ...).",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ProcessAttribute",
@@ -2703,7 +2840,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ProcessCapacity",
@@ -2724,6 +2862,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "defaultUnit": "KiloW"
     },
     {
@@ -2742,7 +2881,8 @@
       "examples": [
         "A journal article identified by DOI backing an efficiency value"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ReferenceType",
@@ -2757,7 +2897,8 @@
       "examples": [
         "DOI"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#RenewableResource",
@@ -2777,7 +2918,8 @@
       "examples": [
         "Wind, solar irradiation, hydro, geothermal heat"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#RenewableResourceAttribute",
@@ -2797,7 +2939,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Resource",
@@ -2819,7 +2962,8 @@
       "examples": [
         "Wind, solar irradiation, groundwater, coal deposit"
       ],
-      "scopeNote": "The wind blowing over a site is a Resource; the electricity generated from it is an ElectricityCarrier; the machine converting it is a Turbine."
+      "scopeNote": "The wind blowing over a site is a Resource; the electricity generated from it is an ElectricityCarrier; the machine converting it is a Turbine.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ResourceAttribute",
@@ -2838,7 +2982,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#SamplingRate",
@@ -2859,6 +3004,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "defaultUnit": "HZ"
     },
     {
@@ -2878,7 +3024,8 @@
       "examples": [
         "A baseline scenario; a heat-pump-retrofit scenario derived from it with modified heating attributes"
       ],
-      "scopeNote": "Scenarios are thin: they reference the replica's components and carry only superseding attributes marked with usedInScenario."
+      "scopeNote": "Scenarios are thin: they reference the replica's components and carry only superseding attributes marked with usedInScenario.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Sensor",
@@ -2902,7 +3049,8 @@
       "examples": [
         "Temperature sensor, pressure sensor, anemometer, pyranometer"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#SensorAttribute",
@@ -2922,7 +3070,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Service",
@@ -2941,7 +3090,8 @@
       "examples": [
         "Energy simulator, flexibility optimizer, wind power forecaster"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ServiceConfiguration",
@@ -2960,7 +3110,8 @@
       "examples": [
         "simulation_alkmaar (wake model, k, TI) applying to WindPark Alkmaar; a runtime profile holding a forecaster's input and output stream addresses"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ServiceRequirement",
@@ -2975,7 +3126,8 @@
       "examples": [
         "A wind power forecaster requiring a Location with a wind speed DynamicAttribute"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Set",
@@ -2992,7 +3144,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#SetPoint",
@@ -3014,7 +3167,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#SimpleCostAttribute",
@@ -3034,7 +3188,8 @@
       "examples": [
         "Investment cost in EUR"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#SimpleValueAttribute",
@@ -3052,7 +3207,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#SolarResource",
@@ -3074,7 +3230,8 @@
         "Solar Irradiation"
       ],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#SolarResourceAttribute",
@@ -3095,7 +3252,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#SolidFuel",
@@ -3116,7 +3274,8 @@
       "examples": [
         "Wood chips, pellets, coal"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#SolidFuelAttribute",
@@ -3137,7 +3296,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#SolidFuelCarrierAttribute",
@@ -3150,7 +3310,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#StateOfCharge",
@@ -3173,6 +3334,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "defaultUnit": "PERCENT"
     },
     {
@@ -3191,7 +3353,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Storage",
@@ -3214,7 +3377,8 @@
       "examples": [
         "Battery, hot water tank, pumped hydro reservoir, hydrogen store"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#StorageAttribute",
@@ -3233,7 +3397,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#StorageCapacity",
@@ -3254,6 +3419,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "defaultUnit": "KiloW-HR"
     },
     {
@@ -3274,7 +3440,8 @@
       "examples": [
         "Charging and discharging a battery; filling a thermal store"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#StorageProcessAttribute",
@@ -3294,7 +3461,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Switch",
@@ -3314,7 +3482,8 @@
       "examples": [
         "Relay, circuit breaker, transfer switch"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#SwitchAttribute",
@@ -3334,7 +3503,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#SwitchState",
@@ -3354,7 +3524,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#TemperatureSensor",
@@ -3374,6 +3545,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "defaultUnit": "DEG_C"
     },
     {
@@ -3395,7 +3567,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#TemporalPrecision",
@@ -3410,7 +3583,8 @@
       "examples": [
         "Year, Year-Month, Date, Date-Time, Unknown"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ThermalEnergyCarrier",
@@ -3428,7 +3602,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#ThermalEnergyCarrierAttribute",
@@ -3448,7 +3623,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#TimeSeries",
@@ -3467,7 +3643,8 @@
       "examples": [
         "Hourly electricity demand for 2024; a 48-hour wind speed forecast"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#TransportProcess",
@@ -3487,7 +3664,8 @@
       "examples": [
         "Pumping water through a pipe; transmitting electricity over a line"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#TransportProcessAttribute",
@@ -3507,7 +3685,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Turbine",
@@ -3533,7 +3712,8 @@
       "examples": [
         "A wind turbine in a wind park; a steam turbine in a CHP plant"
       ],
-      "scopeNote": "A WindTurbine extension class belongs here (under Turbine), while the wind park it stands in is a Location and the wind it harvests is a Wind resource."
+      "scopeNote": "A WindTurbine extension class belongs here (under Turbine), while the wind park it stands in is a Location and the wind it harvests is a Wind resource.",
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#TurbineAttribute",
@@ -3554,7 +3734,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#UnitBasedCostAttribute",
@@ -3574,7 +3755,8 @@
       "examples": [
         "Energy price in EUR per kWh"
       ],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Valve",
@@ -3593,7 +3775,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#ValveAttribute",
@@ -3614,7 +3797,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#WeatherObservation",
@@ -3638,7 +3822,8 @@
       "examples": [
         "Observed hourly temperature and wind speed for a site in 2024"
       ],
-      "scopeNote": "For a modelled weather station or sensor (the device), use Sensor. For the harvestable resource itself, use SolarResource or Wind. A bundle of many weather variables in one artefact (a weather file) is a CompositeWeatherObservation."
+      "scopeNote": "For a modelled weather station or sensor (the device), use Sensor. For the harvestable resource itself, use SolarResource or Wind. A bundle of many weather variables in one artefact (a weather file) is a CompositeWeatherObservation.",
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#WeatherObservationAttribute",
@@ -3658,7 +3843,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "core"
     },
     {
       "iri": "https://digicities.info/ontology#Wind",
@@ -3682,7 +3868,8 @@
       "examples": [
         "The wind resource at a wind park site, characterised by speed and direction profiles"
       ],
-      "scopeNote": "Use for the wind resource itself. A wind park (the site) maps to Location; a wind turbine (the machine) maps to Turbine; forecast wind speeds are DynamicAttributes with a FutureTimeSeries."
+      "scopeNote": "Use for the wind resource itself. A wind park (the site) maps to Location; a wind turbine (the machine) maps to Turbine; forecast wind speeds are DynamicAttributes with a FutureTimeSeries.",
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#WindAttribute",
@@ -3703,7 +3890,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#WindResourceAttribute",
@@ -3716,7 +3904,8 @@
       "definition": null,
       "altLabels": [],
       "examples": [],
-      "scopeNote": null
+      "scopeNote": null,
+      "module": "energy"
     },
     {
       "iri": "https://digicities.info/ontology#assumptionApplied",
@@ -3730,6 +3919,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Scenario"
       ],
@@ -3749,6 +3939,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -3764,6 +3955,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Scenario"
       ],
@@ -3787,6 +3979,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "AssumptionSeries"
       ],
@@ -3804,6 +3997,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Scenario"
       ],
@@ -3823,6 +4017,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ComponentAttributeOutput"
       ],
@@ -3842,6 +4037,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "integer"
@@ -3859,6 +4055,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -3874,6 +4071,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "double"
@@ -3891,6 +4089,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "double"
@@ -3908,6 +4107,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Scenario"
       ],
@@ -3927,6 +4127,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "dateTime"
@@ -3944,6 +4145,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -3959,6 +4161,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Attribute"
       ],
@@ -3976,6 +4179,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "integer"
@@ -3993,6 +4197,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Scenario"
       ],
@@ -4012,6 +4217,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4027,6 +4233,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "integer"
@@ -4044,6 +4251,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "TimeSeries"
       ],
@@ -4067,6 +4275,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4082,6 +4291,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Scenario"
       ],
@@ -4101,6 +4311,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Set"
       ],
@@ -4122,6 +4333,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "AnnotationAttribute"
       ],
@@ -4141,6 +4353,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Attribute"
       ],
@@ -4162,6 +4375,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Attribute"
       ],
@@ -4185,6 +4399,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "CurveAttribute"
       ],
@@ -4204,6 +4419,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "TimeSeries"
       ],
@@ -4227,6 +4443,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4246,6 +4463,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4265,6 +4483,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4280,6 +4499,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ComponentAttributeOutput"
       ],
@@ -4299,6 +4519,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ComponentAttributeOutput"
       ],
@@ -4322,6 +4543,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4337,6 +4559,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4352,6 +4575,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Attribute"
       ],
@@ -4375,6 +4599,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4390,6 +4615,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ComponentAttributeOutput"
       ],
@@ -4413,6 +4639,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4428,6 +4655,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Component"
       ],
@@ -4447,6 +4675,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ComponentLink"
       ],
@@ -4470,6 +4699,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4485,6 +4715,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4500,6 +4731,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "double"
@@ -4517,6 +4749,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "double"
@@ -4534,6 +4767,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4549,6 +4783,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4564,6 +4799,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Scenario"
       ],
@@ -4583,6 +4819,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Scenario"
       ],
@@ -4606,6 +4843,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4625,6 +4863,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4644,6 +4883,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4663,6 +4903,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4678,6 +4919,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "string"
@@ -4695,6 +4937,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "string"
@@ -4712,6 +4955,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "string"
@@ -4729,6 +4973,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "double"
@@ -4746,6 +4991,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "TimeSeries"
       ],
@@ -4765,6 +5011,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "AggregateAttribute"
       ],
@@ -4782,6 +5029,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "TimeSeries"
       ],
@@ -4801,6 +5049,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "double"
@@ -4818,6 +5067,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "TimeSeries"
       ],
@@ -4837,6 +5087,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -4852,6 +5103,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "TimeSeries"
       ],
@@ -4875,6 +5127,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "CurveAttribute"
       ],
@@ -4898,6 +5151,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "CurveAttribute"
       ],
@@ -4922,6 +5176,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Actuator"
       ],
@@ -4941,6 +5196,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "AggregateAttribute"
       ],
@@ -4960,6 +5216,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Attribute"
       ],
@@ -4979,6 +5236,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ServiceConfiguration"
       ],
@@ -4998,6 +5256,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -5017,6 +5276,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Scenario"
       ],
@@ -5041,6 +5301,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "EnergyCarrierFlow"
       ],
@@ -5064,6 +5325,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Flow"
       ],
@@ -5083,6 +5345,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ServiceConfiguration"
       ],
@@ -5106,6 +5369,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -5125,6 +5389,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Device"
       ],
@@ -5148,6 +5413,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "CurrencyUnit"
@@ -5170,6 +5436,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -5191,6 +5458,7 @@
         "WindTurbine Alkmaar_1 derivedFromCatalogue the WindTurbine catalogue entry alkmaar_2p3MW"
       ],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Component"
       ],
@@ -5210,6 +5478,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Collection"
       ],
@@ -5231,6 +5500,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Component"
       ],
@@ -5254,6 +5524,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -5273,6 +5544,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Flow"
       ],
@@ -5292,6 +5564,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Set"
       ],
@@ -5309,6 +5582,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "GroupedSet"
       ],
@@ -5331,6 +5605,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Actor"
       ],
@@ -5357,6 +5632,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Actuator"
       ],
@@ -5382,6 +5658,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Actuator"
       ],
@@ -5401,6 +5678,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Component"
       ],
@@ -5420,6 +5698,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Distribution"
       ],
@@ -5439,6 +5718,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "CategoricalAttribute"
       ],
@@ -5465,6 +5745,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "CircuitBreaker"
       ],
@@ -5492,6 +5773,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [],
       "range": []
     },
@@ -5514,6 +5796,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "ColdCarrier"
       ],
@@ -5537,6 +5820,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Component"
       ],
@@ -5563,6 +5847,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "CompositeWeatherObservation"
       ],
@@ -5582,6 +5867,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Service"
       ],
@@ -5601,6 +5887,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ServiceConfiguration"
       ],
@@ -5626,6 +5913,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Controller"
       ],
@@ -5652,6 +5940,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Controller"
       ],
@@ -5677,6 +5966,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ConversionProcess"
       ],
@@ -5703,6 +5993,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ConversionProcess"
       ],
@@ -5727,6 +6018,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Converter"
       ],
@@ -5753,6 +6045,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Damper"
       ],
@@ -5777,6 +6070,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -5792,6 +6086,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Set"
       ],
@@ -5815,6 +6110,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Flow"
       ],
@@ -5839,6 +6135,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Device"
       ],
@@ -5864,6 +6161,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Device"
       ],
@@ -5883,6 +6181,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Set"
       ],
@@ -5909,6 +6208,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [],
       "range": []
     },
@@ -5930,6 +6230,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "ElectricityCarrier"
       ],
@@ -5956,6 +6257,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "ElectricityFlow"
       ],
@@ -5982,6 +6284,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "ElectricityMeter"
       ],
@@ -6006,6 +6309,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "EnergyCarrier"
       ],
@@ -6031,6 +6335,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "EnergyCarrierFlow"
       ],
@@ -6055,6 +6360,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "EnergyConsumer"
       ],
@@ -6080,6 +6386,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "EnergyConverter"
       ],
@@ -6104,6 +6411,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "EnergyGenerator"
       ],
@@ -6129,6 +6437,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "EnergyStorage"
       ],
@@ -6155,6 +6464,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "EnergyStorage"
       ],
@@ -6179,6 +6489,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Flow"
       ],
@@ -6204,6 +6515,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Flow"
       ],
@@ -6229,6 +6541,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Flow"
       ],
@@ -6255,6 +6568,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "FlowSensor"
       ],
@@ -6281,6 +6595,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [],
       "range": []
     },
@@ -6302,6 +6617,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "FuelCarrier"
       ],
@@ -6325,6 +6641,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -6347,6 +6664,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "GasFlow"
       ],
@@ -6373,6 +6691,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "GasMeter"
       ],
@@ -6400,6 +6719,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [],
       "range": []
     },
@@ -6422,6 +6742,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "GaseousFuelCarrier"
       ],
@@ -6441,6 +6762,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "GroupedSet"
       ],
@@ -6468,6 +6790,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [],
       "range": []
     },
@@ -6490,6 +6813,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "HeatCarrier"
       ],
@@ -6516,6 +6840,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "HeatFlow"
       ],
@@ -6542,6 +6867,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "HeatMeter"
       ],
@@ -6565,6 +6891,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -6584,6 +6911,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -6605,6 +6933,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "InformationFlow"
       ],
@@ -6628,6 +6957,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -6643,6 +6973,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ServiceRequirement"
       ],
@@ -6662,6 +6993,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ComponentLink",
         "ServiceRequirement"
@@ -6686,6 +7018,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Component"
       ],
@@ -6710,6 +7043,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Junction"
       ],
@@ -6736,6 +7070,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "LiquidFuel"
       ],
@@ -6762,6 +7097,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "LiquidFuelFlow"
       ],
@@ -6785,6 +7121,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -6804,6 +7141,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -6824,6 +7162,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Location"
       ],
@@ -6848,6 +7187,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Material"
       ],
@@ -6873,6 +7213,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "MaterialConverter"
       ],
@@ -6898,6 +7239,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "MaterialFlow"
       ],
@@ -6923,6 +7265,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "MaterialStorage"
       ],
@@ -6942,6 +7285,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -6963,6 +7307,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Meter"
       ],
@@ -6989,6 +7334,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Meter"
       ],
@@ -7013,6 +7359,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Network"
       ],
@@ -7039,6 +7386,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -7060,6 +7408,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "NonRenewableResource"
       ],
@@ -7084,6 +7433,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Observation"
       ],
@@ -7107,6 +7457,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Component"
       ],
@@ -7130,6 +7481,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -7152,6 +7504,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "PowerSensor"
       ],
@@ -7178,6 +7531,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "PressureSensor"
       ],
@@ -7202,6 +7556,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Process"
       ],
@@ -7227,6 +7582,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Process"
       ],
@@ -7252,6 +7608,7 @@
         "WindTurbine Alkmaar_1 hasReference the Reference for the file turbines.csv"
       ],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "Reference"
@@ -7269,6 +7626,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Reference"
       ],
@@ -7295,6 +7653,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -7316,6 +7675,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "RenewableResource"
       ],
@@ -7340,6 +7700,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Resource"
       ],
@@ -7365,6 +7726,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Sensor"
       ],
@@ -7391,6 +7753,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Sensor"
       ],
@@ -7417,6 +7780,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Sensor"
       ],
@@ -7436,6 +7800,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "Collection"
@@ -7461,6 +7826,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [],
       "range": []
     },
@@ -7483,6 +7849,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "SolarResource"
       ],
@@ -7509,6 +7876,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "SolidFuel"
       ],
@@ -7532,6 +7900,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Flow"
       ],
@@ -7556,6 +7925,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Storage"
       ],
@@ -7581,6 +7951,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "StorageProcess"
       ],
@@ -7606,6 +7977,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Storage"
       ],
@@ -7631,6 +8003,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Switch"
       ],
@@ -7657,6 +8030,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Switch"
       ],
@@ -7683,6 +8057,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "TemperatureSensor"
       ],
@@ -7706,6 +8081,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -7728,6 +8104,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [],
       "range": []
     },
@@ -7749,6 +8126,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "ThermalEnergyCarrier"
       ],
@@ -7768,6 +8146,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "DynamicAttribute"
       ],
@@ -7793,6 +8172,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "TransportProcess"
       ],
@@ -7819,6 +8199,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "Turbine"
       ],
@@ -7838,6 +8219,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Attribute"
       ],
@@ -7864,6 +8246,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Valve"
       ],
@@ -7889,6 +8272,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "WeatherObservation"
       ],
@@ -7915,6 +8299,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "energy",
       "domain": [
         "Wind"
       ],
@@ -7934,6 +8319,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Attribute"
       ],
@@ -7957,6 +8343,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Component"
       ],
@@ -7976,6 +8363,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Component"
       ],
@@ -7999,6 +8387,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "FutureTimeSeries"
       ],
@@ -8022,6 +8411,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "HistoricTimeSeries"
       ],
@@ -8045,6 +8435,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "LiveTimeSeries"
       ],
@@ -8064,6 +8455,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ComponentAttributeOutput"
       ],
@@ -8083,6 +8475,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ServiceRequirement"
       ],
@@ -8106,6 +8499,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Component"
       ],
@@ -8125,6 +8519,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "TimeSeries"
       ],
@@ -8144,6 +8539,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Component"
       ],
@@ -8163,6 +8559,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ComponentLink"
       ],
@@ -8186,6 +8583,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ComponentLink"
       ],
@@ -8209,6 +8607,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Component"
       ],
@@ -8232,6 +8631,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Location"
       ],
@@ -8253,6 +8653,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": [
         "Location"
@@ -8274,6 +8675,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -8289,6 +8691,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Device"
       ],
@@ -8312,6 +8715,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Device"
       ],
@@ -8335,6 +8739,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -8350,6 +8755,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Collection"
       ],
@@ -8371,6 +8777,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Actor"
       ],
@@ -8394,6 +8801,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Actor"
       ],
@@ -8417,6 +8825,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [],
       "range": []
     },
@@ -8432,6 +8841,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ComponentAttributeOutput"
       ],
@@ -8449,6 +8859,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "ComponentAttributeOutput"
       ],
@@ -8466,6 +8877,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "DynamicAttribute"
       ],
@@ -8483,6 +8895,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Service"
       ],
@@ -8502,6 +8915,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": "Written by the platform scenario tooling together with usedInScenario; the override carries the new value while the superseded replica attribute keeps the baseline value.",
+      "module": "core",
       "domain": [
         "Attribute"
       ],
@@ -8525,6 +8939,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Assumption"
       ],
@@ -8548,6 +8963,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Assumption"
       ],
@@ -8567,6 +8983,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "Attribute",
         "Component",
@@ -8588,6 +9005,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "CurveAttribute"
       ],
@@ -8611,6 +9029,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "CurveAttribute"
       ],
@@ -8630,6 +9049,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "CurveAttribute"
       ],
@@ -8653,6 +9073,7 @@
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
+      "module": "core",
       "domain": [
         "CurveAttribute"
       ],

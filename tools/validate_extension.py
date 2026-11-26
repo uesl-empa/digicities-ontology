@@ -190,8 +190,12 @@ def main(paths: Iterable[str]) -> int:
         print(f"ERROR: core ontology not found at {CORE_TTL}", file=sys.stderr)
         return 2
 
+    # The core and its domain modules: an extension may build on either, and may
+    # redefine neither.
     core = rdflib.Graph()
     core.parse(CORE_TTL, format="turtle")
+    for module in sorted((REPO_ROOT / "modules").glob("*/dici_onto_*.ttl")):
+        core.parse(module, format="turtle")
 
     any_failed = False
     for raw in paths:

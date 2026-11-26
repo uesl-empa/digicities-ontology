@@ -1,16 +1,16 @@
 # Contributing to the Digicities ontology
 
-This repo holds only the **core** Digicities ontology: small, curated, versioned. Domain-specific extensions live in workspaces, not here. See [`docs/CORE_EVOLUTION.md`](docs/CORE_EVOLUTION.md) for the model and the workspace to core promotion lifecycle.
+This repo holds the **core** Digicities ontology, which names no domain, and its **domain modules** (`modules/<name>/`, energy first): small, curated, versioned. Domain-specific extensions live in workspaces, not here. See [`docs/CORE_EVOLUTION.md`](docs/CORE_EVOLUTION.md) for the model and the workspace to core promotion lifecycle.
 
 ## What kinds of PRs this repo accepts
 
 ### 1. Promoting a concept from workspace extensions into core
 
-The most impactful contribution. When a concept has been used in **≥2 workpackages** and proven stable for a few months, open a PR adding it to `core/dici_onto_core.ttl`.
+The most impactful contribution. When a concept has been used in **≥2 workpackages** and proven stable for a few months, open a PR adding it to the core, or to its domain's module if only one domain needs it.
 
 The PR should:
 
-- Add the class or property declarations to `core/dici_onto_core.ttl`. Use the existing structure as a guide. Group related concepts together. Keep labels and comments crisp.
+- Add the class to the build inputs, never to a built file: a component class as Ontology Manager operations in `core/scaffold_instructions.json` (or `modules/<name>/<name>_instructions.json`), anything else in `core/bare_core.ttl` (or `modules/<name>/bare_<name>.ttl`); then run `tools/build_core.py`. Use the existing structure as a guide. Group related concepts together. Keep labels and comments crisp.
 - Carry the **full annotation set**: `rdfs:label`, `rdfs:comment`, and for classes `skos:definition`, `skos:altLabel` (synonyms), `skos:example`, plus a `skos:scopeNote` where the class could be confused with a sibling. These annotations are what onboarding agents map new usecases with — see [`docs/AGENT_MAPPING_GUIDE.md`](docs/AGENT_MAPPING_GUIDE.md). The tests enforce label/comment coverage.
 - Regenerate the term index (`python tools/generate_term_index.py`) and commit the updated `docs/term-index.{json,md}` — CI fails on a stale index.
 - Update [`docs/class-hierarchy.md`](docs/class-hierarchy.md) and [`docs/attribute-types.md`](docs/attribute-types.md) if you've added classes that belong in those lists.

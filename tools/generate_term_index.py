@@ -1,13 +1,16 @@
 """Generate the agent-facing term index from the Digicities ontology.
 
-Reads the core ontology (plus any workspace extension TTLs passed on the
-command line) and emits two derived artifacts under ``docs/``:
+Reads the core ontology and its domain modules (``modules/<name>/``, plus any
+workspace extension TTLs passed on the command line) and emits two derived
+artifacts under ``docs/``:
 
 - **term-index.json** — one record per ``dici_onto:`` term with everything
   an agent needs to map a domain concept onto the vocabulary: label,
   parent chain to the root, description, definition, synonyms
   (``skos:altLabel``), examples, scope notes, domain/range for properties,
-  and default unit / quantity kind for attribute classes.
+  default unit / quantity kind for attribute classes, and the part of the
+  ontology it comes from (``module``: ``core``, a module's name, or
+  ``extension``).
 - **term-index.md** — the same data as a greppable card catalog, grouped
   by hierarchy.
 
@@ -38,6 +41,7 @@ from rdflib.namespace import OWL, RDF, RDFS, SKOS
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CORE_TTL = REPO_ROOT / "core" / "dici_onto_core.ttl"
+MODULES_DIR = REPO_ROOT / "modules"
 DOCS_DIR = REPO_ROOT / "docs"
 
 DICI = rdflib.Namespace("https://digicities.info/ontology#")
@@ -90,7 +94,9 @@ def _parent_chain(g: rdflib.Graph, s: rdflib.URIRef, pred: rdflib.URIRef) -> lis
             return chain
 
 
-def build_records(g: rdflib.Graph) -> list[dict]:
+def build_records(g: rdflib.Graph, parts: dict | None = None) -> list[dict]:
+    """One record per term; ``parts`` maps a term's IRI to the part it comes from."""
+    parts = parts or {}
     records = []
     for rdf_type, kind in KINDS.items():
         for s in g.subjects(RDF.type, rdf_type):
@@ -117,6 +123,7 @@ def build_records(g: rdflib.Graph) -> list[dict]:
                 ),
                 "examples": _literals(g, s, SKOS.example),
                 "scopeNote": _first(g, s, SKOS.scopeNote),
+                "module": parts.get(s, "extension"),
             }
             if kind in ("objectProperty", "dataProperty"):
                 rec["domain"] = [_local(rdflib.URIRef(u)) for u in _uri_objects(g, s, RDFS.domain)]
@@ -184,6 +191,8 @@ def render_markdown(records: list[dict]) -> str:
                 lines.append(f"- **Default unit:** {r['defaultUnit']}")
             if r.get("quantityKind"):
                 lines.append(f"- **Quantity kind:** {r['quantityKind']}")
+            if r.get("module") not in (None, "core"):
+                lines.append(f"- **Module:** {r['module']}")
             lines.append("")
     return "\n".join(lines) + "\n"
 
@@ -195,11 +204,19 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv)
 
     g = rdflib.Graph()
-    g.parse(CORE_TTL, format="turtle")
+    parts: dict = {}
+    sources = [("core", CORE_TTL)] + [
+        (d.name, d / f"dici_onto_{d.name}.ttl") for d in sorted(MODULES_DIR.glob("*"))
+        if (d / f"dici_onto_{d.name}.ttl").is_file()]
+    for part, path in sources:
+        piece = rdflib.Graph().parse(path, format="turtle")
+        for s in piece.subjects():
+            parts.setdefault(s, part)
+        g += piece
     for ext in args.extensions:
         g.parse(ext, format="turtle")
 
-    records = build_records(g)
+    records = build_records(g, parts)
 
     args.out.mkdir(parents=True, exist_ok=True)
     json_path = args.out / "term-index.json"
