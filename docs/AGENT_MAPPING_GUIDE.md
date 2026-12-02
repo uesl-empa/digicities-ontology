@@ -8,7 +8,7 @@ annotations, and this guide is the procedure for using them.
 
 ## The annotation surface
 
-Every term in `core/dici_onto_core.ttl` carries:
+Every term in the core (`core/dici_onto_core.ttl`) and its modules (`modules/<name>/`) carries:
 
 | Annotation | What it tells you |
 |---|---|

@@ -1,4 +1,4 @@
-"""Build core/dici_onto_core.ttl from its two sources.
+"""Build core/dici_onto_core.ttl and each domain module from their sources.
 
 The core is not edited by hand. It is built by replaying
 ``core/scaffold_instructions.json`` through the Digicities platform's Ontology
@@ -19,10 +19,17 @@ Manager (the same executor that builds every workspace extension) onto
 So the core follows the Entity-Attribute-Relation pattern by construction,
 exactly as an extension does.
 
+A domain module (``modules/<name>/``, energy since 0.10.0) is built the same
+way, on top of the built core: ``bare_<name>.ttl`` (its ontology header and
+its hand-authored terms) and ``<name>_instructions.json`` are replayed onto the
+core, and what the replay adds is the module, ``dici_onto_<name>.ttl``. A
+module adds terms only: the build fails if it changes a triple of the core.
+
 Usage::
 
     DIGICITIES_PLATFORM_DIR=/path/to/digicities-platform python tools/build_core.py
     python tools/build_core.py --platform /path/to/digicities-platform --out other.ttl
+    python tools/build_core.py --bundle all.ttl   # also write the core and every module as one file
 
 A refused instruction fails the build with the executor's reasons.
 """
@@ -37,11 +44,13 @@ import tempfile
 from pathlib import Path
 
 import rdflib
+from rdflib.compare import graph_diff
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BARE_CORE = REPO_ROOT / "core" / "bare_core.ttl"
 INSTRUCTIONS = REPO_ROOT / "core" / "scaffold_instructions.json"
 CORE_TTL = REPO_ROOT / "core" / "dici_onto_core.ttl"
+MODULES_DIR = REPO_ROOT / "modules"
 
 
 class BuildError(RuntimeError):
@@ -59,15 +68,14 @@ def _platform_dir(given: str | None) -> Path:
     return path
 
 
-def build(out: Path = CORE_TTL, platform: str | None = None) -> rdflib.Graph:
-    """Replay the instructions onto the bare core; write and return the result."""
-    platform_dir = _platform_dir(platform)
+def _replay(start: Path, instructions: Path, platform_dir: Path) -> rdflib.Graph:
+    """Replay ``instructions`` through the Ontology Manager onto a copy of ``start``."""
     if str(platform_dir) not in sys.path:
         sys.path.insert(0, str(platform_dir))
     with tempfile.TemporaryDirectory() as tmp:
         core_dir = Path(tmp) / "core"
         core_dir.mkdir()
-        shutil.copy(BARE_CORE, core_dir / "dici_onto_core.ttl")
+        shutil.copy(start, core_dir / "dici_onto_core.ttl")
         previous = os.environ.get("ONTOLOGY_DIR")
         os.environ["ONTOLOGY_DIR"] = str(core_dir)
         try:
@@ -77,7 +85,7 @@ def build(out: Path = CORE_TTL, platform: str | None = None) -> rdflib.Graph:
             workspace = Path(tmp) / "workspace"
             workspace.mkdir()
             report = apply_extension_instructions(
-                json.loads(INSTRUCTIONS.read_text(encoding="utf-8")),
+                json.loads(instructions.read_text(encoding="utf-8")),
                 storage=WorkspaceStorage.local(str(workspace)), upload=False)
         finally:
             if previous is None:
@@ -90,26 +98,92 @@ def build(out: Path = CORE_TTL, platform: str | None = None) -> rdflib.Graph:
                 f"  {r['op']} {r['target']}: {r['status']} {r['message']}" for r in refused))
         built = rdflib.Graph()
         built.parse(core_dir / "dici_onto_core.ttl", format="turtle")
-    bare = rdflib.Graph().parse(BARE_CORE, format="turtle")
-    for prefix, ns in bare.namespaces():
-        built.bind(prefix, ns, override=True)
+    return built
+
+
+def _bind(g: rdflib.Graph, source: Path) -> None:
+    for prefix, ns in rdflib.Graph().parse(source, format="turtle").namespaces():
+        g.bind(prefix, ns, override=True)
+
+
+def build(out: Path = CORE_TTL, platform: str | None = None) -> rdflib.Graph:
+    """Replay the instructions onto the bare core; write and return the result."""
+    built = _replay(BARE_CORE, INSTRUCTIONS, _platform_dir(platform))
+    _bind(built, BARE_CORE)
     built.serialize(out, format="turtle")
     return built
+
+
+def module_names() -> list[str]:
+    """The domain modules in this repo, by folder name."""
+    if not MODULES_DIR.is_dir():
+        return []
+    return sorted(p.name for p in MODULES_DIR.iterdir()
+                  if (p / f"{p.name}_instructions.json").is_file())
+
+
+def module_ttl(name: str) -> Path:
+    return MODULES_DIR / name / f"dici_onto_{name}.ttl"
+
+
+def ontology_files() -> list[Path]:
+    """The built core and every built module: what to load for the whole ontology."""
+    return [CORE_TTL] + [module_ttl(n) for n in module_names()]
+
+
+def load_all() -> rdflib.Graph:
+    """The core and every module in one graph."""
+    g = rdflib.Graph()
+    for f in ontology_files():
+        g.parse(f, format="turtle")
+    return g
+
+
+def build_module(name: str, core: rdflib.Graph, out: Path | None = None,
+                 platform: str | None = None, folder: Path | None = None) -> rdflib.Graph:
+    """Replay a module's instructions onto the built core plus the module's bare file;
+    write and return what that adds to the core."""
+    folder = folder or MODULES_DIR / name
+    bare = folder / f"bare_{name}.ttl"
+    with tempfile.TemporaryDirectory() as tmp:
+        start = Path(tmp) / "start.ttl"
+        (core + rdflib.Graph().parse(bare, format="turtle")).serialize(start, format="turtle")
+        built = _replay(start, folder / f"{name}_instructions.json", _platform_dir(platform))
+    # Blank nodes get new names on every parse, so compare by structure.
+    _, added, lost = graph_diff(built, core)
+    if len(lost):
+        raise BuildError(f"module {name} changes the core; a module adds terms only. "
+                         f"{len(lost)} core triples are gone, e.g. "
+                         + "; ".join(map(str, list(lost)[:3])))
+    module = rdflib.Graph() + added
+    _bind(module, bare)
+    module.serialize(out or module_ttl(name), format="turtle")
+    return module
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--platform", help="digicities-platform checkout (or DIGICITIES_PLATFORM_DIR)")
     ap.add_argument("--out", type=Path, default=CORE_TTL, help="where to write the core")
+    ap.add_argument("--bundle", type=Path, help="also write the core and every module as one file")
     args = ap.parse_args()
     # The platform's progress lines carry symbols a Windows console code page lacks.
     sys.stdout.reconfigure(errors="backslashreplace")
     try:
         g = build(args.out, args.platform)
+        print(f"built {args.out} ({len(g)} triples)")
+        bundle = rdflib.Graph() + g
+        for name in module_names():
+            m = build_module(name, g, platform=args.platform)
+            print(f"built {module_ttl(name)} ({len(m)} triples)")
+            bundle += m
     except BuildError as e:
         print(e, file=sys.stderr)
         return 1
-    print(f"built {args.out} ({len(g)} triples)")
+    if args.bundle:
+        _bind(bundle, BARE_CORE)
+        bundle.serialize(args.bundle, format="turtle")
+        print(f"wrote {args.bundle} ({len(bundle)} triples: the core and {len(module_names())} module(s))")
     return 0
 
 

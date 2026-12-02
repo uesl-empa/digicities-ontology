@@ -2,6 +2,28 @@
 
 All notable changes to the Digicities ontology are recorded here. The project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.0] - 2026-11-26
+
+The core names no domain; energy is a module beside it.
+
+### Changed
+- **Split into a domain-neutral core and an energy module.** `core/dici_onto_core.ttl` now holds only what names no domain: the top classes (`Component`, `Location`, `Device`, `Flow`, `Material`, `Observation`, `Process`, `Network`, `Junction`, `Storage`, `Converter`, `Resource`, `Actor` and their general subclasses), the attribute kinds, and the patterns for time series, configuration, catalogues, collections, scenarios, services and provenance: 123 classes, 133 object, 65 datatype and 11 annotation properties. The energy terms are the new module `modules/energy/dici_onto_energy.ttl` (`<https://digicities.info/ontology/energy>`, which imports the core): `EnergyCarrier`, `EnergyConsumer`, `EnergyGenerator` and their subclasses, `EnergyConverter`, `Turbine`, `EnergyStorage`, `EnergyCarrierFlow` and the electricity, gas, heat and liquid fuel flows, the electricity, gas and heat meters, `PowerSensor`, `SolarResource`, `Wind`, `StateOfCharge`, `ElectricityDemandProfile` and `carriesEnergyCarrier`, with their scaffold and deprecated aliases: 55 classes and 34 object properties.
+- **No term changed.** Every term keeps its IRI (still `dici_onto:`) and every statement: the core and the energy module together are the 0.9.0 core, apart from the two ontology headers. Data written against 0.9.0 or earlier reads the same with both loaded.
+- **The core stands alone.** No triple of the core uses an energy term, so a workspace in another domain can load the core without the module. Tests hold this for every module: the core uses no module's term, a module declares nothing the core declares, states of a core term only what the core leaves open, and uses no other module's terms, and the build refuses a module that changes a triple of the core.
+- **Modules are built like extensions.** `tools/build_core.py` builds the core as before, then replays each module's `<name>_instructions.json` through the Ontology Manager onto the core plus the module's `bare_<name>.ttl`; what that adds is the module. `--bundle <file>` writes the core and every module as one file.
+- **The core states no unit for four general attributes; the energy module does.** `FlowRate` and `FlowCapacity` (on `Flow`), `ProcessCapacity` (on `Process`) and `StorageCapacity` (on `Storage`) are general: water, goods and people flow and are stored too, in units of other kinds than kW. The core gives them no `hasDefaultUnit`; the energy module gives them kW and kWh, as 0.9.0 did. So the core and the energy module together still say what 0.9.0 said, and a workspace on the core alone reads them with no default. Of a core term, a module may state only an annotation the core leaves open, never a parent, a type or a second label; a test holds every module to this. The term index says which module gives a core term its unit (`defaultUnitModule`).
+- **Tools read the modules.** The term index covers the core and every module and says which part each term is from (`module`); the extension validator refuses an extension that redefines a module's term, as it does a core term.
+
+### Migration
+- Load `modules/energy/dici_onto_energy.ttl` beside the core wherever energy terms are used. The Digicities platform reads the modules from its next release: a workspace uses the core and the modules its card names (`ontology_modules`), every vendored module when it names none. A consumer that reads one core file can vendor the bundle, `python tools/build_core.py --bundle <file>`, which holds what 0.9.0 held.
+
+## [0.9.0] - 2026-11-19
+
+What a flow carries is a component link.
+
+### Changed
+- **`carriesResource` is a sub-property of `linksComponent`**, so `carriesEnergyCarrier` is too. A flow physically carries its energy carrier or material, which is what a `linksComponent` sub-property states: a link between two things connected in the real world. Before, the link from a flow to its carrier was not a component link, so the platform's link machinery (scenario links, registration fields such as `CL.EnergyCarrierFlow.EnergyCarrier`) could not follow it, and the onboarding agent wrote the generic `linksComponent` instead of the data's own `carriesEnergyCarrier`.
+
 ## [0.8.0] - 2026-11-05
 
 Additive: a service can now state what it returns, not only what it requires.

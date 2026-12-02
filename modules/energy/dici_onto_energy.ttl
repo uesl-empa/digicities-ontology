@@ -1,0 +1,594 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dici_onto: <https://digicities.info/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dici_onto:ElectricityDemandProfile a owl:Class ;
+    rdfs:label "Electricity Demand Profile" ;
+    rdfs:comment "A dynamic attribute representing the electricity demand over time"@en ;
+    rdfs:subClassOf dici_onto:DynamicAttribute ;
+    dici_onto:hasDefaultUnit unit:KiloW ;
+    dici_onto:hasQuantityKind qudt:Power .
+
+dici_onto:FlowCapacity dici_onto:hasDefaultUnit unit:KiloW .
+
+dici_onto:FlowRate dici_onto:hasDefaultUnit unit:KiloW .
+
+dici_onto:LiquidFuelCarrierAttribute a owl:Class ;
+    rdfs:label "Liquid Fuel Carrier Attribute"@en ;
+    rdfs:comment "Deprecated in v0.6.0: use LiquidFuelAttribute. Kept for one release."@en ;
+    owl:deprecated true ;
+    owl:equivalentClass dici_onto:LiquidFuelAttribute .
+
+dici_onto:ProcessCapacity dici_onto:hasDefaultUnit unit:KiloW .
+
+dici_onto:SolidFuelCarrierAttribute a owl:Class ;
+    rdfs:label "Solid Fuel Carrier Attribute"@en ;
+    rdfs:comment "Deprecated in v0.6.0: use SolidFuelAttribute. Kept for one release."@en ;
+    owl:deprecated true ;
+    owl:equivalentClass dici_onto:SolidFuelAttribute .
+
+dici_onto:StorageCapacity dici_onto:hasDefaultUnit unit:KiloW-HR .
+
+dici_onto:WindResourceAttribute a owl:Class ;
+    rdfs:label "Wind Resource Attribute"@en ;
+    rdfs:comment "Deprecated in v0.6.0: use WindAttribute. Kept for one release."@en ;
+    owl:deprecated true ;
+    owl:equivalentClass dici_onto:WindAttribute .
+
+dici_onto:carriesEnergyCarrier a owl:ObjectProperty ;
+    rdfs:label "carries energy carrier" ;
+    rdfs:comment "The energy carrier being transported by the flow"@en ;
+    rdfs:domain dici_onto:EnergyCarrierFlow ;
+    rdfs:range dici_onto:EnergyCarrier ;
+    rdfs:subPropertyOf dici_onto:carriesResource .
+
+dici_onto:hasColdAttribute a owl:ObjectProperty ;
+    rdfs:label "has cold attribute"@en ;
+    rdfs:comment "Deprecated in v0.6.0: use hasColdCarrierAttribute. Kept for one release."@en ;
+    rdfs:subPropertyOf dici_onto:hasColdCarrierAttribute ;
+    owl:deprecated true ;
+    owl:equivalentProperty dici_onto:hasColdCarrierAttribute .
+
+dici_onto:hasElectricityAttribute a owl:ObjectProperty ;
+    rdfs:label "has electricity attribute"@en ;
+    rdfs:comment "Deprecated in v0.6.0: use hasElectricityCarrierAttribute. Kept for one release."@en ;
+    rdfs:subPropertyOf dici_onto:hasElectricityCarrierAttribute ;
+    owl:deprecated true ;
+    owl:equivalentProperty dici_onto:hasElectricityCarrierAttribute .
+
+dici_onto:hasElectricityFlowAttribute a owl:ObjectProperty ;
+    rdfs:label "has electricity flow attribute"@en ;
+    rdfs:comment "Attaches an Electricity Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:ElectricityFlow ;
+    rdfs:range dici_onto:ElectricityFlowAttribute ;
+    rdfs:subPropertyOf dici_onto:hasEnergyCarrierFlowAttribute .
+
+dici_onto:hasElectricityMeterAttribute a owl:ObjectProperty ;
+    rdfs:label "has electricity meter attribute"@en ;
+    rdfs:comment "Attaches an Electricity Meter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:ElectricityMeter ;
+    rdfs:range dici_onto:ElectricityMeterAttribute ;
+    rdfs:subPropertyOf dici_onto:hasMeterAttribute .
+
+dici_onto:hasEnergyConsumerAttribute a owl:ObjectProperty ;
+    rdfs:label "has energy consumer attribute"@en ;
+    rdfs:comment "Attaches a Energy Consumer attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:EnergyConsumer ;
+    rdfs:range dici_onto:EnergyConsumerAttribute ;
+    rdfs:subPropertyOf dici_onto:hasComponentAttribute .
+
+dici_onto:hasEnergyGeneratorAttribute a owl:ObjectProperty ;
+    rdfs:label "has energy generator attribute"@en ;
+    rdfs:comment "Attaches a Energy Generator attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:EnergyGenerator ;
+    rdfs:range dici_onto:EnergyGeneratorAttribute ;
+    rdfs:subPropertyOf dici_onto:hasComponentAttribute .
+
+dici_onto:hasEnergyStorageStateOfChargeAttribute a owl:ObjectProperty ;
+    rdfs:label "has energy storage state of charge attribute"@en ;
+    rdfs:comment "Links an Energy Storage to its State Of Charge attribute; under hasEnergyStorageAttribute"@en ;
+    rdfs:domain dici_onto:EnergyStorage ;
+    rdfs:range dici_onto:StateOfCharge ;
+    rdfs:subPropertyOf dici_onto:hasEnergyStorageAttribute .
+
+dici_onto:hasFuelAttribute a owl:ObjectProperty ;
+    rdfs:label "has fuel attribute"@en ;
+    rdfs:comment "Deprecated in v0.6.0: use hasFuelCarrierAttribute. Kept for one release."@en ;
+    rdfs:subPropertyOf dici_onto:hasFuelCarrierAttribute ;
+    owl:deprecated true ;
+    owl:equivalentProperty dici_onto:hasFuelCarrierAttribute .
+
+dici_onto:hasGasFlowAttribute a owl:ObjectProperty ;
+    rdfs:label "has gas flow attribute"@en ;
+    rdfs:comment "Attaches a Gas Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:GasFlow ;
+    rdfs:range dici_onto:GasFlowAttribute ;
+    rdfs:subPropertyOf dici_onto:hasEnergyCarrierFlowAttribute .
+
+dici_onto:hasGasMeterAttribute a owl:ObjectProperty ;
+    rdfs:label "has gas meter attribute"@en ;
+    rdfs:comment "Attaches a Gas Meter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:GasMeter ;
+    rdfs:range dici_onto:GasMeterAttribute ;
+    rdfs:subPropertyOf dici_onto:hasMeterAttribute .
+
+dici_onto:hasGaseousFuelAttribute a owl:ObjectProperty ;
+    rdfs:label "has gaseous fuel attribute"@en ;
+    rdfs:comment "Deprecated in v0.6.0: use hasGaseousFuelCarrierAttribute. Kept for one release."@en ;
+    rdfs:subPropertyOf dici_onto:hasGaseousFuelCarrierAttribute ;
+    owl:deprecated true ;
+    owl:equivalentProperty dici_onto:hasGaseousFuelCarrierAttribute .
+
+dici_onto:hasHeatAttribute a owl:ObjectProperty ;
+    rdfs:label "has heat attribute"@en ;
+    rdfs:comment "Deprecated in v0.6.0: use hasHeatCarrierAttribute. Kept for one release."@en ;
+    rdfs:subPropertyOf dici_onto:hasHeatCarrierAttribute ;
+    owl:deprecated true ;
+    owl:equivalentProperty dici_onto:hasHeatCarrierAttribute .
+
+dici_onto:hasHeatFlowAttribute a owl:ObjectProperty ;
+    rdfs:label "has heat flow attribute"@en ;
+    rdfs:comment "Attaches a Heat Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:HeatFlow ;
+    rdfs:range dici_onto:HeatFlowAttribute ;
+    rdfs:subPropertyOf dici_onto:hasEnergyCarrierFlowAttribute .
+
+dici_onto:hasHeatMeterAttribute a owl:ObjectProperty ;
+    rdfs:label "has heat meter attribute"@en ;
+    rdfs:comment "Attaches a Heat Meter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:HeatMeter ;
+    rdfs:range dici_onto:HeatMeterAttribute ;
+    rdfs:subPropertyOf dici_onto:hasMeterAttribute .
+
+dici_onto:hasLiquidFuelAttribute a owl:ObjectProperty ;
+    rdfs:label "has liquid fuel attribute" ;
+    rdfs:comment "Attaches a Liquid Fuel attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:LiquidFuel ;
+    rdfs:range dici_onto:LiquidFuelAttribute ;
+    rdfs:subPropertyOf dici_onto:hasFuelCarrierAttribute .
+
+dici_onto:hasLiquidFuelFlowAttribute a owl:ObjectProperty ;
+    rdfs:label "has liquid fuel flow attribute"@en ;
+    rdfs:comment "Attaches a Liquid Fuel Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:LiquidFuelFlow ;
+    rdfs:range dici_onto:LiquidFuelFlowAttribute ;
+    rdfs:subPropertyOf dici_onto:hasEnergyCarrierFlowAttribute .
+
+dici_onto:hasPowerSensorAttribute a owl:ObjectProperty ;
+    rdfs:label "has power sensor attribute"@en ;
+    rdfs:comment "Attaches a Power Sensor attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:PowerSensor ;
+    rdfs:range dici_onto:PowerSensorAttribute ;
+    rdfs:subPropertyOf dici_onto:hasSensorAttribute .
+
+dici_onto:hasSolarAttribute a owl:ObjectProperty ;
+    rdfs:label "has solar attribute"@en ;
+    rdfs:comment "Deprecated in v0.6.0: use hasSolarResourceAttribute. Kept for one release."@en ;
+    rdfs:subPropertyOf dici_onto:hasSolarResourceAttribute ;
+    owl:deprecated true ;
+    owl:equivalentProperty dici_onto:hasSolarResourceAttribute .
+
+dici_onto:hasSolidFuelAttribute a owl:ObjectProperty ;
+    rdfs:label "has solid fuel attribute"@en ;
+    rdfs:comment "Attaches a Solid Fuel attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:SolidFuel ;
+    rdfs:range dici_onto:SolidFuelAttribute ;
+    rdfs:subPropertyOf dici_onto:hasFuelCarrierAttribute .
+
+dici_onto:hasThermalEnergyAttribute a owl:ObjectProperty ;
+    rdfs:label "has thermal energy attribute"@en ;
+    rdfs:comment "Deprecated in v0.6.0: use hasThermalEnergyCarrierAttribute. Kept for one release."@en ;
+    rdfs:subPropertyOf dici_onto:hasThermalEnergyCarrierAttribute ;
+    owl:deprecated true ;
+    owl:equivalentProperty dici_onto:hasThermalEnergyCarrierAttribute .
+
+dici_onto:hasTurbineAttribute a owl:ObjectProperty ;
+    rdfs:label "has turbine attribute" ;
+    rdfs:comment "Attaches a Turbine attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:Turbine ;
+    rdfs:range dici_onto:TurbineAttribute ;
+    rdfs:subPropertyOf dici_onto:hasEnergyConverterAttribute .
+
+dici_onto:hasWindAttribute a owl:ObjectProperty ;
+    rdfs:label "has wind attribute"@en ;
+    rdfs:comment "Attaches a Wind attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:Wind ;
+    rdfs:range dici_onto:WindAttribute ;
+    rdfs:subPropertyOf dici_onto:hasRenewableResourceAttribute .
+
+<https://digicities.info/ontology/energy> a owl:Ontology ;
+    rdfs:label "Digicities energy module"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "The energy branch of the Digicities ontology: energy carriers, consumers, generators, converters, storage and flows, the meters and sensors for electricity, gas and heat, and the solar and wind resources. It builds on the domain-neutral core and adds terms only; it changes nothing the core says, and gives four general attributes of the core (FlowRate, FlowCapacity, ProcessCapacity, StorageCapacity) their energy default units, which the core leaves open. Its terms are in the same dici_onto: namespace as the core, so their IRIs are those of core 0.9.0 and earlier."@en ;
+    owl:imports <https://digicities.info/ontology> ;
+    owl:versionIRI <https://digicities.info/ontology/energy/0.10.0> ;
+    owl:versionInfo "0.10.0" .
+
+dici_onto:ColdCarrier a owl:Class ;
+    rdfs:label "Cold Carrier" ;
+    rdfs:comment "Thermal energy carrier delivering cooling"@en ;
+    rdfs:subClassOf dici_onto:ThermalEnergyCarrier ;
+    skos:example "Chilled water, brine"@en .
+
+dici_onto:ColdCarrierAttribute a owl:Class ;
+    rdfs:label "Cold Carrier Attribute"@en ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Cold Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:ThermalEnergyCarrierAttribute .
+
+dici_onto:ElectricityCarrier a owl:Class ;
+    rdfs:label "Electricity Carrier" ;
+    rdfs:comment "Energy carrier for electrical energy"@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrier ;
+    skos:example "Grid electricity, self-generated PV electricity"@en .
+
+dici_onto:ElectricityCarrierAttribute a owl:Class ;
+    rdfs:label "Electricity Carrier Attribute"@en ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Electricity Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierAttribute .
+
+dici_onto:ElectricityFlow a owl:Class ;
+    rdfs:label "Electricity Flow" ;
+    rdfs:comment "Flow of electrical energy between components"@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierFlow ;
+    dici_onto:hasDefaultUnit unit:KiloW .
+
+dici_onto:ElectricityFlowAttribute a owl:Class ;
+    rdfs:label "Electricity Flow Attribute" ;
+    rdfs:comment "Typing marker grouping attributes that apply to an Electricity Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierFlowAttribute .
+
+dici_onto:ElectricityMeter a owl:Class ;
+    rdfs:label "Electricity Meter" ;
+    rdfs:comment "Meter recording cumulative electrical energy consumption or production"@en ;
+    rdfs:subClassOf dici_onto:Meter ;
+    dici_onto:hasDefaultUnit unit:KiloW-HR .
+
+dici_onto:ElectricityMeterAttribute a owl:Class ;
+    rdfs:label "Electricity Meter Attribute" ;
+    rdfs:comment "Typing marker grouping attributes that apply to an Electricity Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:MeterAttribute .
+
+dici_onto:EnergyConsumer a owl:Class ;
+    rdfs:label "Energy Consumer" ;
+    rdfs:comment "Component whose primary role is to consume energy"@en ;
+    rdfs:subClassOf dici_onto:Component ;
+    skos:altLabel "Demand"@en,
+        "Energy Sink"@en,
+        "Load"@en ;
+    skos:definition "A component that takes energy out of the system for an end use. Consumers are the demand side: they receive flows but do not transform them into another carrier."@en ;
+    skos:example "A building heating load, an EV charging station, an industrial process line"@en ;
+    skos:scopeNote "Use for demand-side entities. A component that transforms energy onward rather than consuming it is a Converter."@en .
+
+dici_onto:EnergyConsumerAttribute a owl:Class ;
+    rdfs:label "Energy Consumer Attribute"@en ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Energy Consumer; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:ComponentAttribute .
+
+dici_onto:EnergyGenerator a owl:Class ;
+    rdfs:label "Energy Generator" ;
+    rdfs:comment "Component whose primary role is to produce energy"@en ;
+    rdfs:subClassOf dici_onto:Component ;
+    skos:altLabel "Energy Source"@en,
+        "Generator"@en,
+        "Power Plant"@en,
+        "Producer"@en ;
+    skos:definition "A component that injects energy into the system. Generators are the supply side: the equipment that produces an energy carrier from a resource or fuel."@en ;
+    skos:example "PV plant, diesel genset, CHP unit"@en ;
+    skos:scopeNote "The generating equipment is an EnergyGenerator (or a Converter subclass such as Turbine); the site it stands on (e.g. a wind park as a place) is a Location."@en .
+
+dici_onto:EnergyGeneratorAttribute a owl:Class ;
+    rdfs:label "EnergyGenerator Attribute" ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Energy Generator; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:ComponentAttribute .
+
+dici_onto:GasFlow a owl:Class ;
+    rdfs:label "Gas Flow" ;
+    rdfs:comment "Flow of gaseous fuel between components"@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierFlow ;
+    dici_onto:hasDefaultUnit unit:M3-PER-SEC .
+
+dici_onto:GasFlowAttribute a owl:Class ;
+    rdfs:label "Gas Flow Attribute" ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Gas Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierFlowAttribute .
+
+dici_onto:GasMeter a owl:Class ;
+    rdfs:label "Gas Meter" ;
+    rdfs:comment "Meter recording cumulative gas volume consumed"@en ;
+    rdfs:subClassOf dici_onto:Meter ;
+    dici_onto:hasDefaultUnit unit:M3 .
+
+dici_onto:GasMeterAttribute a owl:Class ;
+    rdfs:label "Gas Meter Attribute" ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Gas Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:MeterAttribute .
+
+dici_onto:GaseousFuelCarrier a owl:Class ;
+    rdfs:label "Gaseous Fuel Carrier" ;
+    rdfs:comment "Fuel carrier in gaseous form"@en ;
+    rdfs:subClassOf dici_onto:FuelCarrier ;
+    skos:example "Natural gas, biogas, hydrogen"@en .
+
+dici_onto:GaseousFuelCarrierAttribute a owl:Class ;
+    rdfs:label "Gaseous Fuel Carrier Attribute"@en ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Gaseous Fuel Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:FuelCarrierAttribute .
+
+dici_onto:HeatCarrier a owl:Class ;
+    rdfs:label "Heat Carrier" ;
+    rdfs:comment "Thermal energy carrier delivering heat"@en ;
+    rdfs:subClassOf dici_onto:ThermalEnergyCarrier ;
+    skos:example "District heating water, steam"@en .
+
+dici_onto:HeatCarrierAttribute a owl:Class ;
+    rdfs:label "Heat Carrier Attribute"@en ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Heat Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:ThermalEnergyCarrierAttribute .
+
+dici_onto:HeatFlow a owl:Class ;
+    rdfs:label "Heat Flow" ;
+    rdfs:comment "Flow of thermal energy between components"@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierFlow ;
+    dici_onto:hasDefaultUnit unit:KiloW .
+
+dici_onto:HeatFlowAttribute a owl:Class ;
+    rdfs:label "Heat Flow Attribute" ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Heat Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierFlowAttribute .
+
+dici_onto:HeatMeter a owl:Class ;
+    rdfs:label "Heat Meter" ;
+    rdfs:comment "Meter recording cumulative thermal energy delivered"@en ;
+    rdfs:subClassOf dici_onto:Meter ;
+    dici_onto:hasDefaultUnit unit:KiloW-HR .
+
+dici_onto:HeatMeterAttribute a owl:Class ;
+    rdfs:label "Heat Meter Attribute" ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Heat Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:MeterAttribute .
+
+dici_onto:LiquidFuel a owl:Class ;
+    rdfs:label "Liquid Fuel Carrier" ;
+    rdfs:comment "Fuel carrier in liquid form"@en ;
+    rdfs:subClassOf dici_onto:FuelCarrier ;
+    skos:example "Heating oil, diesel, biofuel"@en .
+
+dici_onto:LiquidFuelFlow a owl:Class ;
+    rdfs:label "Liquid Fuel Flow" ;
+    rdfs:comment "Flow of liquid fuel between components"@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierFlow ;
+    dici_onto:hasDefaultUnit unit:L-PER-SEC .
+
+dici_onto:LiquidFuelFlowAttribute a owl:Class ;
+    rdfs:label "Liquid Fuel Flow Attribute" ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Liquid Fuel Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierFlowAttribute .
+
+dici_onto:PowerSensor a owl:Class ;
+    rdfs:label "Power Sensor" ;
+    rdfs:comment "Sensor measuring instantaneous electrical or thermal power"@en ;
+    rdfs:subClassOf dici_onto:Sensor ;
+    dici_onto:hasDefaultUnit unit:KiloW .
+
+dici_onto:PowerSensorAttribute a owl:Class ;
+    rdfs:label "Power Sensor Attribute" ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Power Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:SensorAttribute .
+
+dici_onto:SolarResource a owl:Class ;
+    rdfs:label "Solar Resource" ;
+    rdfs:comment "Solar irradiation as a harvestable renewable energy resource"@en ;
+    rdfs:subClassOf dici_onto:RenewableResource ;
+    skos:altLabel "Insolation"@en,
+        "Solar Irradiation"@en .
+
+dici_onto:SolarResourceAttribute a owl:Class ;
+    rdfs:label "Solar Resource Attribute"@en ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Solar Resource; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:RenewableResourceAttribute .
+
+dici_onto:SolidFuel a owl:Class ;
+    rdfs:label "Solid Fuel Carrier" ;
+    rdfs:comment "Fuel carrier in solid form"@en ;
+    rdfs:subClassOf dici_onto:FuelCarrier ;
+    skos:example "Wood chips, pellets, coal"@en .
+
+dici_onto:StateOfCharge a owl:Class ;
+    rdfs:label "State of Charge" ;
+    rdfs:comment "Current state of charge as percentage of capacity"@en ;
+    rdfs:subClassOf dici_onto:EnergyStorageAttribute,
+        dici_onto:PhysicalAttribute ;
+    dici_onto:hasDefaultUnit unit:PERCENT .
+
+dici_onto:Turbine a owl:Class ;
+    rdfs:label "Turbine" ;
+    rdfs:comment "Rotary energy converter extracting mechanical work from a moving fluid"@en ;
+    rdfs:subClassOf dici_onto:EnergyConverter ;
+    skos:altLabel "Gas Turbine"@en,
+        "Hydro Turbine"@en,
+        "Steam Turbine"@en,
+        "Wind Turbine"@en ;
+    skos:example "A wind turbine in a wind park; a steam turbine in a CHP plant"@en ;
+    skos:scopeNote "A WindTurbine extension class belongs here (under Turbine), while the wind park it stands in is a Location and the wind it harvests is a Wind resource."@en .
+
+dici_onto:TurbineAttribute a owl:Class ;
+    rdfs:label "Turbine Attribute" ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Turbine; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:EnergyConverterAttribute .
+
+dici_onto:Wind a owl:Class ;
+    rdfs:label "Wind Resource" ;
+    rdfs:comment "The wind as a harvestable renewable energy resource"@en ;
+    rdfs:subClassOf dici_onto:RenewableResource ;
+    skos:altLabel "Wind Energy"@en,
+        "Wind Potential"@en ;
+    skos:example "The wind resource at a wind park site, characterised by speed and direction profiles"@en ;
+    skos:scopeNote "Use for the wind resource itself. A wind park (the site) maps to Location; a wind turbine (the machine) maps to Turbine; forecast wind speeds are DynamicAttributes with a FutureTimeSeries."@en .
+
+dici_onto:hasEnergyConverterAttribute a owl:ObjectProperty ;
+    rdfs:label "has energy converter attribute"@en ;
+    rdfs:comment "Attaches a Energy Converter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:EnergyConverter ;
+    rdfs:range dici_onto:EnergyConverterAttribute ;
+    rdfs:subPropertyOf dici_onto:hasConverterAttribute .
+
+dici_onto:hasEnergyStorageAttribute a owl:ObjectProperty ;
+    rdfs:label "has energy storage attribute" ;
+    rdfs:comment "Attaches a Energy Storage attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:EnergyStorage ;
+    rdfs:range dici_onto:EnergyStorageAttribute ;
+    rdfs:subPropertyOf dici_onto:hasStorageAttribute .
+
+dici_onto:EnergyConverter a owl:Class ;
+    rdfs:label "Energy Converter" ;
+    rdfs:comment "Converter transforming energy between carriers or forms"@en ;
+    rdfs:subClassOf dici_onto:Converter ;
+    skos:example "Heat pump, boiler, fuel cell, inverter, wind turbine generator"@en .
+
+dici_onto:EnergyConverterAttribute a owl:Class ;
+    rdfs:label "Energy Converter Attribute"@en ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Energy Converter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:ConverterAttribute .
+
+dici_onto:EnergyStorage a owl:Class ;
+    rdfs:label "Energy Storage" ;
+    rdfs:comment "Storage holding energy for later use"@en ;
+    rdfs:subClassOf dici_onto:Storage ;
+    skos:example "Battery, thermal storage tank, hydrogen storage"@en .
+
+dici_onto:EnergyStorageAttribute a owl:Class ;
+    rdfs:label "Energy Storage Attribute" ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Energy Storage; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:StorageAttribute .
+
+dici_onto:LiquidFuelAttribute a owl:Class ;
+    rdfs:label "Liquid Fuel Attribute" ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Liquid Fuel; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:FuelCarrierAttribute .
+
+dici_onto:SolidFuelAttribute a owl:Class ;
+    rdfs:label "Solid Fuel Attribute" ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Solid Fuel; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:FuelCarrierAttribute .
+
+dici_onto:WindAttribute a owl:Class ;
+    rdfs:label "Wind Attribute" ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Wind; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:RenewableResourceAttribute .
+
+dici_onto:hasColdCarrierAttribute a owl:ObjectProperty ;
+    rdfs:label "has cold carrier attribute" ;
+    rdfs:comment "Attaches a Cold Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:ColdCarrier ;
+    rdfs:range dici_onto:ColdCarrierAttribute ;
+    rdfs:subPropertyOf dici_onto:hasThermalEnergyCarrierAttribute .
+
+dici_onto:hasElectricityCarrierAttribute a owl:ObjectProperty ;
+    rdfs:label "has electricity carrier attribute"@en ;
+    rdfs:comment "Attaches an Electricity Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:ElectricityCarrier ;
+    rdfs:range dici_onto:ElectricityCarrierAttribute ;
+    rdfs:subPropertyOf dici_onto:hasEnergyCarrierAttribute .
+
+dici_onto:hasGaseousFuelCarrierAttribute a owl:ObjectProperty ;
+    rdfs:label "has gaseous fuel carrier attribute"@en ;
+    rdfs:comment "Attaches a Gaseous Fuel Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:GaseousFuelCarrier ;
+    rdfs:range dici_onto:GaseousFuelCarrierAttribute ;
+    rdfs:subPropertyOf dici_onto:hasFuelCarrierAttribute .
+
+dici_onto:hasHeatCarrierAttribute a owl:ObjectProperty ;
+    rdfs:label "has heat carrier attribute" ;
+    rdfs:comment "Attaches a Heat Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:HeatCarrier ;
+    rdfs:range dici_onto:HeatCarrierAttribute ;
+    rdfs:subPropertyOf dici_onto:hasThermalEnergyCarrierAttribute .
+
+dici_onto:hasSolarResourceAttribute a owl:ObjectProperty ;
+    rdfs:label "has solar resource attribute"@en ;
+    rdfs:comment "Attaches a Solar Resource attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:SolarResource ;
+    rdfs:range dici_onto:SolarResourceAttribute ;
+    rdfs:subPropertyOf dici_onto:hasRenewableResourceAttribute .
+
+dici_onto:ThermalEnergyCarrier a owl:Class ;
+    rdfs:label "Thermal Energy Carrier" ;
+    rdfs:comment "Energy carrier transporting thermal energy (heat or cold)"@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrier .
+
+dici_onto:ThermalEnergyCarrierAttribute a owl:Class ;
+    rdfs:label "Thermal Energy Carrier Attribute"@en ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Thermal Energy Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierAttribute .
+
+dici_onto:hasEnergyCarrierAttribute a owl:ObjectProperty ;
+    rdfs:label "has energy carrier attribute"@en ;
+    rdfs:comment "Attaches a Energy Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:EnergyCarrier ;
+    rdfs:range dici_onto:EnergyCarrierAttribute ;
+    rdfs:subPropertyOf dici_onto:hasComponentAttribute .
+
+dici_onto:EnergyCarrierAttribute a owl:Class ;
+    rdfs:label "Energy Carrier Attribute"@en ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Energy Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:ComponentAttribute .
+
+dici_onto:FuelCarrier a owl:Class ;
+    rdfs:label "Fuel Carrier" ;
+    rdfs:comment "Combustible energy carrier"@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrier ;
+    skos:altLabel "Fuel"@en ;
+    skos:example "Natural gas, heating oil, wood pellets, hydrogen"@en .
+
+dici_onto:FuelCarrierAttribute a owl:Class ;
+    rdfs:label "Fuel Carrier Attribute"@en ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Fuel Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierAttribute .
+
+dici_onto:hasEnergyCarrierFlowAttribute a owl:ObjectProperty ;
+    rdfs:label "has energy carrier flow attribute" ;
+    rdfs:comment "Attaches a Energy Carrier Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:EnergyCarrierFlow ;
+    rdfs:range dici_onto:EnergyCarrierFlowAttribute ;
+    rdfs:subPropertyOf dici_onto:hasFlowAttribute .
+
+dici_onto:hasThermalEnergyCarrierAttribute a owl:ObjectProperty ;
+    rdfs:label "has thermal energy carrier attribute" ;
+    rdfs:comment "Attaches a Thermal Energy Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:ThermalEnergyCarrier ;
+    rdfs:range dici_onto:ThermalEnergyCarrierAttribute ;
+    rdfs:subPropertyOf dici_onto:hasEnergyCarrierAttribute .
+
+dici_onto:EnergyCarrier a owl:Class ;
+    rdfs:label "Energy Carrier" ;
+    rdfs:comment "The medium or commodity form in which energy is stored, transported and consumed"@en ;
+    rdfs:subClassOf dici_onto:Component ;
+    skos:altLabel "Energy Commodity"@en,
+        "Energy Vector"@en ;
+    skos:definition "An energy vector: the commodity that carries energy through the system, independent of the infrastructure that moves it."@en ;
+    skos:example "Electricity, district heat, natural gas, hydrogen, biomass"@en ;
+    skos:scopeNote "EnergyCarrier is the commodity (what), Flow is its movement (the transfer), Network is the infrastructure it moves through."@en .
+
+dici_onto:EnergyCarrierFlowAttribute a owl:Class ;
+    rdfs:label "Energy Carrier Flow Attribute" ;
+    rdfs:comment "Typing marker grouping attributes that apply to a Energy Carrier Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
+    rdfs:subClassOf dici_onto:FlowAttribute .
+
+dici_onto:hasFuelCarrierAttribute a owl:ObjectProperty ;
+    rdfs:label "has fuel carrier attribute"@en ;
+    rdfs:comment "Attaches a Fuel Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:domain dici_onto:FuelCarrier ;
+    rdfs:range dici_onto:FuelCarrierAttribute ;
+    rdfs:subPropertyOf dici_onto:hasEnergyCarrierAttribute .
+
+dici_onto:EnergyCarrierFlow a owl:Class ;
+    rdfs:label "Energy Carrier Flow" ;
+    rdfs:comment "Flow of energy carriers between components"@en ;
+    rdfs:subClassOf dici_onto:Flow ;
+    skos:example "Electricity flow, heat flow, gas flow"@en .
+

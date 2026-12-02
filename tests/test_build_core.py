@@ -1,10 +1,12 @@
 """The core is built, not edited: these tests hold the build to its promises.
 
 - the committed ``core/dici_onto_core.ttl`` is exactly what ``tools/build_core.py``
-  produces from ``core/bare_core.ttl`` + ``core/scaffold_instructions.json``;
+  produces from ``core/bare_core.ttl`` + ``core/scaffold_instructions.json``, and
+  each committed module what it produces from the module's sources on that core;
 - the core follows the Entity-Attribute-Relation pattern (the platform's
   ``check_pattern`` finds nothing);
-- no term of the previous release disappears silently: it is still there, a
+- no term of the previous release disappears silently: it is still in the core
+  or a module, a
   deprecated alias of its replacement, or listed as removed in the CHANGELOG;
 - labels and comments of the terms that stayed are unchanged, except the changes
   listed in ``INTENDED_ANNOTATION_CHANGES`` with their reason;
@@ -36,6 +38,8 @@ PREVIOUS_RELEASE = "adc856d"
 REMOVED: set = set()
 
 PLATFORM = os.environ.get("DIGICITIES_PLATFORM_DIR")
+sys.path.insert(0, str(REPO_ROOT / "tools"))
+from build_core import load_all, module_names, module_ttl  # noqa: E402
 needs_platform = pytest.mark.skipif(
     not PLATFORM, reason="set DIGICITIES_PLATFORM_DIR to a digicities-platform checkout")
 
@@ -77,15 +81,28 @@ def test_build_reproduces_the_committed_core(tmp_path):
 
 
 @needs_platform
+def test_build_reproduces_each_committed_module(tmp_path):
+    from build_core import build, build_module
+    core = build(tmp_path / "core.ttl", PLATFORM)
+    for name in module_names():
+        built = build_module(name, core, tmp_path / f"{name}.ttl", PLATFORM)
+        committed = rdflib.Graph().parse(module_ttl(name), format="turtle")
+        assert isomorphic(built, committed), \
+            f"modules/{name} is not what the build produces; run tools/build_core.py"
+
+
+@needs_platform
 def test_core_follows_the_pattern():
     if PLATFORM not in sys.path:
         sys.path.insert(0, PLATFORM)
     from backend.ontology_scaffold import check_pattern
     assert check_pattern(_core()) == []
+    for name in module_names():
+        assert check_pattern(_core() + rdflib.Graph().parse(module_ttl(name))) == [], name
 
 
 def test_no_term_of_the_previous_release_disappears_silently():
-    old, new = _previous(), _core()
+    old, new = _previous(), load_all()
     gone = []
     for term in sorted(_terms(old) - _terms(new)):
         if term in REMOVED:
@@ -106,11 +123,12 @@ INTENDED_ANNOTATION_CHANGES = {
     DICI.basedOn: "0.7.0: states that a scenario inherits the overrides of its parent",
     DICI.AggregateAttribute: "0.7.0: the aggregate class is declared with aggregatesAttribute "
                              "and usesStatistic",
+    DICI.carriesResource: "0.9.0: a component link, under linksComponent",
 }
 
 
 def test_labels_and_comments_of_kept_terms_are_unchanged():
-    old, new = _previous(), _core()
+    old, new = _previous(), load_all()
     deprecated = set(new.subjects(OWL.deprecated, None))
     changed = []
     for term in sorted((_terms(old) & _terms(new)) - deprecated - set(INTENDED_ANNOTATION_CHANGES)):
@@ -140,3 +158,9 @@ def test_version_is_the_same_everywhere():
     cff_version = re.search(r"^version:\s*(\S+)", cff, re.M)
     assert cff_version and cff_version.group(1) == version, \
         f"CITATION.cff version {cff_version and cff_version.group(1)}, the core is {version}"
+    for name in module_names():
+        m = rdflib.Graph().parse(module_ttl(name), format="turtle")
+        iri = URIRef(f"{ONTOLOGY_IRI}/{name}")
+        assert {str(v) for v in m.objects(iri, OWL.versionInfo)} == {version}, \
+            f"module {name} is not at the core's version {version}"
+        assert {str(i) for i in m.objects(iri, OWL.versionIRI)} == {f"{iri}/{version}"}

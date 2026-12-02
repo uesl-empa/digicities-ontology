@@ -118,12 +118,14 @@ mapping procedure.
 - **Hierarchy:** Component > EnergyCarrier > ThermalEnergyCarrier > **ColdCarrier**
 - **Description:** Thermal energy carrier delivering cooling
 - **Examples:** Chilled water, brine
+- **Module:** energy
 
 ### ColdCarrierAttribute
 
 - **Label:** Cold Carrier Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > ThermalEnergyCarrierAttribute > **ColdCarrierAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Cold Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### Collection
 
@@ -328,12 +330,14 @@ mapping procedure.
 - **Hierarchy:** Component > EnergyCarrier > **ElectricityCarrier**
 - **Description:** Energy carrier for electrical energy
 - **Examples:** Grid electricity, self-generated PV electricity
+- **Module:** energy
 
 ### ElectricityCarrierAttribute
 
 - **Label:** Electricity Carrier Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > **ElectricityCarrierAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Electricity Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### ElectricityDemandProfile
 
@@ -342,6 +346,7 @@ mapping procedure.
 - **Description:** A dynamic attribute representing the electricity demand over time
 - **Default unit:** KiloW
 - **Quantity kind:** Power
+- **Module:** energy
 
 ### ElectricityFlow
 
@@ -349,12 +354,14 @@ mapping procedure.
 - **Hierarchy:** Component > Flow > EnergyCarrierFlow > **ElectricityFlow**
 - **Description:** Flow of electrical energy between components
 - **Default unit:** KiloW
+- **Module:** energy
 
 ### ElectricityFlowAttribute
 
 - **Label:** Electricity Flow Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > EnergyCarrierFlowAttribute > **ElectricityFlowAttribute**
 - **Description:** Typing marker grouping attributes that apply to an Electricity Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### ElectricityMeter
 
@@ -362,12 +369,14 @@ mapping procedure.
 - **Hierarchy:** Component > Device > Meter > **ElectricityMeter**
 - **Description:** Meter recording cumulative electrical energy consumption or production
 - **Default unit:** KiloW-HR
+- **Module:** energy
 
 ### ElectricityMeterAttribute
 
 - **Label:** Electricity Meter Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > MeterAttribute > **ElectricityMeterAttribute**
 - **Description:** Typing marker grouping attributes that apply to an Electricity Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### EnergyCarrier
 
@@ -378,12 +387,14 @@ mapping procedure.
 - **Synonyms:** Energy Commodity, Energy Vector
 - **Examples:** Electricity, district heat, natural gas, hydrogen, biomass
 - **Scope:** EnergyCarrier is the commodity (what), Flow is its movement (the transfer), Network is the infrastructure it moves through.
+- **Module:** energy
 
 ### EnergyCarrierAttribute
 
 - **Label:** Energy Carrier Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **EnergyCarrierAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Energy Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### EnergyCarrierFlow
 
@@ -391,12 +402,14 @@ mapping procedure.
 - **Hierarchy:** Component > Flow > **EnergyCarrierFlow**
 - **Description:** Flow of energy carriers between components
 - **Examples:** Electricity flow, heat flow, gas flow
+- **Module:** energy
 
 ### EnergyCarrierFlowAttribute
 
 - **Label:** Energy Carrier Flow Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > **EnergyCarrierFlowAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Energy Carrier Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### EnergyConsumer
 
@@ -407,12 +420,14 @@ mapping procedure.
 - **Synonyms:** Demand, Energy Sink, Load
 - **Examples:** A building heating load, an EV charging station, an industrial process line
 - **Scope:** Use for demand-side entities. A component that transforms energy onward rather than consuming it is a Converter.
+- **Module:** energy
 
 ### EnergyConsumerAttribute
 
 - **Label:** Energy Consumer Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **EnergyConsumerAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Energy Consumer; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### EnergyConverter
 
@@ -420,12 +435,14 @@ mapping procedure.
 - **Hierarchy:** Component > Converter > **EnergyConverter**
 - **Description:** Converter transforming energy between carriers or forms
 - **Examples:** Heat pump, boiler, fuel cell, inverter, wind turbine generator
+- **Module:** energy
 
 ### EnergyConverterAttribute
 
 - **Label:** Energy Converter Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ConverterAttribute > **EnergyConverterAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Energy Converter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### EnergyGenerator
 
@@ -436,12 +453,14 @@ mapping procedure.
 - **Synonyms:** Energy Source, Generator, Power Plant, Producer
 - **Examples:** PV plant, diesel genset, CHP unit
 - **Scope:** The generating equipment is an EnergyGenerator (or a Converter subclass such as Turbine); the site it stands on (e.g. a wind park as a place) is a Location.
+- **Module:** energy
 
 ### EnergyGeneratorAttribute
 
 - **Label:** EnergyGenerator Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **EnergyGeneratorAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Energy Generator; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### EnergyStorage
 
@@ -449,12 +468,14 @@ mapping procedure.
 - **Hierarchy:** Component > Storage > **EnergyStorage**
 - **Description:** Storage holding energy for later use
 - **Examples:** Battery, thermal storage tank, hydrogen storage
+- **Module:** energy
 
 ### EnergyStorageAttribute
 
 - **Label:** Energy Storage Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > StorageAttribute > **EnergyStorageAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Energy Storage; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### EventAttribute
 
@@ -484,14 +505,14 @@ mapping procedure.
 - **Label:** Flow Capacity
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > **FlowCapacity**
 - **Description:** Maximum flow rate capacity
-- **Default unit:** KiloW
+- **Default unit:** KiloW (from the energy module)
 
 ### FlowRate
 
 - **Label:** Flow Rate
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > **FlowRate**
 - **Description:** Rate of flow over time
-- **Default unit:** KiloW
+- **Default unit:** KiloW (from the energy module)
 
 ### FlowSensor
 
@@ -513,12 +534,14 @@ mapping procedure.
 - **Description:** Combustible energy carrier
 - **Synonyms:** Fuel
 - **Examples:** Natural gas, heating oil, wood pellets, hydrogen
+- **Module:** energy
 
 ### FuelCarrierAttribute
 
 - **Label:** Fuel Carrier Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > **FuelCarrierAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Fuel Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### FutureTimeSeries
 
@@ -534,12 +557,14 @@ mapping procedure.
 - **Hierarchy:** Component > Flow > EnergyCarrierFlow > **GasFlow**
 - **Description:** Flow of gaseous fuel between components
 - **Default unit:** M3-PER-SEC
+- **Module:** energy
 
 ### GasFlowAttribute
 
 - **Label:** Gas Flow Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > EnergyCarrierFlowAttribute > **GasFlowAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Gas Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### GasMeter
 
@@ -547,12 +572,14 @@ mapping procedure.
 - **Hierarchy:** Component > Device > Meter > **GasMeter**
 - **Description:** Meter recording cumulative gas volume consumed
 - **Default unit:** M3
+- **Module:** energy
 
 ### GasMeterAttribute
 
 - **Label:** Gas Meter Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > MeterAttribute > **GasMeterAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Gas Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### GaseousFuelCarrier
 
@@ -560,12 +587,14 @@ mapping procedure.
 - **Hierarchy:** Component > EnergyCarrier > FuelCarrier > **GaseousFuelCarrier**
 - **Description:** Fuel carrier in gaseous form
 - **Examples:** Natural gas, biogas, hydrogen
+- **Module:** energy
 
 ### GaseousFuelCarrierAttribute
 
 - **Label:** Gaseous Fuel Carrier Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > FuelCarrierAttribute > **GaseousFuelCarrierAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Gaseous Fuel Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### GeospatialAttribute
 
@@ -587,12 +616,14 @@ mapping procedure.
 - **Hierarchy:** Component > EnergyCarrier > ThermalEnergyCarrier > **HeatCarrier**
 - **Description:** Thermal energy carrier delivering heat
 - **Examples:** District heating water, steam
+- **Module:** energy
 
 ### HeatCarrierAttribute
 
 - **Label:** Heat Carrier Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > ThermalEnergyCarrierAttribute > **HeatCarrierAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Heat Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### HeatFlow
 
@@ -600,12 +631,14 @@ mapping procedure.
 - **Hierarchy:** Component > Flow > EnergyCarrierFlow > **HeatFlow**
 - **Description:** Flow of thermal energy between components
 - **Default unit:** KiloW
+- **Module:** energy
 
 ### HeatFlowAttribute
 
 - **Label:** Heat Flow Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > EnergyCarrierFlowAttribute > **HeatFlowAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Heat Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### HeatMeter
 
@@ -613,12 +646,14 @@ mapping procedure.
 - **Hierarchy:** Component > Device > Meter > **HeatMeter**
 - **Description:** Meter recording cumulative thermal energy delivered
 - **Default unit:** KiloW-HR
+- **Module:** energy
 
 ### HeatMeterAttribute
 
 - **Label:** Heat Meter Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > MeterAttribute > **HeatMeterAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Heat Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### HistoricTimeSeries
 
@@ -667,18 +702,21 @@ mapping procedure.
 - **Hierarchy:** Component > EnergyCarrier > FuelCarrier > **LiquidFuel**
 - **Description:** Fuel carrier in liquid form
 - **Examples:** Heating oil, diesel, biofuel
+- **Module:** energy
 
 ### LiquidFuelAttribute
 
 - **Label:** Liquid Fuel Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > FuelCarrierAttribute > **LiquidFuelAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Liquid Fuel; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### LiquidFuelCarrierAttribute
 
 - **Label:** Liquid Fuel Carrier Attribute
 - **Hierarchy:** (root)
 - **Description:** Deprecated in v0.6.0: use LiquidFuelAttribute. Kept for one release.
+- **Module:** energy
 
 ### LiquidFuelFlow
 
@@ -686,12 +724,14 @@ mapping procedure.
 - **Hierarchy:** Component > Flow > EnergyCarrierFlow > **LiquidFuelFlow**
 - **Description:** Flow of liquid fuel between components
 - **Default unit:** L-PER-SEC
+- **Module:** energy
 
 ### LiquidFuelFlowAttribute
 
 - **Label:** Liquid Fuel Flow Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > EnergyCarrierFlowAttribute > **LiquidFuelFlowAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Liquid Fuel Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### LiveTimeSeries
 
@@ -864,12 +904,14 @@ mapping procedure.
 - **Hierarchy:** Component > Device > Sensor > **PowerSensor**
 - **Description:** Sensor measuring instantaneous electrical or thermal power
 - **Default unit:** KiloW
+- **Module:** energy
 
 ### PowerSensorAttribute
 
 - **Label:** Power Sensor Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > SensorAttribute > **PowerSensorAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Power Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### PressureSensor
 
@@ -905,7 +947,7 @@ mapping procedure.
 - **Label:** Process Capacity
 - **Hierarchy:** Thing > Attribute > PhysicalAttribute > **ProcessCapacity**
 - **Description:** Maximum processing capacity
-- **Default unit:** KiloW
+- **Default unit:** KiloW (from the energy module)
 
 ### Reference
 
@@ -1040,12 +1082,14 @@ mapping procedure.
 - **Hierarchy:** Component > Resource > RenewableResource > **SolarResource**
 - **Description:** Solar irradiation as a harvestable renewable energy resource
 - **Synonyms:** Insolation, Solar Irradiation
+- **Module:** energy
 
 ### SolarResourceAttribute
 
 - **Label:** Solar Resource Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ResourceAttribute > RenewableResourceAttribute > **SolarResourceAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Solar Resource; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### SolidFuel
 
@@ -1053,18 +1097,21 @@ mapping procedure.
 - **Hierarchy:** Component > EnergyCarrier > FuelCarrier > **SolidFuel**
 - **Description:** Fuel carrier in solid form
 - **Examples:** Wood chips, pellets, coal
+- **Module:** energy
 
 ### SolidFuelAttribute
 
 - **Label:** Solid Fuel Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > FuelCarrierAttribute > **SolidFuelAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Solid Fuel; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### SolidFuelCarrierAttribute
 
 - **Label:** Solid Fuel Carrier Attribute
 - **Hierarchy:** (root)
 - **Description:** Deprecated in v0.6.0: use SolidFuelAttribute. Kept for one release.
+- **Module:** energy
 
 ### StateOfCharge
 
@@ -1072,6 +1119,7 @@ mapping procedure.
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > StorageAttribute > EnergyStorageAttribute > **StateOfCharge**
 - **Description:** Current state of charge as percentage of capacity
 - **Default unit:** PERCENT
+- **Module:** energy
 
 ### StaticAttribute
 
@@ -1099,7 +1147,7 @@ mapping procedure.
 - **Label:** Storage Capacity
 - **Hierarchy:** Thing > Attribute > PhysicalAttribute > **StorageCapacity**
 - **Description:** Maximum storage capacity
-- **Default unit:** KiloW-HR
+- **Default unit:** KiloW-HR (from the energy module)
 
 ### StorageProcess
 
@@ -1159,12 +1207,14 @@ mapping procedure.
 - **Label:** Thermal Energy Carrier
 - **Hierarchy:** Component > EnergyCarrier > **ThermalEnergyCarrier**
 - **Description:** Energy carrier transporting thermal energy (heat or cold)
+- **Module:** energy
 
 ### ThermalEnergyCarrierAttribute
 
 - **Label:** Thermal Energy Carrier Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > **ThermalEnergyCarrierAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Thermal Energy Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### TimeSeries
 
@@ -1196,12 +1246,14 @@ mapping procedure.
 - **Synonyms:** Gas Turbine, Hydro Turbine, Steam Turbine, Wind Turbine
 - **Examples:** A wind turbine in a wind park; a steam turbine in a CHP plant
 - **Scope:** A WindTurbine extension class belongs here (under Turbine), while the wind park it stands in is a Location and the wind it harvests is a Wind resource.
+- **Module:** energy
 
 ### TurbineAttribute
 
 - **Label:** Turbine Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ConverterAttribute > EnergyConverterAttribute > **TurbineAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Turbine; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### UnitBasedCostAttribute
 
@@ -1246,18 +1298,21 @@ mapping procedure.
 - **Synonyms:** Wind Energy, Wind Potential
 - **Examples:** The wind resource at a wind park site, characterised by speed and direction profiles
 - **Scope:** Use for the wind resource itself. A wind park (the site) maps to Location; a wind turbine (the machine) maps to Turbine; forecast wind speeds are DynamicAttributes with a FutureTimeSeries.
+- **Module:** energy
 
 ### WindAttribute
 
 - **Label:** Wind Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ResourceAttribute > RenewableResourceAttribute > **WindAttribute**
 - **Description:** Typing marker grouping attributes that apply to a Wind; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Module:** energy
 
 ### WindResourceAttribute
 
 - **Label:** Wind Resource Attribute
 - **Hierarchy:** (root)
 - **Description:** Deprecated in v0.6.0: use WindAttribute. Kept for one release.
+- **Module:** energy
 
 ## Object properties
 
@@ -1310,16 +1365,17 @@ mapping procedure.
 ### carriesEnergyCarrier
 
 - **Label:** carries energy carrier
-- **Hierarchy:** carriesResource > **carriesEnergyCarrier**
+- **Hierarchy:** linksComponent > carriesResource > **carriesEnergyCarrier**
 - **Description:** The energy carrier being transported by the flow
 - **Domain:** EnergyCarrierFlow
 - **Range:** EnergyCarrier
+- **Module:** energy
 
 ### carriesResource
 
 - **Label:** carries resource
-- **Hierarchy:** (root)
-- **Description:** The resource (energy carrier or material) being transported by the flow
+- **Hierarchy:** linksComponent > **carriesResource**
+- **Description:** The resource (energy carrier or material) being transported by the flow. A component link: the flow physically carries it
 - **Domain:** Flow
 - **Range:** Resource
 
@@ -1472,6 +1528,7 @@ mapping procedure.
 - **Label:** has cold attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > hasEnergyCarrierAttribute > hasThermalEnergyCarrierAttribute > hasColdCarrierAttribute > **hasColdAttribute**
 - **Description:** Deprecated in v0.6.0: use hasColdCarrierAttribute. Kept for one release.
+- **Module:** energy
 
 ### hasColdCarrierAttribute
 
@@ -1480,6 +1537,7 @@ mapping procedure.
 - **Description:** Attaches a Cold Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** ColdCarrier
 - **Range:** ColdCarrierAttribute
+- **Module:** energy
 
 ### hasComponentAttribute
 
@@ -1612,6 +1670,7 @@ mapping procedure.
 - **Label:** has electricity attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > hasEnergyCarrierAttribute > hasElectricityCarrierAttribute > **hasElectricityAttribute**
 - **Description:** Deprecated in v0.6.0: use hasElectricityCarrierAttribute. Kept for one release.
+- **Module:** energy
 
 ### hasElectricityCarrierAttribute
 
@@ -1620,6 +1679,7 @@ mapping procedure.
 - **Description:** Attaches an Electricity Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** ElectricityCarrier
 - **Range:** ElectricityCarrierAttribute
+- **Module:** energy
 
 ### hasElectricityFlowAttribute
 
@@ -1628,6 +1688,7 @@ mapping procedure.
 - **Description:** Attaches an Electricity Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** ElectricityFlow
 - **Range:** ElectricityFlowAttribute
+- **Module:** energy
 
 ### hasElectricityMeterAttribute
 
@@ -1636,6 +1697,7 @@ mapping procedure.
 - **Description:** Attaches an Electricity Meter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** ElectricityMeter
 - **Range:** ElectricityMeterAttribute
+- **Module:** energy
 
 ### hasEnergyCarrierAttribute
 
@@ -1644,6 +1706,7 @@ mapping procedure.
 - **Description:** Attaches a Energy Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** EnergyCarrier
 - **Range:** EnergyCarrierAttribute
+- **Module:** energy
 
 ### hasEnergyCarrierFlowAttribute
 
@@ -1652,6 +1715,7 @@ mapping procedure.
 - **Description:** Attaches a Energy Carrier Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** EnergyCarrierFlow
 - **Range:** EnergyCarrierFlowAttribute
+- **Module:** energy
 
 ### hasEnergyConsumerAttribute
 
@@ -1660,6 +1724,7 @@ mapping procedure.
 - **Description:** Attaches a Energy Consumer attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** EnergyConsumer
 - **Range:** EnergyConsumerAttribute
+- **Module:** energy
 
 ### hasEnergyConverterAttribute
 
@@ -1668,6 +1733,7 @@ mapping procedure.
 - **Description:** Attaches a Energy Converter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** EnergyConverter
 - **Range:** EnergyConverterAttribute
+- **Module:** energy
 
 ### hasEnergyGeneratorAttribute
 
@@ -1676,6 +1742,7 @@ mapping procedure.
 - **Description:** Attaches a Energy Generator attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** EnergyGenerator
 - **Range:** EnergyGeneratorAttribute
+- **Module:** energy
 
 ### hasEnergyStorageAttribute
 
@@ -1684,6 +1751,7 @@ mapping procedure.
 - **Description:** Attaches a Energy Storage attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** EnergyStorage
 - **Range:** EnergyStorageAttribute
+- **Module:** energy
 
 ### hasEnergyStorageStateOfChargeAttribute
 
@@ -1692,6 +1760,7 @@ mapping procedure.
 - **Description:** Links an Energy Storage to its State Of Charge attribute; under hasEnergyStorageAttribute
 - **Domain:** EnergyStorage
 - **Range:** StateOfCharge
+- **Module:** energy
 
 ### hasFlowAttribute
 
@@ -1730,6 +1799,7 @@ mapping procedure.
 - **Label:** has fuel attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > hasEnergyCarrierAttribute > hasFuelCarrierAttribute > **hasFuelAttribute**
 - **Description:** Deprecated in v0.6.0: use hasFuelCarrierAttribute. Kept for one release.
+- **Module:** energy
 
 ### hasFuelCarrierAttribute
 
@@ -1738,6 +1808,7 @@ mapping procedure.
 - **Description:** Attaches a Fuel Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** FuelCarrier
 - **Range:** FuelCarrierAttribute
+- **Module:** energy
 
 ### hasFutureTimeSeries
 
@@ -1752,6 +1823,7 @@ mapping procedure.
 - **Description:** Attaches a Gas Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** GasFlow
 - **Range:** GasFlowAttribute
+- **Module:** energy
 
 ### hasGasMeterAttribute
 
@@ -1760,12 +1832,14 @@ mapping procedure.
 - **Description:** Attaches a Gas Meter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** GasMeter
 - **Range:** GasMeterAttribute
+- **Module:** energy
 
 ### hasGaseousFuelAttribute
 
 - **Label:** has gaseous fuel attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > hasEnergyCarrierAttribute > hasFuelCarrierAttribute > hasGaseousFuelCarrierAttribute > **hasGaseousFuelAttribute**
 - **Description:** Deprecated in v0.6.0: use hasGaseousFuelCarrierAttribute. Kept for one release.
+- **Module:** energy
 
 ### hasGaseousFuelCarrierAttribute
 
@@ -1774,6 +1848,7 @@ mapping procedure.
 - **Description:** Attaches a Gaseous Fuel Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** GaseousFuelCarrier
 - **Range:** GaseousFuelCarrierAttribute
+- **Module:** energy
 
 ### hasGroup
 
@@ -1788,6 +1863,7 @@ mapping procedure.
 - **Label:** has heat attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > hasEnergyCarrierAttribute > hasThermalEnergyCarrierAttribute > hasHeatCarrierAttribute > **hasHeatAttribute**
 - **Description:** Deprecated in v0.6.0: use hasHeatCarrierAttribute. Kept for one release.
+- **Module:** energy
 
 ### hasHeatCarrierAttribute
 
@@ -1796,6 +1872,7 @@ mapping procedure.
 - **Description:** Attaches a Heat Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** HeatCarrier
 - **Range:** HeatCarrierAttribute
+- **Module:** energy
 
 ### hasHeatFlowAttribute
 
@@ -1804,6 +1881,7 @@ mapping procedure.
 - **Description:** Attaches a Heat Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** HeatFlow
 - **Range:** HeatFlowAttribute
+- **Module:** energy
 
 ### hasHeatMeterAttribute
 
@@ -1812,6 +1890,7 @@ mapping procedure.
 - **Description:** Attaches a Heat Meter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** HeatMeter
 - **Range:** HeatMeterAttribute
+- **Module:** energy
 
 ### hasHistoricTimeSeries
 
@@ -1878,6 +1957,7 @@ mapping procedure.
 - **Description:** Attaches a Liquid Fuel attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** LiquidFuel
 - **Range:** LiquidFuelAttribute
+- **Module:** energy
 
 ### hasLiquidFuelFlowAttribute
 
@@ -1886,6 +1966,7 @@ mapping procedure.
 - **Description:** Attaches a Liquid Fuel Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** LiquidFuelFlow
 - **Range:** LiquidFuelFlowAttribute
+- **Module:** energy
 
 ### hasLiveTimeSeries
 
@@ -2012,6 +2093,7 @@ mapping procedure.
 - **Description:** Attaches a Power Sensor attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** PowerSensor
 - **Range:** PowerSensorAttribute
+- **Module:** energy
 
 ### hasPressureSensorAttribute
 
@@ -2111,6 +2193,7 @@ mapping procedure.
 - **Label:** has solar attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > hasResourceAttribute > hasRenewableResourceAttribute > hasSolarResourceAttribute > **hasSolarAttribute**
 - **Description:** Deprecated in v0.6.0: use hasSolarResourceAttribute. Kept for one release.
+- **Module:** energy
 
 ### hasSolarResourceAttribute
 
@@ -2119,6 +2202,7 @@ mapping procedure.
 - **Description:** Attaches a Solar Resource attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** SolarResource
 - **Range:** SolarResourceAttribute
+- **Module:** energy
 
 ### hasSolidFuelAttribute
 
@@ -2127,6 +2211,7 @@ mapping procedure.
 - **Description:** Attaches a Solid Fuel attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** SolidFuel
 - **Range:** SolidFuelAttribute
+- **Module:** energy
 
 ### hasSource
 
@@ -2195,6 +2280,7 @@ mapping procedure.
 - **Label:** has thermal energy attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > hasEnergyCarrierAttribute > hasThermalEnergyCarrierAttribute > **hasThermalEnergyAttribute**
 - **Description:** Deprecated in v0.6.0: use hasThermalEnergyCarrierAttribute. Kept for one release.
+- **Module:** energy
 
 ### hasThermalEnergyCarrierAttribute
 
@@ -2203,6 +2289,7 @@ mapping procedure.
 - **Description:** Attaches a Thermal Energy Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** ThermalEnergyCarrier
 - **Range:** ThermalEnergyCarrierAttribute
+- **Module:** energy
 
 ### hasTimeSeries
 
@@ -2227,6 +2314,7 @@ mapping procedure.
 - **Description:** Attaches a Turbine attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** Turbine
 - **Range:** TurbineAttribute
+- **Module:** energy
 
 ### hasUnit
 
@@ -2259,6 +2347,7 @@ mapping procedure.
 - **Description:** Attaches a Wind attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** Wind
 - **Range:** WindAttribute
+- **Module:** energy
 
 ### isAttributeOf
 

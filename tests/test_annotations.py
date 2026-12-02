@@ -1,4 +1,4 @@
-"""Annotation coverage: the core vocabulary must stay agent-mappable.
+"""Annotation coverage: the core vocabulary and its modules must stay agent-mappable.
 
 Agents onboarding new usecases map domain concepts (e.g. a WindPark) onto
 core classes via descriptions, synonyms and examples — not names. These
@@ -60,9 +60,10 @@ MAPPING_DECISION_CLASSES = [
 
 
 def _load_core() -> rdflib.Graph:
-    g = rdflib.Graph()
-    g.parse(CORE_TTL, format="turtle")
-    return g
+    """The core and its domain modules: the rules hold for every term of both."""
+    sys.path.insert(0, str(REPO_ROOT / "tools"))
+    from build_core import load_all
+    return load_all()
 
 
 def _dici_terms(g: rdflib.Graph) -> list[rdflib.URIRef]:

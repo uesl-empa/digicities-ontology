@@ -2,7 +2,7 @@
  "version": 1,
  "workspace": null,
  "extension": "CORE_ONTOLOGY_MODIFICATION",
- "generated_by": "split of core v0.5.0 (the scaffold, rebuilt through the Ontology Manager)",
+ "generated_by": "split of core v0.5.0 (the scaffold, rebuilt through the Ontology Manager); energy module split off in v0.10.0 (modules/energy)",
  "instructions": [
   {
    "op": "add_component",
@@ -59,66 +59,6 @@
     "dici_definition": "Devices are components that provide sensing, actuation, measurement, or control capabilities within the energy system",
     "examples": [
      "Sensors, meters, controllers, switches, actuators"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "EnergyCarrier",
-   "parent": "Component",
-   "annotations": {
-    "label": "Energy Carrier",
-    "label_lang": null,
-    "comment": "The medium or commodity form in which energy is stored, transported and consumed",
-    "alt_labels": [
-     "Energy Commodity",
-     "Energy Vector"
-    ],
-    "scope_note": "EnergyCarrier is the commodity (what), Flow is its movement (the transfer), Network is the infrastructure it moves through.",
-    "definition": "An energy vector: the commodity that carries energy through the system, independent of the infrastructure that moves it.",
-    "examples": [
-     "Electricity, district heat, natural gas, hydrogen, biomass"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "EnergyConsumer",
-   "parent": "Component",
-   "annotations": {
-    "label": "Energy Consumer",
-    "label_lang": null,
-    "comment": "Component whose primary role is to consume energy",
-    "alt_labels": [
-     "Demand",
-     "Energy Sink",
-     "Load"
-    ],
-    "scope_note": "Use for demand-side entities. A component that transforms energy onward rather than consuming it is a Converter.",
-    "definition": "A component that takes energy out of the system for an end use. Consumers are the demand side: they receive flows but do not transform them into another carrier.",
-    "examples": [
-     "A building heating load, an EV charging station, an industrial process line"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "EnergyGenerator",
-   "parent": "Component",
-   "annotations": {
-    "label": "Energy Generator",
-    "label_lang": null,
-    "comment": "Component whose primary role is to produce energy",
-    "alt_labels": [
-     "Energy Source",
-     "Generator",
-     "Power Plant",
-     "Producer"
-    ],
-    "scope_note": "The generating equipment is an EnergyGenerator (or a Converter subclass such as Turbine); the site it stands on (e.g. a wind park as a place) is a Location.",
-    "definition": "A component that injects energy into the system. Generators are the supply side: the equipment that produces an energy carrier from a resource or fuel.",
-    "examples": [
-     "PV plant, diesel genset, CHP unit"
     ]
    }
   },
@@ -297,19 +237,6 @@
   },
   {
    "op": "add_component",
-   "name": "EnergyConverter",
-   "parent": "Converter",
-   "annotations": {
-    "label": "Energy Converter",
-    "label_lang": null,
-    "comment": "Converter transforming energy between carriers or forms",
-    "examples": [
-     "Heat pump, boiler, fuel cell, inverter, wind turbine generator"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
    "name": "MaterialConverter",
    "parent": "Converter",
    "annotations": {
@@ -402,58 +329,6 @@
     "dici_definition": "Switches control the routing or interruption of flows in the system",
     "examples": [
      "Relay, circuit breaker, transfer switch"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "ElectricityCarrier",
-   "parent": "EnergyCarrier",
-   "annotations": {
-    "label": "Electricity Carrier",
-    "label_lang": null,
-    "comment": "Energy carrier for electrical energy",
-    "examples": [
-     "Grid electricity, self-generated PV electricity"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "FuelCarrier",
-   "parent": "EnergyCarrier",
-   "annotations": {
-    "label": "Fuel Carrier",
-    "label_lang": null,
-    "comment": "Combustible energy carrier",
-    "alt_labels": [
-     "Fuel"
-    ],
-    "examples": [
-     "Natural gas, heating oil, wood pellets, hydrogen"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "ThermalEnergyCarrier",
-   "parent": "EnergyCarrier",
-   "annotations": {
-    "label": "Thermal Energy Carrier",
-    "label_lang": null,
-    "comment": "Energy carrier transporting thermal energy (heat or cold)"
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "EnergyCarrierFlow",
-   "parent": "Flow",
-   "annotations": {
-    "label": "Energy Carrier Flow",
-    "label_lang": null,
-    "comment": "Flow of energy carriers between components",
-    "examples": [
-     "Electricity flow, heat flow, gas flow"
     ]
    }
   },
@@ -570,19 +445,6 @@
   },
   {
    "op": "add_component",
-   "name": "EnergyStorage",
-   "parent": "Storage",
-   "annotations": {
-    "label": "Energy Storage",
-    "label_lang": null,
-    "comment": "Storage holding energy for later use",
-    "examples": [
-     "Battery, thermal storage tank, hydrogen storage"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
    "name": "MaterialStorage",
    "parent": "Storage",
    "annotations": {
@@ -591,26 +453,6 @@
     "comment": "Storage holding materials",
     "examples": [
      "Water reservoir, silo, warehouse, fuel depot"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "Turbine",
-   "parent": "EnergyConverter",
-   "annotations": {
-    "label": "Turbine",
-    "label_lang": null,
-    "comment": "Rotary energy converter extracting mechanical work from a moving fluid",
-    "alt_labels": [
-     "Gas Turbine",
-     "Hydro Turbine",
-     "Steam Turbine",
-     "Wind Turbine"
-    ],
-    "scope_note": "A WindTurbine extension class belongs here (under Turbine), while the wind park it stands in is a Location and the wind it harvests is a Wind resource.",
-    "examples": [
-     "A wind turbine in a wind park; a steam turbine in a CHP plant"
     ]
    }
   },
@@ -636,39 +478,6 @@
   },
   {
    "op": "add_component",
-   "name": "ElectricityMeter",
-   "parent": "Meter",
-   "annotations": {
-    "label": "Electricity Meter",
-    "label_lang": null,
-    "comment": "Meter recording cumulative electrical energy consumption or production",
-    "default_unit": "KiloW-HR"
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "GasMeter",
-   "parent": "Meter",
-   "annotations": {
-    "label": "Gas Meter",
-    "label_lang": null,
-    "comment": "Meter recording cumulative gas volume consumed",
-    "default_unit": "M3"
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "HeatMeter",
-   "parent": "Meter",
-   "annotations": {
-    "label": "Heat Meter",
-    "label_lang": null,
-    "comment": "Meter recording cumulative thermal energy delivered",
-    "default_unit": "KiloW-HR"
-   }
-  },
-  {
-   "op": "add_component",
    "name": "FlowSensor",
    "parent": "Sensor",
    "annotations": {
@@ -676,17 +485,6 @@
     "label_lang": null,
     "comment": "Sensor measuring volumetric or mass flow rate",
     "default_unit": "M3-PER-SEC"
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "PowerSensor",
-   "parent": "Sensor",
-   "annotations": {
-    "label": "Power Sensor",
-    "label_lang": null,
-    "comment": "Sensor measuring instantaneous electrical or thermal power",
-    "default_unit": "KiloW"
    }
   },
   {
@@ -723,115 +521,6 @@
   },
   {
    "op": "add_component",
-   "name": "GaseousFuelCarrier",
-   "parent": "FuelCarrier",
-   "annotations": {
-    "label": "Gaseous Fuel Carrier",
-    "label_lang": null,
-    "comment": "Fuel carrier in gaseous form",
-    "examples": [
-     "Natural gas, biogas, hydrogen"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "LiquidFuel",
-   "parent": "FuelCarrier",
-   "annotations": {
-    "label": "Liquid Fuel Carrier",
-    "label_lang": null,
-    "comment": "Fuel carrier in liquid form",
-    "examples": [
-     "Heating oil, diesel, biofuel"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "SolidFuel",
-   "parent": "FuelCarrier",
-   "annotations": {
-    "label": "Solid Fuel Carrier",
-    "label_lang": null,
-    "comment": "Fuel carrier in solid form",
-    "examples": [
-     "Wood chips, pellets, coal"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "ColdCarrier",
-   "parent": "ThermalEnergyCarrier",
-   "annotations": {
-    "label": "Cold Carrier",
-    "label_lang": null,
-    "comment": "Thermal energy carrier delivering cooling",
-    "examples": [
-     "Chilled water, brine"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "HeatCarrier",
-   "parent": "ThermalEnergyCarrier",
-   "annotations": {
-    "label": "Heat Carrier",
-    "label_lang": null,
-    "comment": "Thermal energy carrier delivering heat",
-    "examples": [
-     "District heating water, steam"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "ElectricityFlow",
-   "parent": "EnergyCarrierFlow",
-   "annotations": {
-    "label": "Electricity Flow",
-    "label_lang": null,
-    "comment": "Flow of electrical energy between components",
-    "default_unit": "KiloW"
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "GasFlow",
-   "parent": "EnergyCarrierFlow",
-   "annotations": {
-    "label": "Gas Flow",
-    "label_lang": null,
-    "comment": "Flow of gaseous fuel between components",
-    "default_unit": "M3-PER-SEC"
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "HeatFlow",
-   "parent": "EnergyCarrierFlow",
-   "annotations": {
-    "label": "Heat Flow",
-    "label_lang": null,
-    "comment": "Flow of thermal energy between components",
-    "default_unit": "KiloW"
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "LiquidFuelFlow",
-   "parent": "EnergyCarrierFlow",
-   "annotations": {
-    "label": "Liquid Fuel Flow",
-    "label_lang": null,
-    "comment": "Flow of liquid fuel between components",
-    "default_unit": "L-PER-SEC"
-   }
-  },
-  {
-   "op": "add_component",
    "name": "CompositeWeatherObservation",
    "parent": "WeatherObservation",
    "annotations": {
@@ -848,38 +537,6 @@
     "definition": "A weather observation whose value is a multi-variable artefact (temperature, irradiance, wind, humidity and more in one dataset) rather than a single observed quantity. The artefact is usually an external weather file referenced from an attribute via hasDataPath.",
     "examples": [
      "An EPW weather file for Zurich backing a building simulation; a TMY3 dataset for a site"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "SolarResource",
-   "parent": "RenewableResource",
-   "annotations": {
-    "label": "Solar Resource",
-    "label_lang": null,
-    "comment": "Solar irradiation as a harvestable renewable energy resource",
-    "alt_labels": [
-     "Insolation",
-     "Solar Irradiation"
-    ]
-   }
-  },
-  {
-   "op": "add_component",
-   "name": "Wind",
-   "parent": "RenewableResource",
-   "annotations": {
-    "label": "Wind Resource",
-    "label_lang": null,
-    "comment": "The wind as a harvestable renewable energy resource",
-    "alt_labels": [
-     "Wind Energy",
-     "Wind Potential"
-    ],
-    "scope_note": "Use for the wind resource itself. A wind park (the site) maps to Location; a wind turbine (the machine) maps to Turbine; forecast wind speeds are DynamicAttributes with a FutureTimeSeries.",
-    "examples": [
-     "The wind resource at a wind park site, characterised by speed and direction profiles"
     ]
    }
   },
@@ -935,60 +592,6 @@
     "label": "has device attribute",
     "label_lang": null,
     "comment": "Attaches a Device attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "EnergyCarrierAttribute",
-   "annotations": {
-    "label": "Energy Carrier Attribute",
-    "label_lang": "en",
-    "comment": "Typing marker grouping attributes that apply to a Energy Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasEnergyCarrierAttribute",
-   "annotations": {
-    "label": "has energy carrier attribute",
-    "label_lang": "en",
-    "comment": "Attaches a Energy Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "EnergyConsumerAttribute",
-   "annotations": {
-    "label": "Energy Consumer Attribute",
-    "label_lang": "en",
-    "comment": "Typing marker grouping attributes that apply to a Energy Consumer; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasEnergyConsumerAttribute",
-   "annotations": {
-    "label": "has energy consumer attribute",
-    "label_lang": "en",
-    "comment": "Attaches a Energy Consumer attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "EnergyGeneratorAttribute",
-   "annotations": {
-    "label": "EnergyGenerator Attribute",
-    "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Energy Generator; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasEnergyGeneratorAttribute",
-   "annotations": {
-    "label": "has energy generator attribute",
-    "label_lang": "en",
-    "comment": "Attaches a Energy Generator attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
    }
   },
   {
@@ -1155,24 +758,6 @@
   },
   {
    "op": "annotate",
-   "name": "EnergyConverterAttribute",
-   "annotations": {
-    "label": "Energy Converter Attribute",
-    "label_lang": "en",
-    "comment": "Typing marker grouping attributes that apply to a Energy Converter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasEnergyConverterAttribute",
-   "annotations": {
-    "label": "has energy converter attribute",
-    "label_lang": "en",
-    "comment": "Attaches a Energy Converter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
    "name": "MaterialConverterAttribute",
    "annotations": {
     "label": "Material Converter Attribute",
@@ -1277,78 +862,6 @@
     "label": "has switch attribute",
     "label_lang": null,
     "comment": "Attaches a Switch attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "ElectricityCarrierAttribute",
-   "annotations": {
-    "label": "Electricity Carrier Attribute",
-    "label_lang": "en",
-    "comment": "Typing marker grouping attributes that apply to a Electricity Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasElectricityCarrierAttribute",
-   "annotations": {
-    "label": "has electricity carrier attribute",
-    "label_lang": "en",
-    "comment": "Attaches an Electricity Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "FuelCarrierAttribute",
-   "annotations": {
-    "label": "Fuel Carrier Attribute",
-    "label_lang": "en",
-    "comment": "Typing marker grouping attributes that apply to a Fuel Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasFuelCarrierAttribute",
-   "annotations": {
-    "label": "has fuel carrier attribute",
-    "label_lang": "en",
-    "comment": "Attaches a Fuel Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "ThermalEnergyCarrierAttribute",
-   "annotations": {
-    "label": "Thermal Energy Carrier Attribute",
-    "label_lang": "en",
-    "comment": "Typing marker grouping attributes that apply to a Thermal Energy Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasThermalEnergyCarrierAttribute",
-   "annotations": {
-    "label": "has thermal energy carrier attribute",
-    "label_lang": null,
-    "comment": "Attaches a Thermal Energy Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "EnergyCarrierFlowAttribute",
-   "annotations": {
-    "label": "Energy Carrier Flow Attribute",
-    "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Energy Carrier Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasEnergyCarrierFlowAttribute",
-   "annotations": {
-    "label": "has energy carrier flow attribute",
-    "label_lang": null,
-    "comment": "Attaches a Energy Carrier Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
    }
   },
   {
@@ -1497,24 +1010,6 @@
   },
   {
    "op": "annotate",
-   "name": "EnergyStorageAttribute",
-   "annotations": {
-    "label": "Energy Storage Attribute",
-    "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Energy Storage; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasEnergyStorageAttribute",
-   "annotations": {
-    "label": "has energy storage attribute",
-    "label_lang": null,
-    "comment": "Attaches a Energy Storage attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
    "name": "MaterialStorageAttribute",
    "annotations": {
     "label": "Material Storage Attribute",
@@ -1529,24 +1024,6 @@
     "label": "has material storage attribute",
     "label_lang": null,
     "comment": "Attaches a Material Storage attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "TurbineAttribute",
-   "annotations": {
-    "label": "Turbine Attribute",
-    "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Turbine; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasTurbineAttribute",
-   "annotations": {
-    "label": "has turbine attribute",
-    "label_lang": null,
-    "comment": "Attaches a Turbine attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
    }
   },
   {
@@ -1587,60 +1064,6 @@
   },
   {
    "op": "annotate",
-   "name": "ElectricityMeterAttribute",
-   "annotations": {
-    "label": "Electricity Meter Attribute",
-    "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to an Electricity Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasElectricityMeterAttribute",
-   "annotations": {
-    "label": "has electricity meter attribute",
-    "label_lang": "en",
-    "comment": "Attaches an Electricity Meter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "GasMeterAttribute",
-   "annotations": {
-    "label": "Gas Meter Attribute",
-    "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Gas Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasGasMeterAttribute",
-   "annotations": {
-    "label": "has gas meter attribute",
-    "label_lang": "en",
-    "comment": "Attaches a Gas Meter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "HeatMeterAttribute",
-   "annotations": {
-    "label": "Heat Meter Attribute",
-    "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Heat Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasHeatMeterAttribute",
-   "annotations": {
-    "label": "has heat meter attribute",
-    "label_lang": "en",
-    "comment": "Attaches a Heat Meter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
    "name": "FlowSensorAttribute",
    "annotations": {
     "label": "Flow Sensor Attribute",
@@ -1655,24 +1078,6 @@
     "label": "has flow sensor attribute",
     "label_lang": "en",
     "comment": "Attaches a Flow Sensor attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "PowerSensorAttribute",
-   "annotations": {
-    "label": "Power Sensor Attribute",
-    "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Power Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasPowerSensorAttribute",
-   "annotations": {
-    "label": "has power sensor attribute",
-    "label_lang": "en",
-    "comment": "Attaches a Power Sensor attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
    }
   },
   {
@@ -1731,168 +1136,6 @@
   },
   {
    "op": "annotate",
-   "name": "GaseousFuelCarrierAttribute",
-   "annotations": {
-    "label": "Gaseous Fuel Carrier Attribute",
-    "label_lang": "en",
-    "comment": "Typing marker grouping attributes that apply to a Gaseous Fuel Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasGaseousFuelCarrierAttribute",
-   "annotations": {
-    "label": "has gaseous fuel carrier attribute",
-    "label_lang": "en",
-    "comment": "Attaches a Gaseous Fuel Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "LiquidFuelAttribute",
-   "annotations": {
-    "label": "Liquid Fuel Attribute",
-    "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Liquid Fuel; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasLiquidFuelAttribute",
-   "annotations": {
-    "label": "has liquid fuel attribute",
-    "label_lang": null,
-    "comment": "Attaches a Liquid Fuel attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "SolidFuelAttribute",
-   "annotations": {
-    "label": "Solid Fuel Attribute",
-    "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Solid Fuel; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasSolidFuelAttribute",
-   "annotations": {
-    "label": "has solid fuel attribute",
-    "label_lang": "en",
-    "comment": "Attaches a Solid Fuel attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "ColdCarrierAttribute",
-   "annotations": {
-    "label": "Cold Carrier Attribute",
-    "label_lang": "en",
-    "comment": "Typing marker grouping attributes that apply to a Cold Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasColdCarrierAttribute",
-   "annotations": {
-    "label": "has cold carrier attribute",
-    "label_lang": null,
-    "comment": "Attaches a Cold Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "HeatCarrierAttribute",
-   "annotations": {
-    "label": "Heat Carrier Attribute",
-    "label_lang": "en",
-    "comment": "Typing marker grouping attributes that apply to a Heat Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasHeatCarrierAttribute",
-   "annotations": {
-    "label": "has heat carrier attribute",
-    "label_lang": null,
-    "comment": "Attaches a Heat Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "ElectricityFlowAttribute",
-   "annotations": {
-    "label": "Electricity Flow Attribute",
-    "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to an Electricity Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasElectricityFlowAttribute",
-   "annotations": {
-    "label": "has electricity flow attribute",
-    "label_lang": "en",
-    "comment": "Attaches an Electricity Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "GasFlowAttribute",
-   "annotations": {
-    "label": "Gas Flow Attribute",
-    "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Gas Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasGasFlowAttribute",
-   "annotations": {
-    "label": "has gas flow attribute",
-    "label_lang": "en",
-    "comment": "Attaches a Gas Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "HeatFlowAttribute",
-   "annotations": {
-    "label": "Heat Flow Attribute",
-    "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Heat Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasHeatFlowAttribute",
-   "annotations": {
-    "label": "has heat flow attribute",
-    "label_lang": "en",
-    "comment": "Attaches a Heat Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "LiquidFuelFlowAttribute",
-   "annotations": {
-    "label": "Liquid Fuel Flow Attribute",
-    "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Liquid Fuel Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasLiquidFuelFlowAttribute",
-   "annotations": {
-    "label": "has liquid fuel flow attribute",
-    "label_lang": "en",
-    "comment": "Attaches a Liquid Fuel Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
    "name": "CompositeWeatherObservationAttribute",
    "annotations": {
     "label": "Composite Weather Observation Attribute",
@@ -1907,42 +1150,6 @@
     "label": "has composite weather observation attribute",
     "label_lang": "en",
     "comment": "Attaches a Composite Weather Observation attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "SolarResourceAttribute",
-   "annotations": {
-    "label": "Solar Resource Attribute",
-    "label_lang": "en",
-    "comment": "Typing marker grouping attributes that apply to a Solar Resource; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasSolarResourceAttribute",
-   "annotations": {
-    "label": "has solar resource attribute",
-    "label_lang": "en",
-    "comment": "Attaches a Solar Resource attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "WindAttribute",
-   "annotations": {
-    "label": "Wind Attribute",
-    "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Wind; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
-   }
-  },
-  {
-   "op": "annotate",
-   "name": "hasWindAttribute",
-   "annotations": {
-    "label": "has wind attribute",
-    "label_lang": "en",
-    "comment": "Attaches a Wind attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
    }
   },
   {
@@ -2122,7 +1329,6 @@
    "op": "add_attribute",
    "name": "FlowCapacity",
    "type": "Physical",
-   "qudt_unit": "KiloW",
    "annotations": {
     "label": "Flow Capacity",
     "label_lang": null,
@@ -2147,7 +1353,6 @@
    "op": "add_attribute",
    "name": "FlowRate",
    "type": "Physical",
-   "qudt_unit": "KiloW",
    "annotations": {
     "label": "Flow Rate",
     "label_lang": null,
@@ -2197,7 +1402,6 @@
    "op": "add_attribute",
    "name": "ProcessCapacity",
    "type": "Physical",
-   "qudt_unit": "KiloW",
    "annotations": {
     "label": "Process Capacity",
     "label_lang": null,
@@ -2220,34 +1424,8 @@
   },
   {
    "op": "add_attribute",
-   "name": "StateOfCharge",
-   "type": "Physical",
-   "qudt_unit": "PERCENT",
-   "annotations": {
-    "label": "State of Charge",
-    "label_lang": null,
-    "comment": "Current state of charge as percentage of capacity"
-   }
-  },
-  {
-   "op": "link_attribute",
-   "component": "EnergyStorage",
-   "attribute": "StateOfCharge"
-  },
-  {
-   "op": "annotate",
-   "name": "hasEnergyStorageStateOfChargeAttribute",
-   "annotations": {
-    "label": "has energy storage state of charge attribute",
-    "label_lang": "en",
-    "comment": "Links an Energy Storage to its State Of Charge attribute; under hasEnergyStorageAttribute"
-   }
-  },
-  {
-   "op": "add_attribute",
    "name": "StorageCapacity",
    "type": "Physical",
-   "qudt_unit": "KiloW-HR",
    "annotations": {
     "label": "Storage Capacity",
     "label_lang": null,
@@ -2266,106 +1444,6 @@
     "label": "has storage storage capacity attribute",
     "label_lang": "en",
     "comment": "Links a Storage to its Storage Capacity attribute; under hasStorageAttribute"
-   }
-  },
-  {
-   "op": "add_deprecated_alias",
-   "name": "LiquidFuelCarrierAttribute",
-   "replaced_by": "LiquidFuelAttribute",
-   "annotations": {
-    "label": "Liquid Fuel Carrier Attribute",
-    "label_lang": "en",
-    "comment": "Deprecated in v0.6.0: use LiquidFuelAttribute. Kept for one release."
-   }
-  },
-  {
-   "op": "add_deprecated_alias",
-   "name": "SolidFuelCarrierAttribute",
-   "replaced_by": "SolidFuelAttribute",
-   "annotations": {
-    "label": "Solid Fuel Carrier Attribute",
-    "label_lang": "en",
-    "comment": "Deprecated in v0.6.0: use SolidFuelAttribute. Kept for one release."
-   }
-  },
-  {
-   "op": "add_deprecated_alias",
-   "name": "WindResourceAttribute",
-   "replaced_by": "WindAttribute",
-   "annotations": {
-    "label": "Wind Resource Attribute",
-    "label_lang": "en",
-    "comment": "Deprecated in v0.6.0: use WindAttribute. Kept for one release."
-   }
-  },
-  {
-   "op": "add_deprecated_alias",
-   "name": "hasElectricityAttribute",
-   "replaced_by": "hasElectricityCarrierAttribute",
-   "annotations": {
-    "label": "has electricity attribute",
-    "label_lang": "en",
-    "comment": "Deprecated in v0.6.0: use hasElectricityCarrierAttribute. Kept for one release."
-   }
-  },
-  {
-   "op": "add_deprecated_alias",
-   "name": "hasFuelAttribute",
-   "replaced_by": "hasFuelCarrierAttribute",
-   "annotations": {
-    "label": "has fuel attribute",
-    "label_lang": "en",
-    "comment": "Deprecated in v0.6.0: use hasFuelCarrierAttribute. Kept for one release."
-   }
-  },
-  {
-   "op": "add_deprecated_alias",
-   "name": "hasGaseousFuelAttribute",
-   "replaced_by": "hasGaseousFuelCarrierAttribute",
-   "annotations": {
-    "label": "has gaseous fuel attribute",
-    "label_lang": "en",
-    "comment": "Deprecated in v0.6.0: use hasGaseousFuelCarrierAttribute. Kept for one release."
-   }
-  },
-  {
-   "op": "add_deprecated_alias",
-   "name": "hasSolarAttribute",
-   "replaced_by": "hasSolarResourceAttribute",
-   "annotations": {
-    "label": "has solar attribute",
-    "label_lang": "en",
-    "comment": "Deprecated in v0.6.0: use hasSolarResourceAttribute. Kept for one release."
-   }
-  },
-  {
-   "op": "add_deprecated_alias",
-   "name": "hasColdAttribute",
-   "replaced_by": "hasColdCarrierAttribute",
-   "annotations": {
-    "label": "has cold attribute",
-    "label_lang": "en",
-    "comment": "Deprecated in v0.6.0: use hasColdCarrierAttribute. Kept for one release."
-   }
-  },
-  {
-   "op": "add_deprecated_alias",
-   "name": "hasHeatAttribute",
-   "replaced_by": "hasHeatCarrierAttribute",
-   "annotations": {
-    "label": "has heat attribute",
-    "label_lang": "en",
-    "comment": "Deprecated in v0.6.0: use hasHeatCarrierAttribute. Kept for one release."
-   }
-  },
-  {
-   "op": "add_deprecated_alias",
-   "name": "hasThermalEnergyAttribute",
-   "replaced_by": "hasThermalEnergyCarrierAttribute",
-   "annotations": {
-    "label": "has thermal energy attribute",
-    "label_lang": "en",
-    "comment": "Deprecated in v0.6.0: use hasThermalEnergyCarrierAttribute. Kept for one release."
    }
   },
   {

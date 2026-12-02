@@ -13,6 +13,17 @@ Extensions use the **`dici_onto:` namespace** (`https://digicities.info/ontology
 
 The [validator](../tools/validate_extension.py) enforces this and a few other structural rules (parents declared, labels and comments present, no redefining of core terms).
 
+## Core and modules
+
+Since v0.10.0 the core names no domain: what any system needs (components, attributes, links, flows, observations, time series, configuration, catalogues, collections, provenance). Each domain is a module beside it in `modules/<name>/`, energy first. A module:
+
+- builds on the core and changes nothing the core says; the build refuses a module that changes a core triple;
+- uses only its own terms and the core's, never another module's;
+- keeps its terms in the `dici_onto:` namespace, so a term can move between a module and the core, or a workspace and a module, without changing its IRI;
+- is built like the core: `bare_<name>.ttl` plus `<name>_instructions.json`, replayed through the Ontology Manager by `tools/build_core.py`.
+
+A concept that recurs within one domain is promoted into that domain's module; one that every domain needs, into the core. The core must not use a module's term (`tests/test_modules.py`).
+
 ## The three-stage lifecycle
 
 ```
@@ -32,7 +43,7 @@ Another partner finds the same concept useful. They reference the existing IRI i
 
 ### 3. Core promotion
 
-Once a concept is in use across **≥2 workpackages**, a maintainer opens a PR adding it to the core's build inputs: a new component class goes into `core/scaffold_instructions.json` (as Ontology Manager operations), anything else into `core/bare_core.ttl`. `tools/build_core.py` then rebuilds `core/dici_onto_core.ttl`, which is never edited by hand. The contributing partners' existing TTL data continues to work unchanged because the IRI didn't move. On their next core upgrade, they can drop the term from their local extension if they want. They don't have to.
+Once a concept is in use across **≥2 workpackages**, a maintainer opens a PR adding it to the build inputs of the core, or of its domain's module (`modules/<name>/`, same layout): a new component class goes into `core/scaffold_instructions.json` (as Ontology Manager operations), anything else into `core/bare_core.ttl`. `tools/build_core.py` then rebuilds `core/dici_onto_core.ttl`, which is never edited by hand. The contributing partners' existing TTL data continues to work unchanged because the IRI didn't move. On their next core upgrade, they can drop the term from their local extension if they want. They don't have to.
 
 Promotion criteria, in rough order of importance:
 
