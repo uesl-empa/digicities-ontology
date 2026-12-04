@@ -24,6 +24,7 @@ docs/
 ├── attribute-types.md   # the attribute-type classes and what they model
 ├── class-hierarchy.md   # full class list grouped by upper concept
 ├── CORE_EVOLUTION.md    # how workspace extensions become core
+├── GOVERNANCE.md        # draft: who decides what goes into the core or a module
 ├── AGENT_MAPPING_GUIDE.md  # mapping procedure + decision tree for onboarding agents
 ├── term-index.json      # generated agent-facing term lookup (labels, comments, SKOS)
 └── term-index.md        # human-readable rendering of the term index
