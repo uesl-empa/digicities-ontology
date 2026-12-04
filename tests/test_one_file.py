@@ -14,7 +14,9 @@ from rdflib.compare import isomorphic
 
 REPO_ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(REPO_ROOT / "tools"))
-from build_core import ALL_OWL, ALL_TTL, bundle, load_all, load_bundle  # noqa: E402
+from build_core import (  # noqa: E402
+    ALL_OWL, ALL_TTL, CORE_OWL, CORE_TTL, bundle, load_all, load_bundle,
+)
 
 
 def _headers(g):
@@ -31,6 +33,12 @@ def test_both_formats_say_the_same():
     turtle = rdflib.Graph().parse(ALL_TTL, format="turtle")
     rdf_xml = rdflib.Graph().parse(ALL_OWL, format="xml")
     assert isomorphic(turtle, rdf_xml), "dici_onto_all.owl is stale; run tools/build_core.py"
+
+
+def test_the_core_as_rdf_xml_says_what_the_core_says():
+    turtle = rdflib.Graph().parse(CORE_TTL, format="turtle")
+    rdf_xml = rdflib.Graph().parse(CORE_OWL, format="xml")
+    assert isomorphic(turtle, rdf_xml), "core/dici_onto_core.owl is stale; run tools/build_core.py"
 
 
 def test_it_holds_every_statement_of_the_parts_but_their_headers():

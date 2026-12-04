@@ -33,7 +33,8 @@ Usage::
 
 A build to the default place also refreshes the two files for people who want
 to look at the whole ontology in one go, ``dici_onto_all.ttl`` and
-``dici_onto_all.owl`` (the same statements as RDF/XML).
+``dici_onto_all.owl`` (the same statements as RDF/XML), and the core as RDF/XML,
+``core/dici_onto_core.owl``.
 
 A refused instruction fails the build with the executor's reasons.
 """
@@ -54,6 +55,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 BARE_CORE = REPO_ROOT / "core" / "bare_core.ttl"
 INSTRUCTIONS = REPO_ROOT / "core" / "scaffold_instructions.json"
 CORE_TTL = REPO_ROOT / "core" / "dici_onto_core.ttl"
+CORE_OWL = REPO_ROOT / "core" / "dici_onto_core.owl"
 MODULES_DIR = REPO_ROOT / "modules"
 ALL_TTL = REPO_ROOT / "dici_onto_all.ttl"
 ALL_OWL = REPO_ROOT / "dici_onto_all.owl"
@@ -227,6 +229,8 @@ def main() -> int:
     targets = [(args.bundle, "turtle")] if args.bundle else []
     if args.out == CORE_TTL:
         targets += [(ALL_TTL, "turtle"), (ALL_OWL, "xml")]
+        g.serialize(CORE_OWL, format="xml")
+        print(f"wrote {CORE_OWL} ({len(g)} triples: the core as RDF/XML)")
     for path, fmt in targets:
         whole.serialize(path, format=fmt)
         print(f"wrote {path} ({len(whole)} triples: the core and {len(module_names())} module(s))")

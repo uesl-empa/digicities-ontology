@@ -77,13 +77,13 @@ To look at the ontology you need one file. Nothing has to be built or installed.
 | You want | Take |
 |---|---|
 | The whole ontology, the core and every module | [`dici_onto_all.ttl`](https://github.com/uesl-empa/digicities-ontology/releases/latest/download/dici_onto_all.ttl) (Turtle) or [`dici_onto_all.owl`](https://github.com/uesl-empa/digicities-ontology/releases/latest/download/dici_onto_all.owl) (RDF/XML) |
-| The core alone, which names no domain | [`dici_onto_core.ttl`](https://github.com/uesl-empa/digicities-ontology/releases/latest/download/dici_onto_core.ttl) |
+| The core alone, which names no domain | [`dici_onto_core.ttl`](https://github.com/uesl-empa/digicities-ontology/releases/latest/download/dici_onto_core.ttl) (Turtle) or [`dici_onto_core.owl`](https://github.com/uesl-empa/digicities-ontology/releases/latest/download/dici_onto_core.owl) (RDF/XML) |
 | The energy module alone | [`dici_onto_energy.ttl`](https://github.com/uesl-empa/digicities-ontology/releases/latest/download/dici_onto_energy.ttl), with the core beside it |
 
 The same files are in this repository: `dici_onto_all.ttl` and `dici_onto_all.owl` at the top, the core in `core/`, each module in `modules/<name>/`.
 
 - **Protégé**: File > Open, and pick `dici_onto_all.ttl`. For one module, put the core and the module's file in the same folder and open the module's file.
-- **A viewer that reads RDF/XML only** (the [Ontology Playground](https://microsoft.github.io/Ontology-Playground/), for example): download `dici_onto_all.owl` and import it there.
+- **A viewer that reads RDF/XML only** (the [Ontology Playground](https://microsoft.github.io/Ontology-Playground/), for example): download `dici_onto_all.owl` and import it there; `dici_onto_core.owl` is the smaller picture, the core alone.
 - **Code**: see the quick start below.
 
 `dici_onto_all` holds exactly the statements of the core and the modules, apart from their ontology headers; it is built with them and a test fails if it drifts. Use it to look. Data and tools that load the ontology should load the core and the modules they use.

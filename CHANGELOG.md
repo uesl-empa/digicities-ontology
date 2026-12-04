@@ -5,7 +5,7 @@ All notable changes to the Digicities ontology are recorded here. The project fo
 ## [Unreleased]
 
 ### Added
-- **The whole ontology in one file, to download and look at.** `dici_onto_all.ttl` and `dici_onto_all.owl` (the same statements as RDF/XML) hold the core and every module as one ontology, `<https://digicities.info/ontology/all>`, with one header and no import, so an editor or viewer opens them without fetching anything. `tools/build_core.py` writes them with the core and the modules, and `tests/test_one_file.py` fails when they drift. No term or statement of the core or a module changed. The README says which file to take.
+- **The whole ontology in one file, to download and look at.** `dici_onto_all.ttl` and `dici_onto_all.owl` (the same statements as RDF/XML) hold the core and every module as one ontology, `<https://digicities.info/ontology/all>`, with one header and no import, so an editor or viewer opens them without fetching anything. `tools/build_core.py` writes them with the core and the modules, and `tests/test_one_file.py` fails when they drift. The core is also there as RDF/XML, `core/dici_onto_core.owl`, held to the Turtle file by the same tests. No term or statement of the core or a module changed. The README says which file to take.
 
 ## [0.10.0] - 2026-11-26
 
