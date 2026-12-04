@@ -31,6 +31,10 @@ Usage::
     python tools/build_core.py --platform /path/to/digicities-platform --out other.ttl
     python tools/build_core.py --bundle all.ttl   # also write the core and every module as one file
 
+A build to the default place also refreshes the two files for people who want
+to look at the whole ontology in one go, ``dici_onto_all.ttl`` and
+``dici_onto_all.owl`` (the same statements as RDF/XML).
+
 A refused instruction fails the build with the executor's reasons.
 """
 from __future__ import annotations
@@ -51,6 +55,9 @@ BARE_CORE = REPO_ROOT / "core" / "bare_core.ttl"
 INSTRUCTIONS = REPO_ROOT / "core" / "scaffold_instructions.json"
 CORE_TTL = REPO_ROOT / "core" / "dici_onto_core.ttl"
 MODULES_DIR = REPO_ROOT / "modules"
+ALL_TTL = REPO_ROOT / "dici_onto_all.ttl"
+ALL_OWL = REPO_ROOT / "dici_onto_all.owl"
+ALL_IRI = rdflib.URIRef("https://digicities.info/ontology/all")
 
 
 class BuildError(RuntimeError):
@@ -139,6 +146,42 @@ def load_all() -> rdflib.Graph:
     return g
 
 
+def bundle(parts: list[rdflib.Graph]) -> rdflib.Graph:
+    """The core and its modules as ONE ontology, for a tool that loads one file.
+
+    Every statement of every part, except the parts' own ontology headers: one
+    file with several headers, or one that imports an address, is not something
+    a viewer opens cleanly. The one header it gets names what it holds."""
+    from rdflib import DCTERMS, OWL, RDF, RDFS, Literal
+    core = parts[0]
+    head = next(core.subjects(RDF.type, OWL.Ontology))
+    version = str(core.value(head, OWL.versionInfo))
+    whole = rdflib.Graph()
+    for part in parts:
+        own = set(part.subjects(RDF.type, OWL.Ontology))
+        for triple in part:
+            if triple[0] not in own:
+                whole.add(triple)
+    whole.add((ALL_IRI, RDF.type, OWL.Ontology))
+    whole.add((ALL_IRI, RDFS.label, Literal("Digicities ontology: the core and every module", lang="en")))
+    whole.add((ALL_IRI, RDFS.comment, Literal(
+        "The Digicities core and every domain module in one file, for looking at the whole "
+        "ontology in a viewer or editor. It holds exactly their statements, apart from their "
+        "ontology headers. Built from the core and the modules; never edited by hand.", lang="en")))
+    whole.add((ALL_IRI, DCTERMS.source, head))
+    for licence in core.objects(head, DCTERMS.license):
+        whole.add((ALL_IRI, DCTERMS.license, licence))
+    whole.add((ALL_IRI, OWL.versionInfo, Literal(version)))
+    whole.add((ALL_IRI, OWL.versionIRI, rdflib.URIRef(f"{ALL_IRI}/{version}")))
+    _bind(whole, BARE_CORE)
+    return whole
+
+
+def load_bundle() -> rdflib.Graph:
+    """What the committed core and modules make as one ontology."""
+    return bundle([rdflib.Graph().parse(f, format="turtle") for f in ontology_files()])
+
+
 def build_module(name: str, core: rdflib.Graph, out: Path | None = None,
                  platform: str | None = None, folder: Path | None = None) -> rdflib.Graph:
     """Replay a module's instructions onto the built core plus the module's bare file;
@@ -172,18 +215,21 @@ def main() -> int:
     try:
         g = build(args.out, args.platform)
         print(f"built {args.out} ({len(g)} triples)")
-        bundle = rdflib.Graph() + g
+        parts = [g]
         for name in module_names():
             m = build_module(name, g, platform=args.platform)
             print(f"built {module_ttl(name)} ({len(m)} triples)")
-            bundle += m
+            parts.append(m)
     except BuildError as e:
         print(e, file=sys.stderr)
         return 1
-    if args.bundle:
-        _bind(bundle, BARE_CORE)
-        bundle.serialize(args.bundle, format="turtle")
-        print(f"wrote {args.bundle} ({len(bundle)} triples: the core and {len(module_names())} module(s))")
+    whole = bundle(parts)
+    targets = [(args.bundle, "turtle")] if args.bundle else []
+    if args.out == CORE_TTL:
+        targets += [(ALL_TTL, "turtle"), (ALL_OWL, "xml")]
+    for path, fmt in targets:
+        whole.serialize(path, format=fmt)
+        print(f"wrote {path} ({len(whole)} triples: the core and {len(module_names())} module(s))")
     return 0
 
 

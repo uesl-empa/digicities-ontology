@@ -70,6 +70,24 @@ g.parse("modules/energy/dici_onto_energy.ttl", format="turtle")  # add the energ
 print(len(g), "triples")
 ```
 
+## Download and inspect
+
+To look at the ontology you need one file. Nothing has to be built or installed.
+
+| You want | Take |
+|---|---|
+| The whole ontology, the core and every module | [`dici_onto_all.ttl`](https://github.com/uesl-empa/digicities-ontology/releases/latest/download/dici_onto_all.ttl) (Turtle) or [`dici_onto_all.owl`](https://github.com/uesl-empa/digicities-ontology/releases/latest/download/dici_onto_all.owl) (RDF/XML) |
+| The core alone, which names no domain | [`dici_onto_core.ttl`](https://github.com/uesl-empa/digicities-ontology/releases/latest/download/dici_onto_core.ttl) |
+| The energy module alone | [`dici_onto_energy.ttl`](https://github.com/uesl-empa/digicities-ontology/releases/latest/download/dici_onto_energy.ttl), with the core beside it |
+
+The same files are in this repository: `dici_onto_all.ttl` and `dici_onto_all.owl` at the top, the core in `core/`, each module in `modules/<name>/`.
+
+- **Protégé**: File > Open, and pick `dici_onto_all.ttl`. For one module, put the core and the module's file in the same folder and open the module's file.
+- **A viewer that reads RDF/XML only** (the [Ontology Playground](https://microsoft.github.io/Ontology-Playground/), for example): download `dici_onto_all.owl` and import it there.
+- **Code**: see the quick start below.
+
+`dici_onto_all` holds exactly the statements of the core and the modules, apart from their ontology headers; it is built with them and a test fails if it drifts. Use it to look. Data and tools that load the ontology should load the core and the modules they use.
+
 ## Quick start
 
 Drop `core/dici_onto_core.ttl` into your triplestore as a named graph, and each module your data uses beside it. A tool that loads one file can have the core and every module in one: `python tools/build_core.py --bundle dici_onto_all.ttl`. The platform loads it (with the workspace's extensions) into `<http://ontology_dici_onto>`; instance data goes to `<http://classes_and_attributes>`. The ontology declares itself as `<https://digicities.info/ontology>` and uses the `dici_onto:` prefix (`https://digicities.info/ontology#`).
