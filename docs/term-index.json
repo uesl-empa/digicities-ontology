@@ -154,6 +154,20 @@
       "module": "core"
     },
     {
+      "iri": "https://digicities.info/ontology#isAttributeGroup",
+      "name": "isAttributeGroup",
+      "kind": "annotationProperty",
+      "label": "is attribute group",
+      "parents": [],
+      "parentChainToRoot": [],
+      "comment": "Marks a class that only groups the attributes of one component type. Such a class describes nothing itself and has no records of its own; explorers and term lists can hide or grey it.",
+      "definition": null,
+      "altLabels": [],
+      "examples": [],
+      "scopeNote": null,
+      "module": "core"
+    },
+    {
       "iri": "https://digicities.info/ontology#usesStatistic",
       "name": "usesStatistic",
       "kind": "annotationProperty",
@@ -205,12 +219,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Actor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of an Actor. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#Actuator",
@@ -247,12 +262,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Actuator; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of an Actuator. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#ActuatorPosition",
@@ -456,12 +472,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Circuit Breaker; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Circuit Breaker. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#ColdCarrier",
@@ -500,12 +517,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Cold Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Cold Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#Collection",
@@ -553,12 +571,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Component; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of any Component. A helper class, not a thing in itself: it lets one query find every attribute of a component.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#ComponentAttributeOutput",
@@ -670,12 +689,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Composite Weather Observation; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Composite Weather Observation. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#ConfigurationAttribute",
@@ -743,12 +763,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Controller; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Controller. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#ConversionProcess",
@@ -785,12 +806,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Conversion Process; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Conversion Process. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#Converter",
@@ -828,12 +850,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Converter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Converter. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#CurveAttribute",
@@ -910,12 +933,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Damper; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Damper. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#DataPathAttribute",
@@ -986,12 +1010,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Device; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Device. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#Distribution",
@@ -1101,12 +1126,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Electricity Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of an Electricity Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#ElectricityDemandProfile",
@@ -1166,12 +1192,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to an Electricity Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of an Electricity Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#ElectricityMeter",
@@ -1209,12 +1236,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to an Electricity Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of an Electricity Meter. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#EnergyCarrier",
@@ -1252,12 +1280,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Energy Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of an Energy Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#EnergyCarrierFlow",
@@ -1294,12 +1323,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Energy Carrier Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of an Energy Carrier Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#EnergyConsumer",
@@ -1338,12 +1368,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Energy Consumer; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of an Energy Consumer. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#EnergyConverter",
@@ -1380,12 +1411,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Energy Converter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of an Energy Converter. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#EnergyGenerator",
@@ -1425,12 +1457,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Energy Generator; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of an Energy Generator. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#EnergyStorage",
@@ -1467,12 +1500,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Energy Storage; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of an Energy Storage. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#EventAttribute",
@@ -1531,12 +1565,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#FlowCapacity",
@@ -1622,12 +1657,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Flow Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Flow Sensor. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#FuelCarrier",
@@ -1666,12 +1702,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Fuel Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Fuel Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#FutureTimeSeries",
@@ -1731,12 +1768,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Gas Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Gas Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#GasMeter",
@@ -1774,12 +1812,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Gas Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Gas Meter. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#GaseousFuelCarrier",
@@ -1818,12 +1857,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Gaseous Fuel Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Gaseous Fuel Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#GeospatialAttribute",
@@ -1901,12 +1941,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Heat Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Heat Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#HeatFlow",
@@ -1944,12 +1985,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Heat Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Heat Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#HeatMeter",
@@ -1987,12 +2029,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Heat Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Heat Meter. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#HistoricTimeSeries",
@@ -2069,12 +2112,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Information Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of an Information Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#Junction",
@@ -2113,12 +2157,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Junction; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Junction. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#LiquidFuel",
@@ -2157,12 +2202,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Liquid Fuel; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Liquid Fuel. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#LiquidFuelCarrierAttribute",
@@ -2214,12 +2260,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Liquid Fuel Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Liquid Fuel Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#LiveTimeSeries",
@@ -2282,12 +2329,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Location; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Location. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#Material",
@@ -2322,12 +2370,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Material; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Material. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#MaterialConverter",
@@ -2364,12 +2413,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Material Converter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Material Converter. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#MaterialFlow",
@@ -2406,12 +2456,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Material Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Material Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#MaterialStorage",
@@ -2448,12 +2499,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Material Storage; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Material Storage. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#MeasurementAccuracy",
@@ -2536,12 +2588,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Meter. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#MeterReading",
@@ -2601,12 +2654,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Network; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Network. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#NonRenewableResource",
@@ -2643,12 +2697,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Non Renewable Resource; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Non Renewable Resource. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#Observation",
@@ -2688,12 +2743,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to an Observation; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of an Observation. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#PhysicalAttribute",
@@ -2752,12 +2808,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Power Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Power Sensor. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#PressureSensor",
@@ -2795,12 +2852,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Pressure Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Pressure Sensor. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#Process",
@@ -2838,12 +2896,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Process; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Process. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#ProcessCapacity",
@@ -2938,12 +2997,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Renewable Resource; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Renewable Resource. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#Resource",
@@ -2981,12 +3041,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Resource; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Resource. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#SamplingRate",
@@ -3069,12 +3130,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Sensor. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#Service",
@@ -3251,12 +3313,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Solar Resource; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Solar Resource. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#SolidFuel",
@@ -3295,12 +3358,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Solid Fuel; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Solid Fuel. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#SolidFuelCarrierAttribute",
@@ -3396,12 +3460,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Storage; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Storage. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#StorageCapacity",
@@ -3461,12 +3526,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Storage Process; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Storage Process. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#Switch",
@@ -3503,12 +3569,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Switch; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Switch. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#SwitchState",
@@ -3567,12 +3634,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Temperature Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Temperature Sensor. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#TemporalPrecision",
@@ -3623,12 +3691,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Thermal Energy Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Thermal Energy Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#TimeSeries",
@@ -3685,12 +3754,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Transport Process; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Transport Process. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#Turbine",
@@ -3734,12 +3804,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Turbine; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Turbine. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#UnitBasedCostAttribute",
@@ -3797,12 +3868,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Valve; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Valve. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#WeatherObservation",
@@ -3843,12 +3915,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Weather Observation; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Weather Observation. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "core"
+      "module": "core",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#Wind",
@@ -3890,12 +3963,13 @@
         "Attribute",
         "Thing"
       ],
-      "comment": "Typing marker grouping attributes that apply to a Wind; lets SPARQL select all attributes of one component type via rdfs:subClassOf*",
+      "comment": "Groups the attributes of a Wind. A helper class, not a thing in itself: it lets one query find every attribute of this component type.",
       "definition": null,
       "altLabels": [],
       "examples": [],
       "scopeNote": null,
-      "module": "energy"
+      "module": "energy",
+      "attributeGroup": true
     },
     {
       "iri": "https://digicities.info/ontology#WindResourceAttribute",
@@ -5604,7 +5678,7 @@
         "hasComponentAttribute",
         "hasAttribute"
       ],
-      "comment": "Attaches a Actor attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
+      "comment": "Attaches an Actor attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
       "definition": null,
       "altLabels": [],
       "examples": [],
@@ -5657,7 +5731,7 @@
         "hasComponentAttribute",
         "hasAttribute"
       ],
-      "comment": "Attaches a Actuator attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
+      "comment": "Attaches an Actuator attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
       "definition": null,
       "altLabels": [],
       "examples": [],
@@ -6308,7 +6382,7 @@
         "hasComponentAttribute",
         "hasAttribute"
       ],
-      "comment": "Attaches a Energy Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
+      "comment": "Attaches an Energy Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
       "definition": null,
       "altLabels": [],
       "examples": [],
@@ -6334,7 +6408,7 @@
         "hasComponentAttribute",
         "hasAttribute"
       ],
-      "comment": "Attaches a Energy Carrier Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
+      "comment": "Attaches an Energy Carrier Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
       "definition": null,
       "altLabels": [],
       "examples": [],
@@ -6359,7 +6433,7 @@
         "hasComponentAttribute",
         "hasAttribute"
       ],
-      "comment": "Attaches a Energy Consumer attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
+      "comment": "Attaches an Energy Consumer attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
       "definition": null,
       "altLabels": [],
       "examples": [],
@@ -6385,7 +6459,7 @@
         "hasComponentAttribute",
         "hasAttribute"
       ],
-      "comment": "Attaches a Energy Converter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
+      "comment": "Attaches an Energy Converter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
       "definition": null,
       "altLabels": [],
       "examples": [],
@@ -6410,7 +6484,7 @@
         "hasComponentAttribute",
         "hasAttribute"
       ],
-      "comment": "Attaches a Energy Generator attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
+      "comment": "Attaches an Energy Generator attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
       "definition": null,
       "altLabels": [],
       "examples": [],
@@ -6436,7 +6510,7 @@
         "hasComponentAttribute",
         "hasAttribute"
       ],
-      "comment": "Attaches a Energy Storage attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
+      "comment": "Attaches an Energy Storage attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
       "definition": null,
       "altLabels": [],
       "examples": [],
@@ -6932,7 +7006,7 @@
         "hasComponentAttribute",
         "hasAttribute"
       ],
-      "comment": "Attaches a Information Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
+      "comment": "Attaches an Information Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute",
       "definition": null,
       "altLabels": [],
       "examples": [],

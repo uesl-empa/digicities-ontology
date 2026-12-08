@@ -4,6 +4,16 @@ All notable changes to the Digicities ontology are recorded here. The project fo
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-08
+
+The classes that only group attributes say so, in words and in a statement.
+
+### Added
+- **`isAttributeGroup`**, an annotation on a class. Every component class has a class that groups its attributes (`EnergyConverterAttribute` for `EnergyConverter`); it describes nothing itself and has no records. In an ontology browser these 60 classes sat beside the real concepts with an empty box. Each now carries `isAttributeGroup true`, so a browser or a term list can hide or grey them. The term index shows it as "Helper class". The platform's Ontology Manager writes the same statement on the group it makes for a workspace class.
+
+### Changed
+- **The description of each attribute group is written for a reader.** It was "Typing marker grouping attributes that apply to a Energy Converter; lets SPARQL select ..."; it is "Groups the attributes of an Energy Converter. A helper class, not a thing in itself: it lets one query find every attribute of this component type." The description of the property pointing at each group has its "a"/"an" corrected. No term, label or other statement changed.
+
 ## [0.11.0] - 2026-12-08
 
 A scenario link can say which real link it restates.

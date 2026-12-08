@@ -546,7 +546,7 @@
    "annotations": {
     "label": "Actor Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Actor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of an Actor. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -555,7 +555,7 @@
    "annotations": {
     "label": "has actor attribute",
     "label_lang": null,
-    "comment": "Attaches a Actor attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
+    "comment": "Attaches an Actor attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
    }
   },
   {
@@ -564,7 +564,7 @@
    "annotations": {
     "label": "Converter Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Converter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Converter. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -582,7 +582,7 @@
    "annotations": {
     "label": "Device Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Device; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Device. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -600,7 +600,7 @@
    "annotations": {
     "label": "Flow Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -618,7 +618,7 @@
    "annotations": {
     "label": "Junction Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Junction; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Junction. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -636,7 +636,7 @@
    "annotations": {
     "label": "Location Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Location; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Location. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -654,7 +654,7 @@
    "annotations": {
     "label": "Material Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Material; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Material. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -672,7 +672,7 @@
    "annotations": {
     "label": "Network Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Network; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Network. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -690,7 +690,7 @@
    "annotations": {
     "label": "Observation Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to an Observation; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of an Observation. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -708,7 +708,7 @@
    "annotations": {
     "label": "Process Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Process; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Process. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -726,7 +726,7 @@
    "annotations": {
     "label": "Resource Attribute",
     "label_lang": "en",
-    "comment": "Typing marker grouping attributes that apply to a Resource; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Resource. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -744,7 +744,7 @@
    "annotations": {
     "label": "Storage Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Storage; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Storage. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -762,7 +762,7 @@
    "annotations": {
     "label": "Material Converter Attribute",
     "label_lang": "en",
-    "comment": "Typing marker grouping attributes that apply to a Material Converter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Material Converter. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -780,7 +780,7 @@
    "annotations": {
     "label": "Actuator Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Actuator; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of an Actuator. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -789,7 +789,7 @@
    "annotations": {
     "label": "has actuator attribute",
     "label_lang": null,
-    "comment": "Attaches a Actuator attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
+    "comment": "Attaches an Actuator attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
    }
   },
   {
@@ -798,7 +798,7 @@
    "annotations": {
     "label": "Controller Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Controller; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Controller. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -816,7 +816,7 @@
    "annotations": {
     "label": "Meter Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Meter. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -834,7 +834,7 @@
    "annotations": {
     "label": "Sensor Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Sensor. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -852,7 +852,7 @@
    "annotations": {
     "label": "Switch Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Switch; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Switch. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -870,7 +870,7 @@
    "annotations": {
     "label": "Information Flow Attribute",
     "label_lang": "en",
-    "comment": "Typing marker grouping attributes that apply to a Information Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of an Information Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -879,7 +879,7 @@
    "annotations": {
     "label": "has information flow attribute",
     "label_lang": null,
-    "comment": "Attaches a Information Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
+    "comment": "Attaches an Information Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"
    }
   },
   {
@@ -888,7 +888,7 @@
    "annotations": {
     "label": "Material Flow Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Material Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Material Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -906,7 +906,7 @@
    "annotations": {
     "label": "Weather Observation Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Weather Observation; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Weather Observation. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -924,7 +924,7 @@
    "annotations": {
     "label": "Conversion Process Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Conversion Process; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Conversion Process. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -942,7 +942,7 @@
    "annotations": {
     "label": "Storage Process Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Storage Process; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Storage Process. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -960,7 +960,7 @@
    "annotations": {
     "label": "Transport Process Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Transport Process; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Transport Process. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -978,7 +978,7 @@
    "annotations": {
     "label": "Non Renewable Resource Attribute",
     "label_lang": "en",
-    "comment": "Typing marker grouping attributes that apply to a Non Renewable Resource; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Non Renewable Resource. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -996,7 +996,7 @@
    "annotations": {
     "label": "Renewable Resource Attribute",
     "label_lang": "en",
-    "comment": "Typing marker grouping attributes that apply to a Renewable Resource; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Renewable Resource. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -1014,7 +1014,7 @@
    "annotations": {
     "label": "Material Storage Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Material Storage; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Material Storage. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -1032,7 +1032,7 @@
    "annotations": {
     "label": "Damper Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Damper; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Damper. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -1050,7 +1050,7 @@
    "annotations": {
     "label": "Valve Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Valve; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Valve. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -1068,7 +1068,7 @@
    "annotations": {
     "label": "Flow Sensor Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Flow Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Flow Sensor. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -1086,7 +1086,7 @@
    "annotations": {
     "label": "Pressure Sensor Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Pressure Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Pressure Sensor. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -1104,7 +1104,7 @@
    "annotations": {
     "label": "Temperature Sensor Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Temperature Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Temperature Sensor. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -1122,7 +1122,7 @@
    "annotations": {
     "label": "Circuit Breaker Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Circuit Breaker; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Circuit Breaker. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {
@@ -1140,7 +1140,7 @@
    "annotations": {
     "label": "Composite Weather Observation Attribute",
     "label_lang": null,
-    "comment": "Typing marker grouping attributes that apply to a Composite Weather Observation; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"
+    "comment": "Groups the attributes of a Composite Weather Observation. A helper class, not a thing in itself: it lets one query find every attribute of this component type."
    }
   },
   {

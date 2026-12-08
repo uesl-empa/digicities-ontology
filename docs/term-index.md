@@ -25,7 +25,8 @@ mapping procedure.
 
 - **Label:** Actor Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **ActorAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Actor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of an Actor. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### Actuator
 
@@ -39,7 +40,8 @@ mapping procedure.
 
 - **Label:** Actuator Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > **ActuatorAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Actuator; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of an Actuator. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### ActuatorPosition
 
@@ -110,7 +112,8 @@ mapping procedure.
 
 - **Label:** Circuit Breaker Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > SwitchAttribute > **CircuitBreakerAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Circuit Breaker; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Circuit Breaker. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### ColdCarrier
 
@@ -124,7 +127,8 @@ mapping procedure.
 
 - **Label:** Cold Carrier Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > ThermalEnergyCarrierAttribute > **ColdCarrierAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Cold Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Cold Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### Collection
@@ -147,7 +151,8 @@ mapping procedure.
 
 - **Label:** Component Attribute
 - **Hierarchy:** Thing > Attribute > **ComponentAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Component; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of any Component. A helper class, not a thing in itself: it lets one query find every attribute of a component.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### ComponentAttributeOutput
 
@@ -187,7 +192,8 @@ mapping procedure.
 
 - **Label:** Composite Weather Observation Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ObservationAttribute > WeatherObservationAttribute > **CompositeWeatherObservationAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Composite Weather Observation; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Composite Weather Observation. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### ConfigurationAttribute
 
@@ -212,7 +218,8 @@ mapping procedure.
 
 - **Label:** Controller Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > **ControllerAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Controller; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Controller. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### ConversionProcess
 
@@ -225,7 +232,8 @@ mapping procedure.
 
 - **Label:** Conversion Process Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ProcessAttribute > **ConversionProcessAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Conversion Process; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Conversion Process. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### Converter
 
@@ -240,7 +248,8 @@ mapping procedure.
 
 - **Label:** Converter Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **ConverterAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Converter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Converter. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### CurveAttribute
 
@@ -266,7 +275,8 @@ mapping procedure.
 
 - **Label:** Damper Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > ActuatorAttribute > **DamperAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Damper; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Damper. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### DataPathAttribute
 
@@ -294,7 +304,8 @@ mapping procedure.
 
 - **Label:** Device Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **DeviceAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Device; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Device. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### Distribution
 
@@ -336,7 +347,8 @@ mapping procedure.
 
 - **Label:** Electricity Carrier Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > **ElectricityCarrierAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Electricity Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of an Electricity Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### ElectricityDemandProfile
@@ -360,7 +372,8 @@ mapping procedure.
 
 - **Label:** Electricity Flow Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > EnergyCarrierFlowAttribute > **ElectricityFlowAttribute**
-- **Description:** Typing marker grouping attributes that apply to an Electricity Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of an Electricity Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### ElectricityMeter
@@ -375,7 +388,8 @@ mapping procedure.
 
 - **Label:** Electricity Meter Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > MeterAttribute > **ElectricityMeterAttribute**
-- **Description:** Typing marker grouping attributes that apply to an Electricity Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of an Electricity Meter. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### EnergyCarrier
@@ -393,7 +407,8 @@ mapping procedure.
 
 - **Label:** Energy Carrier Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **EnergyCarrierAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Energy Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of an Energy Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### EnergyCarrierFlow
@@ -408,7 +423,8 @@ mapping procedure.
 
 - **Label:** Energy Carrier Flow Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > **EnergyCarrierFlowAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Energy Carrier Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of an Energy Carrier Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### EnergyConsumer
@@ -426,7 +442,8 @@ mapping procedure.
 
 - **Label:** Energy Consumer Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **EnergyConsumerAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Energy Consumer; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of an Energy Consumer. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### EnergyConverter
@@ -441,7 +458,8 @@ mapping procedure.
 
 - **Label:** Energy Converter Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ConverterAttribute > **EnergyConverterAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Energy Converter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of an Energy Converter. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### EnergyGenerator
@@ -459,7 +477,8 @@ mapping procedure.
 
 - **Label:** EnergyGenerator Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **EnergyGeneratorAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Energy Generator; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of an Energy Generator. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### EnergyStorage
@@ -474,7 +493,8 @@ mapping procedure.
 
 - **Label:** Energy Storage Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > StorageAttribute > **EnergyStorageAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Energy Storage; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of an Energy Storage. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### EventAttribute
@@ -498,7 +518,8 @@ mapping procedure.
 
 - **Label:** Flow Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **FlowAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### FlowCapacity
 
@@ -525,7 +546,8 @@ mapping procedure.
 
 - **Label:** Flow Sensor Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > SensorAttribute > **FlowSensorAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Flow Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Flow Sensor. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### FuelCarrier
 
@@ -540,7 +562,8 @@ mapping procedure.
 
 - **Label:** Fuel Carrier Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > **FuelCarrierAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Fuel Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Fuel Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### FutureTimeSeries
@@ -563,7 +586,8 @@ mapping procedure.
 
 - **Label:** Gas Flow Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > EnergyCarrierFlowAttribute > **GasFlowAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Gas Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Gas Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### GasMeter
@@ -578,7 +602,8 @@ mapping procedure.
 
 - **Label:** Gas Meter Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > MeterAttribute > **GasMeterAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Gas Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Gas Meter. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### GaseousFuelCarrier
@@ -593,7 +618,8 @@ mapping procedure.
 
 - **Label:** Gaseous Fuel Carrier Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > FuelCarrierAttribute > **GaseousFuelCarrierAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Gaseous Fuel Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Gaseous Fuel Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### GeospatialAttribute
@@ -622,7 +648,8 @@ mapping procedure.
 
 - **Label:** Heat Carrier Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > ThermalEnergyCarrierAttribute > **HeatCarrierAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Heat Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Heat Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### HeatFlow
@@ -637,7 +664,8 @@ mapping procedure.
 
 - **Label:** Heat Flow Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > EnergyCarrierFlowAttribute > **HeatFlowAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Heat Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Heat Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### HeatMeter
@@ -652,7 +680,8 @@ mapping procedure.
 
 - **Label:** Heat Meter Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > MeterAttribute > **HeatMeterAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Heat Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Heat Meter. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### HistoricTimeSeries
@@ -679,7 +708,8 @@ mapping procedure.
 
 - **Label:** Information Flow Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > **InformationFlowAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Information Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of an Information Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### Junction
 
@@ -694,7 +724,8 @@ mapping procedure.
 
 - **Label:** Junction Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **JunctionAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Junction; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Junction. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### LiquidFuel
 
@@ -708,7 +739,8 @@ mapping procedure.
 
 - **Label:** Liquid Fuel Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > FuelCarrierAttribute > **LiquidFuelAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Liquid Fuel; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Liquid Fuel. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### LiquidFuelCarrierAttribute
@@ -730,7 +762,8 @@ mapping procedure.
 
 - **Label:** Liquid Fuel Flow Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > EnergyCarrierFlowAttribute > **LiquidFuelFlowAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Liquid Fuel Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Liquid Fuel Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### LiveTimeSeries
@@ -754,7 +787,8 @@ mapping procedure.
 
 - **Label:** Location Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **LocationAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Location; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Location. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### Material
 
@@ -768,7 +802,8 @@ mapping procedure.
 
 - **Label:** Material Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **MaterialAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Material; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Material. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### MaterialConverter
 
@@ -781,7 +816,8 @@ mapping procedure.
 
 - **Label:** Material Converter Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ConverterAttribute > **MaterialConverterAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Material Converter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Material Converter. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### MaterialFlow
 
@@ -794,7 +830,8 @@ mapping procedure.
 
 - **Label:** Material Flow Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > FlowAttribute > **MaterialFlowAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Material Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Material Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### MaterialStorage
 
@@ -807,7 +844,8 @@ mapping procedure.
 
 - **Label:** Material Storage Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > StorageAttribute > **MaterialStorageAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Material Storage; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Material Storage. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### MeasurementAccuracy
 
@@ -836,7 +874,8 @@ mapping procedure.
 
 - **Label:** Meter Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > **MeterAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Meter. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### MeterReading
 
@@ -858,7 +897,8 @@ mapping procedure.
 
 - **Label:** Network Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **NetworkAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Network; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Network. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### NonRenewableResource
 
@@ -871,7 +911,8 @@ mapping procedure.
 
 - **Label:** Non Renewable Resource Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ResourceAttribute > **NonRenewableResourceAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Non Renewable Resource; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Non Renewable Resource. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### Observation
 
@@ -887,7 +928,8 @@ mapping procedure.
 
 - **Label:** Observation Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **ObservationAttribute**
-- **Description:** Typing marker grouping attributes that apply to an Observation; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of an Observation. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### PhysicalAttribute
 
@@ -910,7 +952,8 @@ mapping procedure.
 
 - **Label:** Power Sensor Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > SensorAttribute > **PowerSensorAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Power Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Power Sensor. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### PressureSensor
@@ -924,7 +967,8 @@ mapping procedure.
 
 - **Label:** Pressure Sensor Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > SensorAttribute > **PressureSensorAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Pressure Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Pressure Sensor. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### Process
 
@@ -940,7 +984,8 @@ mapping procedure.
 
 - **Label:** Process Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **ProcessAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Process; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Process. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### ProcessCapacity
 
@@ -975,7 +1020,8 @@ mapping procedure.
 
 - **Label:** Renewable Resource Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ResourceAttribute > **RenewableResourceAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Renewable Resource; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Renewable Resource. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### Resource
 
@@ -991,7 +1037,8 @@ mapping procedure.
 
 - **Label:** Resource Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **ResourceAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Resource; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Resource. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### SamplingRate
 
@@ -1023,7 +1070,8 @@ mapping procedure.
 
 - **Label:** Sensor Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > **SensorAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Sensor. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### Service
 
@@ -1088,7 +1136,8 @@ mapping procedure.
 
 - **Label:** Solar Resource Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ResourceAttribute > RenewableResourceAttribute > **SolarResourceAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Solar Resource; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Solar Resource. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### SolidFuel
@@ -1103,7 +1152,8 @@ mapping procedure.
 
 - **Label:** Solid Fuel Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > FuelCarrierAttribute > **SolidFuelAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Solid Fuel; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Solid Fuel. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### SolidFuelCarrierAttribute
@@ -1140,7 +1190,8 @@ mapping procedure.
 
 - **Label:** Storage Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > **StorageAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Storage; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Storage. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### StorageCapacity
 
@@ -1160,7 +1211,8 @@ mapping procedure.
 
 - **Label:** Storage Process Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ProcessAttribute > **StorageProcessAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Storage Process; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Storage Process. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### Switch
 
@@ -1174,7 +1226,8 @@ mapping procedure.
 
 - **Label:** Switch Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > **SwitchAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Switch; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Switch. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### SwitchState
 
@@ -1193,7 +1246,8 @@ mapping procedure.
 
 - **Label:** Temperature Sensor Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > SensorAttribute > **TemperatureSensorAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Temperature Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Temperature Sensor. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### TemporalPrecision
 
@@ -1213,7 +1267,8 @@ mapping procedure.
 
 - **Label:** Thermal Energy Carrier Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > EnergyCarrierAttribute > **ThermalEnergyCarrierAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Thermal Energy Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Thermal Energy Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### TimeSeries
@@ -1236,7 +1291,8 @@ mapping procedure.
 
 - **Label:** Transport Process Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ProcessAttribute > **TransportProcessAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Transport Process; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Transport Process. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### Turbine
 
@@ -1252,7 +1308,8 @@ mapping procedure.
 
 - **Label:** Turbine Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ConverterAttribute > EnergyConverterAttribute > **TurbineAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Turbine; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Turbine. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### UnitBasedCostAttribute
@@ -1272,7 +1329,8 @@ mapping procedure.
 
 - **Label:** Valve Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > DeviceAttribute > ActuatorAttribute > **ValveAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Valve; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Valve. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### WeatherObservation
 
@@ -1288,7 +1346,8 @@ mapping procedure.
 
 - **Label:** Weather Observation Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ObservationAttribute > **WeatherObservationAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Weather Observation; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Weather Observation. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 
 ### Wind
 
@@ -1304,7 +1363,8 @@ mapping procedure.
 
 - **Label:** Wind Attribute
 - **Hierarchy:** Thing > Attribute > ComponentAttribute > ResourceAttribute > RenewableResourceAttribute > **WindAttribute**
-- **Description:** Typing marker grouping attributes that apply to a Wind; lets SPARQL select all attributes of one component type via rdfs:subClassOf*
+- **Description:** Groups the attributes of a Wind. A helper class, not a thing in itself: it lets one query find every attribute of this component type.
+- **Helper class:** groups attributes; do not map a concept onto it
 - **Module:** energy
 
 ### WindResourceAttribute
@@ -1471,7 +1531,7 @@ mapping procedure.
 
 - **Label:** has actor attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > **hasActorAttribute**
-- **Description:** Attaches a Actor attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
+- **Description:** Attaches an Actor attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** Actor
 - **Range:** ActorAttribute
 
@@ -1487,7 +1547,7 @@ mapping procedure.
 
 - **Label:** has actuator attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > hasDeviceAttribute > **hasActuatorAttribute**
-- **Description:** Attaches a Actuator attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
+- **Description:** Attaches an Actuator attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** Actuator
 - **Range:** ActuatorAttribute
 
@@ -1703,7 +1763,7 @@ mapping procedure.
 
 - **Label:** has energy carrier attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > **hasEnergyCarrierAttribute**
-- **Description:** Attaches a Energy Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
+- **Description:** Attaches an Energy Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** EnergyCarrier
 - **Range:** EnergyCarrierAttribute
 - **Module:** energy
@@ -1712,7 +1772,7 @@ mapping procedure.
 
 - **Label:** has energy carrier flow attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > hasFlowAttribute > **hasEnergyCarrierFlowAttribute**
-- **Description:** Attaches a Energy Carrier Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
+- **Description:** Attaches an Energy Carrier Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** EnergyCarrierFlow
 - **Range:** EnergyCarrierFlowAttribute
 - **Module:** energy
@@ -1721,7 +1781,7 @@ mapping procedure.
 
 - **Label:** has energy consumer attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > **hasEnergyConsumerAttribute**
-- **Description:** Attaches a Energy Consumer attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
+- **Description:** Attaches an Energy Consumer attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** EnergyConsumer
 - **Range:** EnergyConsumerAttribute
 - **Module:** energy
@@ -1730,7 +1790,7 @@ mapping procedure.
 
 - **Label:** has energy converter attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > hasConverterAttribute > **hasEnergyConverterAttribute**
-- **Description:** Attaches a Energy Converter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
+- **Description:** Attaches an Energy Converter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** EnergyConverter
 - **Range:** EnergyConverterAttribute
 - **Module:** energy
@@ -1739,7 +1799,7 @@ mapping procedure.
 
 - **Label:** has energy generator attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > **hasEnergyGeneratorAttribute**
-- **Description:** Attaches a Energy Generator attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
+- **Description:** Attaches an Energy Generator attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** EnergyGenerator
 - **Range:** EnergyGeneratorAttribute
 - **Module:** energy
@@ -1748,7 +1808,7 @@ mapping procedure.
 
 - **Label:** has energy storage attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > hasStorageAttribute > **hasEnergyStorageAttribute**
-- **Description:** Attaches a Energy Storage attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
+- **Description:** Attaches an Energy Storage attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** EnergyStorage
 - **Range:** EnergyStorageAttribute
 - **Module:** energy
@@ -1908,7 +1968,7 @@ mapping procedure.
 
 - **Label:** has information flow attribute
 - **Hierarchy:** hasAttribute > hasComponentAttribute > hasFlowAttribute > **hasInformationFlowAttribute**
-- **Description:** Attaches a Information Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
+- **Description:** Attaches an Information Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute
 - **Domain:** InformationFlow
 - **Range:** InformationFlowAttribute
 
@@ -3160,6 +3220,12 @@ mapping procedure.
 - **Label:** has quantity kind
 - **Hierarchy:** (root)
 - **Description:** Annotation on an attribute class giving the QUDT quantity kind its values measure
+
+### isAttributeGroup
+
+- **Label:** is attribute group
+- **Hierarchy:** (root)
+- **Description:** Marks a class that only groups the attributes of one component type. Such a class describes nothing itself and has no records of its own; explorers and term lists can hide or grey it.
 
 ### usesStatistic
 

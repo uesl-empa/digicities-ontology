@@ -621,6 +621,11 @@ dici_onto:identifierValue a owl:DatatypeProperty ;
     rdfs:comment "Literal value of an identifier attribute"@en ;
     rdfs:subPropertyOf dici_onto:hasAttributeValue .
 
+dici_onto:isAttributeGroup a owl:AnnotationProperty ;
+    rdfs:label "is attribute group"@en ;
+    rdfs:comment "Marks a class that only groups the attributes of one component type. Such a class describes nothing itself and has no records of its own; explorers and term lists can hide or grey it."@en ;
+    rdfs:range xsd:boolean .
+
 dici_onto:isCatalogueEntry a owl:DatatypeProperty ;
     rdfs:label "is catalogue entry"@en ;
     rdfs:comment "Marks a component instance as a catalogue / reference entry (a type or specification) rather than a sited thing. Explorers can hide such entries; scenarios leave them out."@en ;
@@ -888,8 +893,8 @@ skos:definition a owl:AnnotationProperty .
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:source <https://digicities.info/ontology> ;
     rdfs:comment "Digicities is a requirements-driven semantic layer that connects models to the data they need: each model states its inputs as requirements against a shared ontology, and the platform finds, checks and delivers that data from a knowledge graph. This is that shared ontology."@en ;
-    owl:versionIRI <https://digicities.info/ontology/0.11.0> ;
-    owl:versionInfo "0.11.0" .
+    owl:versionIRI <https://digicities.info/ontology/0.11.1> ;
+    owl:versionInfo "0.11.1" .
 
 dici_onto:AnnotationAttribute a owl:Class ;
     rdfs:label "Annotation Attribute" ;
@@ -906,8 +911,9 @@ dici_onto:AssumptionSeries a owl:Class ;
 
 dici_onto:ComponentAttribute a owl:Class ;
     rdfs:label "Component Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Component; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:Attribute .
+    rdfs:comment "Groups the attributes of any Component. A helper class, not a thing in itself: it lets one query find every attribute of a component."@en ;
+    rdfs:subClassOf dici_onto:Attribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:ConfigurationAttribute a owl:Class ;
     rdfs:label "Configuration Attribute"@en ;

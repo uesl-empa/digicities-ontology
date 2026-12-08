@@ -131,6 +131,8 @@ def build_records(g: rdflib.Graph, parts: dict | None = None,
             if kind in ("objectProperty", "dataProperty"):
                 rec["domain"] = [_local(rdflib.URIRef(u)) for u in _uri_objects(g, s, RDFS.domain)]
                 rec["range"] = [_local(rdflib.URIRef(u)) for u in _uri_objects(g, s, RDFS.range)]
+            if kind == "class" and (s, DICI.isAttributeGroup, None) in g:
+                rec["attributeGroup"] = True
             if kind == "class":
                 unit = _uri_objects(g, s, DICI.hasDefaultUnit)
                 qk = _uri_objects(g, s, DICI.hasQuantityKind)
@@ -181,6 +183,8 @@ def render_markdown(records: list[dict]) -> str:
             lines.append(f"- **Hierarchy:** {chain} > **{r['name']}**" if chain != "(root)" else "- **Hierarchy:** (root)")
             if r["comment"]:
                 lines.append(f"- **Description:** {r['comment']}")
+            if r.get("attributeGroup"):
+                lines.append("- **Helper class:** groups attributes; do not map a concept onto it")
             if r["definition"]:
                 lines.append(f"- **Definition:** {r['definition']}")
             if r["altLabels"]:

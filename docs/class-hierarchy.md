@@ -103,7 +103,7 @@ See [attribute-types.md](attribute-types.md) for full descriptions.
   - `CurveAttribute`, `CustomPhysicalRatioAttribute`, `AnnotationAttribute`
   - `SimpleValueAttribute`, `StaticAttribute`, `DynamicAttribute`
   - `GeospatialAttribute`
-  - Domain-specific `…Attribute` subclasses for each component/flow/resource class (e.g. `EnergyConsumerAttribute`, `ConverterAttribute`, `MeterAttribute`, …) — used as a typing marker so SPARQL queries can filter "all attributes of an X".
+  - Domain-specific `…Attribute` subclasses for each component/flow/resource class (e.g. `EnergyConsumerAttribute`, `ConverterAttribute`, `MeterAttribute`, …). Each only groups the attributes of one component class, so a query can ask for "all attributes of an X". They are helper classes, not concepts: each carries `isAttributeGroup true`, and a browser or term list can hide or grey them.
 
 ### The scaffold of a component class (since v0.6.0, built for every component)
 

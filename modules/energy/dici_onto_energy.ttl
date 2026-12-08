@@ -77,14 +77,14 @@ dici_onto:hasElectricityMeterAttribute a owl:ObjectProperty ;
 
 dici_onto:hasEnergyConsumerAttribute a owl:ObjectProperty ;
     rdfs:label "has energy consumer attribute"@en ;
-    rdfs:comment "Attaches a Energy Consumer attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:comment "Attaches an Energy Consumer attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
     rdfs:domain dici_onto:EnergyConsumer ;
     rdfs:range dici_onto:EnergyConsumerAttribute ;
     rdfs:subPropertyOf dici_onto:hasComponentAttribute .
 
 dici_onto:hasEnergyGeneratorAttribute a owl:ObjectProperty ;
     rdfs:label "has energy generator attribute"@en ;
-    rdfs:comment "Attaches a Energy Generator attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:comment "Attaches an Energy Generator attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
     rdfs:domain dici_onto:EnergyGenerator ;
     rdfs:range dici_onto:EnergyGeneratorAttribute ;
     rdfs:subPropertyOf dici_onto:hasComponentAttribute .
@@ -206,8 +206,8 @@ dici_onto:hasWindAttribute a owl:ObjectProperty ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     rdfs:comment "The energy branch of the Digicities ontology: energy carriers, consumers, generators, converters, storage and flows, the meters and sensors for electricity, gas and heat, and the solar and wind resources. It builds on the domain-neutral core and adds terms only; it changes nothing the core says, and gives four general attributes of the core (FlowRate, FlowCapacity, ProcessCapacity, StorageCapacity) their energy default units, which the core leaves open. Its terms are in the same dici_onto: namespace as the core, so their IRIs are those of core 0.9.0 and earlier."@en ;
     owl:imports <https://digicities.info/ontology> ;
-    owl:versionIRI <https://digicities.info/ontology/energy/0.11.0> ;
-    owl:versionInfo "0.11.0" .
+    owl:versionIRI <https://digicities.info/ontology/energy/0.11.1> ;
+    owl:versionInfo "0.11.1" .
 
 dici_onto:ColdCarrier a owl:Class ;
     rdfs:label "Cold Carrier" ;
@@ -217,8 +217,9 @@ dici_onto:ColdCarrier a owl:Class ;
 
 dici_onto:ColdCarrierAttribute a owl:Class ;
     rdfs:label "Cold Carrier Attribute"@en ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Cold Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:ThermalEnergyCarrierAttribute .
+    rdfs:comment "Groups the attributes of a Cold Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:ThermalEnergyCarrierAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:ElectricityCarrier a owl:Class ;
     rdfs:label "Electricity Carrier" ;
@@ -228,8 +229,9 @@ dici_onto:ElectricityCarrier a owl:Class ;
 
 dici_onto:ElectricityCarrierAttribute a owl:Class ;
     rdfs:label "Electricity Carrier Attribute"@en ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Electricity Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:EnergyCarrierAttribute .
+    rdfs:comment "Groups the attributes of an Electricity Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:ElectricityFlow a owl:Class ;
     rdfs:label "Electricity Flow" ;
@@ -239,8 +241,9 @@ dici_onto:ElectricityFlow a owl:Class ;
 
 dici_onto:ElectricityFlowAttribute a owl:Class ;
     rdfs:label "Electricity Flow Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to an Electricity Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:EnergyCarrierFlowAttribute .
+    rdfs:comment "Groups the attributes of an Electricity Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierFlowAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:ElectricityMeter a owl:Class ;
     rdfs:label "Electricity Meter" ;
@@ -250,8 +253,9 @@ dici_onto:ElectricityMeter a owl:Class ;
 
 dici_onto:ElectricityMeterAttribute a owl:Class ;
     rdfs:label "Electricity Meter Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to an Electricity Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:MeterAttribute .
+    rdfs:comment "Groups the attributes of an Electricity Meter. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:MeterAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:EnergyConsumer a owl:Class ;
     rdfs:label "Energy Consumer" ;
@@ -266,8 +270,9 @@ dici_onto:EnergyConsumer a owl:Class ;
 
 dici_onto:EnergyConsumerAttribute a owl:Class ;
     rdfs:label "Energy Consumer Attribute"@en ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Energy Consumer; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:ComponentAttribute .
+    rdfs:comment "Groups the attributes of an Energy Consumer. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:ComponentAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:EnergyGenerator a owl:Class ;
     rdfs:label "Energy Generator" ;
@@ -283,8 +288,9 @@ dici_onto:EnergyGenerator a owl:Class ;
 
 dici_onto:EnergyGeneratorAttribute a owl:Class ;
     rdfs:label "EnergyGenerator Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Energy Generator; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:ComponentAttribute .
+    rdfs:comment "Groups the attributes of an Energy Generator. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:ComponentAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:GasFlow a owl:Class ;
     rdfs:label "Gas Flow" ;
@@ -294,8 +300,9 @@ dici_onto:GasFlow a owl:Class ;
 
 dici_onto:GasFlowAttribute a owl:Class ;
     rdfs:label "Gas Flow Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Gas Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:EnergyCarrierFlowAttribute .
+    rdfs:comment "Groups the attributes of a Gas Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierFlowAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:GasMeter a owl:Class ;
     rdfs:label "Gas Meter" ;
@@ -305,8 +312,9 @@ dici_onto:GasMeter a owl:Class ;
 
 dici_onto:GasMeterAttribute a owl:Class ;
     rdfs:label "Gas Meter Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Gas Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:MeterAttribute .
+    rdfs:comment "Groups the attributes of a Gas Meter. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:MeterAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:GaseousFuelCarrier a owl:Class ;
     rdfs:label "Gaseous Fuel Carrier" ;
@@ -316,8 +324,9 @@ dici_onto:GaseousFuelCarrier a owl:Class ;
 
 dici_onto:GaseousFuelCarrierAttribute a owl:Class ;
     rdfs:label "Gaseous Fuel Carrier Attribute"@en ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Gaseous Fuel Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:FuelCarrierAttribute .
+    rdfs:comment "Groups the attributes of a Gaseous Fuel Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:FuelCarrierAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:HeatCarrier a owl:Class ;
     rdfs:label "Heat Carrier" ;
@@ -327,8 +336,9 @@ dici_onto:HeatCarrier a owl:Class ;
 
 dici_onto:HeatCarrierAttribute a owl:Class ;
     rdfs:label "Heat Carrier Attribute"@en ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Heat Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:ThermalEnergyCarrierAttribute .
+    rdfs:comment "Groups the attributes of a Heat Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:ThermalEnergyCarrierAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:HeatFlow a owl:Class ;
     rdfs:label "Heat Flow" ;
@@ -338,8 +348,9 @@ dici_onto:HeatFlow a owl:Class ;
 
 dici_onto:HeatFlowAttribute a owl:Class ;
     rdfs:label "Heat Flow Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Heat Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:EnergyCarrierFlowAttribute .
+    rdfs:comment "Groups the attributes of a Heat Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierFlowAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:HeatMeter a owl:Class ;
     rdfs:label "Heat Meter" ;
@@ -349,8 +360,9 @@ dici_onto:HeatMeter a owl:Class ;
 
 dici_onto:HeatMeterAttribute a owl:Class ;
     rdfs:label "Heat Meter Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Heat Meter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:MeterAttribute .
+    rdfs:comment "Groups the attributes of a Heat Meter. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:MeterAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:LiquidFuel a owl:Class ;
     rdfs:label "Liquid Fuel Carrier" ;
@@ -366,8 +378,9 @@ dici_onto:LiquidFuelFlow a owl:Class ;
 
 dici_onto:LiquidFuelFlowAttribute a owl:Class ;
     rdfs:label "Liquid Fuel Flow Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Liquid Fuel Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:EnergyCarrierFlowAttribute .
+    rdfs:comment "Groups the attributes of a Liquid Fuel Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierFlowAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:PowerSensor a owl:Class ;
     rdfs:label "Power Sensor" ;
@@ -377,8 +390,9 @@ dici_onto:PowerSensor a owl:Class ;
 
 dici_onto:PowerSensorAttribute a owl:Class ;
     rdfs:label "Power Sensor Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Power Sensor; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:SensorAttribute .
+    rdfs:comment "Groups the attributes of a Power Sensor. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:SensorAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:SolarResource a owl:Class ;
     rdfs:label "Solar Resource" ;
@@ -389,8 +403,9 @@ dici_onto:SolarResource a owl:Class ;
 
 dici_onto:SolarResourceAttribute a owl:Class ;
     rdfs:label "Solar Resource Attribute"@en ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Solar Resource; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:RenewableResourceAttribute .
+    rdfs:comment "Groups the attributes of a Solar Resource. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:RenewableResourceAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:SolidFuel a owl:Class ;
     rdfs:label "Solid Fuel Carrier" ;
@@ -418,8 +433,9 @@ dici_onto:Turbine a owl:Class ;
 
 dici_onto:TurbineAttribute a owl:Class ;
     rdfs:label "Turbine Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Turbine; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:EnergyConverterAttribute .
+    rdfs:comment "Groups the attributes of a Turbine. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:EnergyConverterAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:Wind a owl:Class ;
     rdfs:label "Wind Resource" ;
@@ -432,14 +448,14 @@ dici_onto:Wind a owl:Class ;
 
 dici_onto:hasEnergyConverterAttribute a owl:ObjectProperty ;
     rdfs:label "has energy converter attribute"@en ;
-    rdfs:comment "Attaches a Energy Converter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:comment "Attaches an Energy Converter attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
     rdfs:domain dici_onto:EnergyConverter ;
     rdfs:range dici_onto:EnergyConverterAttribute ;
     rdfs:subPropertyOf dici_onto:hasConverterAttribute .
 
 dici_onto:hasEnergyStorageAttribute a owl:ObjectProperty ;
     rdfs:label "has energy storage attribute" ;
-    rdfs:comment "Attaches a Energy Storage attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:comment "Attaches an Energy Storage attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
     rdfs:domain dici_onto:EnergyStorage ;
     rdfs:range dici_onto:EnergyStorageAttribute ;
     rdfs:subPropertyOf dici_onto:hasStorageAttribute .
@@ -452,8 +468,9 @@ dici_onto:EnergyConverter a owl:Class ;
 
 dici_onto:EnergyConverterAttribute a owl:Class ;
     rdfs:label "Energy Converter Attribute"@en ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Energy Converter; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:ConverterAttribute .
+    rdfs:comment "Groups the attributes of an Energy Converter. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:ConverterAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:EnergyStorage a owl:Class ;
     rdfs:label "Energy Storage" ;
@@ -463,23 +480,27 @@ dici_onto:EnergyStorage a owl:Class ;
 
 dici_onto:EnergyStorageAttribute a owl:Class ;
     rdfs:label "Energy Storage Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Energy Storage; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:StorageAttribute .
+    rdfs:comment "Groups the attributes of an Energy Storage. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:StorageAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:LiquidFuelAttribute a owl:Class ;
     rdfs:label "Liquid Fuel Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Liquid Fuel; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:FuelCarrierAttribute .
+    rdfs:comment "Groups the attributes of a Liquid Fuel. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:FuelCarrierAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:SolidFuelAttribute a owl:Class ;
     rdfs:label "Solid Fuel Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Solid Fuel; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:FuelCarrierAttribute .
+    rdfs:comment "Groups the attributes of a Solid Fuel. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:FuelCarrierAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:WindAttribute a owl:Class ;
     rdfs:label "Wind Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Wind; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:RenewableResourceAttribute .
+    rdfs:comment "Groups the attributes of a Wind. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:RenewableResourceAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:hasColdCarrierAttribute a owl:ObjectProperty ;
     rdfs:label "has cold carrier attribute" ;
@@ -523,20 +544,22 @@ dici_onto:ThermalEnergyCarrier a owl:Class ;
 
 dici_onto:ThermalEnergyCarrierAttribute a owl:Class ;
     rdfs:label "Thermal Energy Carrier Attribute"@en ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Thermal Energy Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:EnergyCarrierAttribute .
+    rdfs:comment "Groups the attributes of a Thermal Energy Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:hasEnergyCarrierAttribute a owl:ObjectProperty ;
     rdfs:label "has energy carrier attribute"@en ;
-    rdfs:comment "Attaches a Energy Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:comment "Attaches an Energy Carrier attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
     rdfs:domain dici_onto:EnergyCarrier ;
     rdfs:range dici_onto:EnergyCarrierAttribute ;
     rdfs:subPropertyOf dici_onto:hasComponentAttribute .
 
 dici_onto:EnergyCarrierAttribute a owl:Class ;
     rdfs:label "Energy Carrier Attribute"@en ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Energy Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:ComponentAttribute .
+    rdfs:comment "Groups the attributes of an Energy Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:ComponentAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:FuelCarrier a owl:Class ;
     rdfs:label "Fuel Carrier" ;
@@ -547,12 +570,13 @@ dici_onto:FuelCarrier a owl:Class ;
 
 dici_onto:FuelCarrierAttribute a owl:Class ;
     rdfs:label "Fuel Carrier Attribute"@en ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Fuel Carrier; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:EnergyCarrierAttribute .
+    rdfs:comment "Groups the attributes of a Fuel Carrier. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:EnergyCarrierAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:hasEnergyCarrierFlowAttribute a owl:ObjectProperty ;
     rdfs:label "has energy carrier flow attribute" ;
-    rdfs:comment "Attaches a Energy Carrier Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
+    rdfs:comment "Attaches an Energy Carrier Flow attribute to its component; part of the has-attribute property hierarchy under dici_onto:hasAttribute"@en ;
     rdfs:domain dici_onto:EnergyCarrierFlow ;
     rdfs:range dici_onto:EnergyCarrierFlowAttribute ;
     rdfs:subPropertyOf dici_onto:hasFlowAttribute .
@@ -576,8 +600,9 @@ dici_onto:EnergyCarrier a owl:Class ;
 
 dici_onto:EnergyCarrierFlowAttribute a owl:Class ;
     rdfs:label "Energy Carrier Flow Attribute" ;
-    rdfs:comment "Typing marker grouping attributes that apply to a Energy Carrier Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
-    rdfs:subClassOf dici_onto:FlowAttribute .
+    rdfs:comment "Groups the attributes of an Energy Carrier Flow. A helper class, not a thing in itself: it lets one query find every attribute of this component type."@en ;
+    rdfs:subClassOf dici_onto:FlowAttribute ;
+    dici_onto:isAttributeGroup true .
 
 dici_onto:hasFuelCarrierAttribute a owl:ObjectProperty ;
     rdfs:label "has fuel carrier attribute"@en ;

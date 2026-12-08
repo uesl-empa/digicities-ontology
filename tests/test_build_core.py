@@ -101,6 +101,33 @@ def test_core_follows_the_pattern():
         assert check_pattern(_core() + rdflib.Graph().parse(module_ttl(name))) == [], name
 
 
+@needs_platform
+def test_every_attribute_group_is_marked_and_nothing_else_is():
+    """A class that only groups a component's attributes looks, in an ontology
+    browser, like a concept with no content. The mark lets a browser or a term
+    list set it apart; a concept wrongly marked would be hidden."""
+    if PLATFORM not in sys.path:
+        sys.path.insert(0, PLATFORM)
+    from backend.ontology_scaffold import component_classes, own_category
+    g = load_all()
+    groups = {own_category(g, c) for c in component_classes(g) | {DICI.Component}} - {None}
+    marked = _attribute_groups(g)
+    assert groups - marked == set(), f"groups without the mark: {sorted(groups - marked)}"
+    assert marked - groups == set(), f"marked but not a group: {sorted(marked - groups)}"
+
+
+def test_an_attribute_group_is_described_for_a_reader():
+    g = load_all()
+    assert _attribute_groups(g), "no class carries isAttributeGroup"
+    for group in sorted(_attribute_groups(g)):
+        comments = [str(c) for c in g.objects(group, RDFS.comment)]
+        assert len(comments) == 1, f"{group}: {comments}"
+        text = comments[0]
+        assert text.startswith("Groups the attributes of "), f"{group}: {text}"
+        for wrong in (" a A", " a E", " a I", " a O", " a U"):
+            assert wrong not in text, f"{group}: {text}"
+
+
 def test_no_term_of_the_previous_release_disappears_silently():
     old, new = _previous(), load_all()
     gone = []
@@ -129,11 +156,26 @@ INTENDED_ANNOTATION_CHANGES = {
 }
 
 
+def _attribute_groups(g: rdflib.Graph) -> set:
+    return set(g.subjects(DICI.isAttributeGroup, None))
+
+
+def _reworded_in_0_11_1(g: rdflib.Graph) -> set:
+    """0.11.1 rewrote the description of every attribute group for a reader in
+    an ontology browser, and corrected "a"/"an" in the description of the
+    property that points at each group."""
+    groups = _attribute_groups(g)
+    return groups | {p for group in groups for p in g.subjects(RDFS.range, group)}
+
+
 def test_labels_and_comments_of_kept_terms_are_unchanged():
     old, new = _previous(), load_all()
     deprecated = set(new.subjects(OWL.deprecated, None))
     changed = []
     for term in sorted((_terms(old) & _terms(new)) - deprecated - set(INTENDED_ANNOTATION_CHANGES)):
+        if term in _reworded_in_0_11_1(new):
+            assert set(old.objects(term, RDFS.label)) == set(new.objects(term, RDFS.label)), term
+            continue
         for prop in (RDFS.label, RDFS.comment):
             if set(old.objects(term, prop)) != set(new.objects(term, prop)):
                 changed.append(f"{term} {prop}")
