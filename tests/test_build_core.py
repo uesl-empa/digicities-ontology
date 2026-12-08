@@ -124,6 +124,8 @@ INTENDED_ANNOTATION_CHANGES = {
     DICI.AggregateAttribute: "0.7.0: the aggregate class is declared with aggregatesAttribute "
                              "and usesStatistic",
     DICI.carriesResource: "0.9.0: a component link, under linksComponent",
+    DICI.linkType: "0.11.0: says what the data holds (how the link was made); whether a link "
+                   "exists outside the scenario is mirrorsLink",
 }
 
 

@@ -636,9 +636,18 @@ dici_onto:isRequiredBy a owl:ObjectProperty ;
 
 dici_onto:linkType a owl:DatatypeProperty ;
     rdfs:label "link type" ;
-    rdfs:comment "Kind of relationship a ComponentLink represents (e.g. contains, feeds)"@en ;
+    rdfs:comment "How a ComponentLink was made, as free text (e.g. scenario_automatic, manual). No tool decides anything by it. Whether the link exists outside the scenario is stated by mirrorsLink"@en ;
     rdfs:domain dici_onto:ComponentLink ;
     rdfs:range xsd:string .
+
+dici_onto:mirrorsLink a owl:ObjectProperty ;
+    rdfs:label "mirrors link"@en ;
+    rdfs:comment "A ComponentLink names the link between its two components that it restates for the scenario: a linksComponent sub-property the replica states between them, in either direction"@en ;
+    rdfs:domain dici_onto:ComponentLink ;
+    rdfs:range owl:ObjectProperty ;
+    skos:definition "From a scenario's ComponentLink to the property by which its two components are linked in the replica. A ComponentLink between two components that has no mirrorsLink is assumed for the scenario: the replica does not state that connection."@en ;
+    skos:example "ComponentLink_2 hasInputEntity TownCentre ; linksInputEntityTo MFH_1 ; mirrorsLink locatedIn (the replica states MFH_1 locatedIn TownCentre)"@en ;
+    skos:scopeNote "The object is the property itself, used as a value. It does not apply to the link from a scenario to a component, which states membership, not a connection. Not a linksComponent sub-property: it describes a link, it is not one."@en .
 
 dici_onto:linksInputyEntityTo a owl:ObjectProperty ;
     rdfs:label "links input entity to (historical spelling)" ;
@@ -879,8 +888,8 @@ skos:definition a owl:AnnotationProperty .
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:source <https://digicities.info/ontology> ;
     rdfs:comment "Digicities is a requirements-driven semantic layer that connects models to the data they need: each model states its inputs as requirements against a shared ontology, and the platform finds, checks and delivers that data from a knowledge graph. This is that shared ontology."@en ;
-    owl:versionIRI <https://digicities.info/ontology/0.10.0> ;
-    owl:versionInfo "0.10.0" .
+    owl:versionIRI <https://digicities.info/ontology/0.11.0> ;
+    owl:versionInfo "0.11.0" .
 
 dici_onto:AnnotationAttribute a owl:Class ;
     rdfs:label "Annotation Attribute" ;

@@ -25,3 +25,13 @@ def test_what_a_flow_carries_is_a_component_link():
     g = load_all()
     for prop in (DICI.carriesResource, DICI.carriesEnergyCarrier):
         assert _reaches(g, prop, DICI.linksComponent), f"{prop} is not under linksComponent"
+
+
+def test_a_scenario_link_can_name_the_link_it_mirrors():
+    """mirrorsLink is how a ComponentLink says the replica states the same
+    connection. It describes a link and is not one itself, so it must stay out
+    of the linksComponent family, or link-following code would walk from a
+    ComponentLink to a property as if both were components."""
+    g = load_all()
+    assert (DICI.mirrorsLink, RDFS.domain, DICI.ComponentLink) in g
+    assert not _reaches(g, DICI.mirrorsLink, DICI.linksComponent)

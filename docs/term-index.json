@@ -4674,7 +4674,7 @@
       "label": "link type",
       "parents": [],
       "parentChainToRoot": [],
-      "comment": "Kind of relationship a ComponentLink represents (e.g. contains, feeds)",
+      "comment": "How a ComponentLink was made, as free text (e.g. scenario_automatic, manual). No tool decides anything by it. Whether the link exists outside the scenario is stated by mirrorsLink",
       "definition": null,
       "altLabels": [],
       "examples": [],
@@ -8701,6 +8701,28 @@
       ],
       "range": [
         "Attribute"
+      ]
+    },
+    {
+      "iri": "https://digicities.info/ontology#mirrorsLink",
+      "name": "mirrorsLink",
+      "kind": "objectProperty",
+      "label": "mirrors link",
+      "parents": [],
+      "parentChainToRoot": [],
+      "comment": "A ComponentLink names the link between its two components that it restates for the scenario: a linksComponent sub-property the replica states between them, in either direction",
+      "definition": "From a scenario's ComponentLink to the property by which its two components are linked in the replica. A ComponentLink between two components that has no mirrorsLink is assumed for the scenario: the replica does not state that connection.",
+      "altLabels": [],
+      "examples": [
+        "ComponentLink_2 hasInputEntity TownCentre ; linksInputEntityTo MFH_1 ; mirrorsLink locatedIn (the replica states MFH_1 locatedIn TownCentre)"
+      ],
+      "scopeNote": "The object is the property itself, used as a value. It does not apply to the link from a scenario to a component, which states membership, not a connection. Not a linksComponent sub-property: it describes a link, it is not one.",
+      "module": "core",
+      "domain": [
+        "ComponentLink"
+      ],
+      "range": [
+        "ObjectProperty"
       ]
     },
     {

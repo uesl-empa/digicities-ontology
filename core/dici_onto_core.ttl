@@ -820,7 +820,7 @@ dici_onto:isRequiredBy a owl:ObjectProperty ;
 
 dici_onto:linkType a owl:DatatypeProperty ;
     rdfs:label "link type" ;
-    rdfs:comment "Kind of relationship a ComponentLink represents (e.g. contains, feeds)"@en ;
+    rdfs:comment "How a ComponentLink was made, as free text (e.g. scenario_automatic, manual). No tool decides anything by it. Whether the link exists outside the scenario is stated by mirrorsLink"@en ;
     rdfs:domain dici_onto:ComponentLink ;
     rdfs:range xsd:string .
 
@@ -874,6 +874,15 @@ dici_onto:median a owl:DatatypeProperty ;
 dici_onto:minValue a owl:DatatypeProperty ;
     rdfs:label "minimum value" ;
     rdfs:comment "Smallest value in the Set: xsd:double for numeric sets, xsd:dateTime (earliest) for temporal sets — hence no fixed range."@en .
+
+dici_onto:mirrorsLink a owl:ObjectProperty ;
+    rdfs:label "mirrors link"@en ;
+    rdfs:comment "A ComponentLink names the link between its two components that it restates for the scenario: a linksComponent sub-property the replica states between them, in either direction"@en ;
+    rdfs:domain dici_onto:ComponentLink ;
+    rdfs:range owl:ObjectProperty ;
+    skos:definition "From a scenario's ComponentLink to the property by which its two components are linked in the replica. A ComponentLink between two components that has no mirrorsLink is assumed for the scenario: the replica does not state that connection."@en ;
+    skos:example "ComponentLink_2 hasInputEntity TownCentre ; linksInputEntityTo MFH_1 ; mirrorsLink locatedIn (the replica states MFH_1 locatedIn TownCentre)"@en ;
+    skos:scopeNote "The object is the property itself, used as a value. It does not apply to the link from a scenario to a component, which states membership, not a connection. Not a linksComponent sub-property: it describes a link, it is not one."@en .
 
 dici_onto:mode a owl:DatatypeProperty ;
     rdfs:label "mode" ;
@@ -1071,8 +1080,8 @@ skos:definition a owl:AnnotationProperty .
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:source <https://digicities.info/ontology> ;
     rdfs:comment "Digicities is a requirements-driven semantic layer that connects models to the data they need: each model states its inputs as requirements against a shared ontology, and the platform finds, checks and delivers that data from a knowledge graph. This is that shared ontology."@en ;
-    owl:versionIRI <https://digicities.info/ontology/0.10.0> ;
-    owl:versionInfo "0.10.0" .
+    owl:versionIRI <https://digicities.info/ontology/0.11.0> ;
+    owl:versionInfo "0.11.0" .
 
 dici_onto:ActorAttribute a owl:Class ;
     rdfs:label "Actor Attribute" ;
@@ -1938,10 +1947,6 @@ dici_onto:Collection a owl:Class ;
     rdfs:label "Collection" ;
     rdfs:comment "Abstract grouping of attribute instances derived from a dataset. Superclass of Set and GroupedSet. Collections are derived, recomputable artefacts — not authored data."@en .
 
-dici_onto:ComponentLink a owl:Class ;
-    rdfs:label "Component Link"@en ;
-    rdfs:comment "Reified edge connecting two components in a scenario, via hasInputEntity and linksInputEntityTo"@en .
-
 dici_onto:FlowAttribute a owl:Class ;
     rdfs:label "Flow Attribute" ;
     rdfs:comment "Typing marker grouping attributes that apply to a Flow; lets SPARQL select all attributes of one component type via rdfs:subClassOf*"@en ;
@@ -1993,6 +1998,10 @@ dici_onto:hasSensorAttribute a owl:ObjectProperty ;
     rdfs:subPropertyOf dici_onto:hasDeviceAttribute .
 
 qudt:Unit a owl:Class .
+
+dici_onto:ComponentLink a owl:Class ;
+    rdfs:label "Component Link"@en ;
+    rdfs:comment "Reified edge connecting two components in a scenario, via hasInputEntity and linksInputEntityTo"@en .
 
 dici_onto:Sensor a owl:Class ;
     rdfs:label "Sensor" ;

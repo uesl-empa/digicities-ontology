@@ -101,7 +101,7 @@ The ontology re-uses QUDT for units and quantity kinds (`http://qudt.org/schema/
 
 ## Versioning
 
-Semver. The current release is **v0.10.0**: the core is split into a domain-neutral core and an energy module. No term changed: together they hold exactly what the core held before, under the same IRIs. The release before made what a flow carries (`carriesResource`, `carriesEnergyCarrier`) a component link, under `linksComponent`. The one before that added what a service returns (`ComponentAttributeOutput`). The release before that was the provenance release: `hasReference` is the core's property for where data came from, `hasSource` is only the flow property, the core no longer gives `qudt:unit` and `qudt:value` Digicities meaning, and a scenario inherits the overrides of the scenarios it is `basedOn`. Since the scaffold release (0.6.0) the core is built by replaying `core/scaffold_instructions.json` through the Digicities platform's Ontology Manager onto `core/bare_core.ttl`, so every component class has its category and general predicate by construction (range = the category), exactly like a workspace extension. A module is built the same way, on top of the built core. Renamed terms stay one release as `owl:deprecated` aliases. See [`CHANGELOG.md`](CHANGELOG.md).
+Semver. The current release is **v0.11.0**: a scenario's `ComponentLink` can name the real link it restates (`mirrorsLink`); one without it is assumed for the scenario. The release before split the core into a domain-neutral core and an energy module, with no term changed. The release before made what a flow carries (`carriesResource`, `carriesEnergyCarrier`) a component link, under `linksComponent`. The one before that added what a service returns (`ComponentAttributeOutput`). The release before that was the provenance release: `hasReference` is the core's property for where data came from, `hasSource` is only the flow property, the core no longer gives `qudt:unit` and `qudt:value` Digicities meaning, and a scenario inherits the overrides of the scenarios it is `basedOn`. Since the scaffold release (0.6.0) the core is built by replaying `core/scaffold_instructions.json` through the Digicities platform's Ontology Manager onto `core/bare_core.ttl`, so every component class has its category and general predicate by construction (range = the category), exactly like a workspace extension. A module is built the same way, on top of the built core. Renamed terms stay one release as `owl:deprecated` aliases. See [`CHANGELOG.md`](CHANGELOG.md).
 
 To change the core, edit `bare_core.ttl` or `scaffold_instructions.json`, then rebuild:
 
@@ -138,7 +138,7 @@ If you use the Digicities ontology in published work, please cite it:
   title   = {Digicities Ontology},
   author  = {Allan, James},
   year    = {2026},
-  version = {0.10.0},
+  version = {0.11.0},
   url     = {https://github.com/uesl-empa/digicities-ontology},
 }
 ```
