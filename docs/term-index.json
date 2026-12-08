@@ -8710,8 +8710,8 @@
       "label": "mirrors link",
       "parents": [],
       "parentChainToRoot": [],
-      "comment": "A ComponentLink names the link between its two components that it restates for the scenario: a linksComponent sub-property the replica states between them, in either direction",
-      "definition": "From a scenario's ComponentLink to the property by which its two components are linked in the replica. A ComponentLink between two components that has no mirrorsLink is assumed for the scenario: the replica does not state that connection.",
+      "comment": "A ComponentLink names the property by which the replica connects the two things it links: the link it restates for the scenario",
+      "definition": "From a scenario's ComponentLink to the property by which its two ends are connected in the replica, in either direction. Between two components that is usually a linksComponent sub-property; from a component to one of its attributes it is the attribute property. The connection may be inherited: an instance has the links of the catalogue entry it is derived from. A ComponentLink without mirrorsLink is assumed for the scenario: the replica does not state that connection.",
       "altLabels": [],
       "examples": [
         "ComponentLink_2 hasInputEntity TownCentre ; linksInputEntityTo MFH_1 ; mirrorsLink locatedIn (the replica states MFH_1 locatedIn TownCentre)"

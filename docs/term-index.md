@@ -2493,8 +2493,8 @@ mapping procedure.
 
 - **Label:** mirrors link
 - **Hierarchy:** (root)
-- **Description:** A ComponentLink names the link between its two components that it restates for the scenario: a linksComponent sub-property the replica states between them, in either direction
-- **Definition:** From a scenario's ComponentLink to the property by which its two components are linked in the replica. A ComponentLink between two components that has no mirrorsLink is assumed for the scenario: the replica does not state that connection.
+- **Description:** A ComponentLink names the property by which the replica connects the two things it links: the link it restates for the scenario
+- **Definition:** From a scenario's ComponentLink to the property by which its two ends are connected in the replica, in either direction. Between two components that is usually a linksComponent sub-property; from a component to one of its attributes it is the attribute property. The connection may be inherited: an instance has the links of the catalogue entry it is derived from. A ComponentLink without mirrorsLink is assumed for the scenario: the replica does not state that connection.
 - **Examples:** ComponentLink_2 hasInputEntity TownCentre ; linksInputEntityTo MFH_1 ; mirrorsLink locatedIn (the replica states MFH_1 locatedIn TownCentre)
 - **Scope:** The object is the property itself, used as a value. It does not apply to the link from a scenario to a component, which states membership, not a connection. Not a linksComponent sub-property: it describes a link, it is not one.
 - **Domain:** ComponentLink

@@ -9,7 +9,7 @@ All notable changes to the Digicities ontology are recorded here. The project fo
 A scenario link can say which real link it restates.
 
 ### Added
-- **`mirrorsLink`**, on `ComponentLink`: the `linksComponent` sub-property by which the link's two components are connected in the replica (`ComponentLink_2 mirrorsLink locatedIn`). A `ComponentLink` between two components without it is assumed for the scenario: the replica does not state that connection. Until now nothing told the two apart. It is not itself under `linksComponent`.
+- **`mirrorsLink`**, on `ComponentLink`: the property by which the link's two ends are connected in the replica (`ComponentLink_2 mirrorsLink locatedIn`). Between two components that is usually a `linksComponent` sub-property; to an attribute it is the attribute property; an instance also has the links of the catalogue entry it is derived from. A `ComponentLink` without it is assumed for the scenario: the replica does not state that connection. Until now nothing told the two apart. It is not itself under `linksComponent`.
 - **The whole ontology in one file, to download and look at.** `dici_onto_all.ttl` and `dici_onto_all.owl` (the same statements as RDF/XML) hold the core and every module as one ontology, `<https://digicities.info/ontology/all>`, with one header and no import, so an editor or viewer opens them without fetching anything. `tools/build_core.py` writes them with the core and the modules, and `tests/test_one_file.py` fails when they drift. The core is also there as RDF/XML, `core/dici_onto_core.owl`, held to the Turtle file by the same tests. No term or statement of the core or a module changed. The README says which file to take.
 
 ### Changed
